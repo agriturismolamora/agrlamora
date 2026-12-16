@@ -1,3 +1,4 @@
+import { getDeposit } from "@/data/stay-info";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
@@ -20,7 +21,7 @@ import type { BlogTheme } from "@/data/blog-posts";
                     diretta + Prenota + WhatsApp + link alle offerte.
    I vantaggi sono SOLO i fatti del brief (PROJECT-BRIEF.md, Booking engine),
    con le stesse parole di availability-box.tsx: nessun intermediario, -10% da
-   7 notti, -10% per chi torna, caparra 25%. Mai lo sconto Eurochocolate qui:
+   7 notti, -10% per chi torna, caparra (stay-info.ts). Mai lo sconto Eurochocolate qui:
    quello vive solo nel box offerta del suo articolo.
    Server component: markup identico tra SSR e client (BookingModalButton è
    un pulsante normale), pulsanti con flex-wrap e altezza minima fissa, quindi
@@ -51,7 +52,7 @@ const UI: Record<
     stayTitle: (km, from) => `Dormi a ${km} km ${from}`,
     byCar: (m) => (m >= 60 ? "Circa un'ora in auto (Google Maps)." : `Circa ${m} minuti in auto (Google Maps).`),
     directKicker: "Prenota direttamente",
-    benefits: ["Nessun intermediario: prenoti direttamente con noi", "-10% per soggiorni da 7 notti", "-10% se sei già stato nostro ospite", "Caparra del 25%, saldo all'arrivo"],
+    benefits: ["Alle tue domande risponde Paolo, il titolare", "-10% per soggiorni da 7 notti", "-10% se sei già stato nostro ospite", getDeposit("it").line],
     offers: "Tutte le offerte",
     whatsappText: (title) => `Ciao! Ho letto «${title}» sul vostro sito e vorrei informazioni per un soggiorno ad Agriturismo La Mora.`,
   },
@@ -62,7 +63,7 @@ const UI: Record<
     stayTitle: (km, from) => `Stay ${km} km ${from}`,
     byCar: (m) => (m >= 60 ? "About an hour by car (Google Maps)." : `About ${m} minutes by car (Google Maps).`),
     directKicker: "Book direct",
-    benefits: ["No middleman: you book directly with us", "10% off stays of 7 nights or more", "10% off if you've stayed with us before", "25% deposit, balance on arrival"],
+    benefits: ["Paolo, the owner, answers your questions", "10% off stays of 7 nights or more", "10% off if you've stayed with us before", getDeposit("en").line],
     offers: "All offers",
     whatsappText: (title) => `Hello! I read “${title}” on your website and would like information about a stay at Agriturismo La Mora.`,
   },
@@ -73,7 +74,7 @@ const UI: Record<
     stayTitle: (km, from) => `Dormez à ${km} km ${from}`,
     byCar: (m) => (m >= 60 ? "Environ une heure en voiture (Google Maps)." : `Environ ${m} minutes en voiture (Google Maps).`),
     directKicker: "Réservez en direct",
-    benefits: ["Aucun intermédiaire : vous réservez directement chez nous", "-10 % pour les séjours de 7 nuits ou plus", "-10 % si vous avez déjà séjourné chez nous", "Acompte de 25 %, solde à l'arrivée"],
+    benefits: ["Paolo, le propriétaire, répond à vos questions", "-10 % pour les séjours de 7 nuits ou plus", "-10 % si vous avez déjà séjourné chez nous", getDeposit("fr").line],
     offers: "Toutes les offres",
     whatsappText: (title) => `Bonjour ! J'ai lu « ${title} » sur votre site et je voudrais des informations pour un séjour à l'Agriturismo La Mora.`,
   },
@@ -84,7 +85,7 @@ const UI: Record<
     stayTitle: (km, from) => `Übernachten Sie ${km} km ${from} entfernt`,
     byCar: (m) => (m >= 60 ? "Rund eine Stunde mit dem Auto (Google Maps)." : `Rund ${m} Minuten mit dem Auto (Google Maps).`),
     directKicker: "Direkt buchen",
-    benefits: ["Kein Vermittler: Sie buchen direkt bei uns", "10 % Rabatt ab 7 Nächten", "10 % Rabatt, wenn Sie schon bei uns waren", "25 % Anzahlung, Restzahlung bei Ankunft"],
+    benefits: ["Ihre Fragen beantwortet Paolo, der Gastgeber", "10 % Rabatt ab 7 Nächten", "10 % Rabatt, wenn Sie schon bei uns waren", getDeposit("de").line],
     offers: "Alle Angebote",
     whatsappText: (title) => `Hallo! Ich habe „${title}“ auf Ihrer Website gelesen und hätte gern Informationen zu einem Aufenthalt im Agriturismo La Mora.`,
   },

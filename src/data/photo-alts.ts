@@ -181,12 +181,6 @@ export const ALT_APARTMENT_KITCHEN_SHORT: LocalizedAlt = {
   fr: "Cuisine aménagée de l'un des appartements",
   de: "Eingerichtete Küche in einem der Apartments",
 };
-export const ALT_SAGITTARIO_GAZEBO: LocalizedAlt = {
-  it: "Gazebo esterno privato dell'appartamento Sagittario, Agriturismo La Mora",
-  en: "Private outdoor gazebo of the Sagittario apartment, Agriturismo La Mora",
-  fr: "Gazebo extérieur privé de l'appartement Sagittario, Agriturismo La Mora",
-  de: "Privater Außenpavillon des Apartments Sagittario, Agriturismo La Mora",
-};
 export const ALT_BREAKFAST: LocalizedAlt = {
   it: "Colazione biologica servita ad Agriturismo La Mora",
   en: "Organic breakfast served at Agriturismo La Mora",

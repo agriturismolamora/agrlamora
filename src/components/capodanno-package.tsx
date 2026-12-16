@@ -4,7 +4,7 @@ import { BookingModalButton } from "@/components/booking-modal-button";
 import { WhatsappIcon } from "@/components/blog-booking-cta";
 import ny from "@/components/newyear-theme.module.css";
 import { PACKAGES, formatEuro, getPromoStatus, promoWhatsappUrl, type PackageId, type PackagePromo } from "@/data/promo";
-import { useNow } from "@/hooks/use-now";
+import { usePromoNow } from "@/hooks/use-promo-now";
 import type { Locale } from "@/lib/i18n";
 
 /* Pacchetto a prezzo fisso (src/data/promo.ts, oggi il Capodanno).
@@ -15,8 +15,7 @@ import type { Locale } from "@/lib/i18n";
    prenotazione); con inMotore: true diventa da sola BookingModalButton.
    Date e appartamenti restano null nei dati e non si mostrano.
 
-   Stato "concluso" solo dopo il mount (useNow): HTML statico e primo render
-   coincidono; le CTA stanno in un contenitore di altezza minima fissa, lo
+   Stato "concluso" già nell'HTML del server (usePromoNow); le CTA stanno in un contenitore di altezza minima fissa, lo
    scambio con "Offerta conclusa" non sposta il layout. */
 
 export function PackageCta({
@@ -47,8 +46,7 @@ export function PackageCta({
 }
 
 export function usePackageEnded(pkg: PackagePromo): boolean {
-  const now = useNow();
-  return now !== null && getPromoStatus(pkg, now) === "expired";
+  return getPromoStatus(pkg, usePromoNow()) === "expired";
 }
 
 const BUTTON = "inline-flex min-h-[48px] items-center gap-2.5 rounded-lg px-6 font-sans text-[11px] font-semibold uppercase tracking-[0.06em]";

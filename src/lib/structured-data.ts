@@ -3,7 +3,8 @@ import { withLocale } from "@/lib/i18n";
 import { dict, t } from "@/lib/dictionary";
 import { SITE_URL, absoluteUrl } from "@/lib/seo";
 import { APARTMENTS, type Apartment } from "@/data/apartments";
-import { getApartmentDetails } from "@/data/apartment-details";
+import { FENCED_GARDEN, getApartmentDetails } from "@/data/apartment-details";
+import { CHECK_IN_FROM, CHECK_OUT_BY, getVillaHeating } from "@/data/stay-info";
 import { VILLA_LOGO_BLACK, VILLA_MAX_GUESTS, getVillaCot, getVillaEvCharger } from "@/data/villa";
 
 /* Dati strutturati (JSON-LD) in un unico @graph per pagina, stampato da
@@ -156,6 +157,8 @@ function lamoraNode(locale: Locale): JsonLdNode {
     },
     geo: { "@type": "GeoCoordinates", ...GEO },
     hasMap: GOOGLE_MAPS_URL,
+    checkinTime: CHECK_IN_FROM,
+    checkoutTime: CHECK_OUT_BY.lamora,
     numberOfRooms: APARTMENTS.length,
     petsAllowed: text.petsAllowed,
     amenityFeature: text.amenities.map((name) => ({ "@type": "LocationFeatureSpecification", name, value: true })),
@@ -187,6 +190,7 @@ export function apartmentNode(locale: Locale, apt: Apartment): JsonLdNode {
     numberOfBathroomsTotal: apt.bathrooms,
     floorLevel: FLOOR[locale][apt.floor],
     petsAllowed: apt.petFriendly ? true : SMALL_PETS_ONLY[locale],
+    ...(apt.slug === "gemelli" ? { amenityFeature: [{ "@type": "LocationFeatureSpecification", name: FENCED_GARDEN[locale], value: true }] } : {}),
     containedInPlace: { "@id": LD_ID.lamora },
   };
 }
@@ -208,12 +212,14 @@ export function villaNode(locale: Locale): JsonLdNode {
     email: EMAIL,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Via di Bassano, 19",
+      streetAddress: "Via di Bassano 19",
       postalCode: "06081",
       addressLocality: "Rivotorto di Assisi",
       addressRegion: "PG",
       addressCountry: "IT",
     },
+    checkinTime: CHECK_IN_FROM,
+    checkoutTime: CHECK_OUT_BY.villa,
     numberOfRooms: 6,
     containsPlace: { "@type": "Accommodation", name: "Villa Relax", occupancy: { "@type": "QuantitativeValue", maxValue: VILLA_MAX_GUESTS } },
     // Colonnina della Villa: 7 kW (quella di La Mora, nel nodo sopra, è da 22 kW).
@@ -221,6 +227,7 @@ export function villaNode(locale: Locale): JsonLdNode {
     amenityFeature: [
       { "@type": "LocationFeatureSpecification", name: getVillaEvCharger(locale), value: true },
       { "@type": "LocationFeatureSpecification", name: getVillaCot(locale), value: true },
+      { "@type": "LocationFeatureSpecification", name: getVillaHeating(locale), value: true },
     ],
   };
 }

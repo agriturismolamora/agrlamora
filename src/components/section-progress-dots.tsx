@@ -8,9 +8,9 @@ import type { Locale } from "@/lib/i18n";
    SustainabilitySection, ReviewsSection, NewsletterSection, CertificationsMarquee)
    non hanno un proprio dot: restano "coperte" dal dot della sezione
    narrativa precedente, così il totale resta contenuto invece di
-   esplodere a una voce per componente. PriceComparisonSection ha un dot
-   proprio: è il blocco ad alta conversione spostato subito dopo "Perché
-   La Mora", merita un punto di riferimento diretto nella navigazione.
+   esplodere a una voce per componente. AvailabilitySection ha un dot
+   proprio: è il punto da cui si controllano prezzi e date, subito dopo
+   "Perché La Mora".
 
    Le label erano hardcoded in italiano nonostante il componente sia
    montato (senza prop locale) su tutte e 4 le home /it /en /fr /de — bug
@@ -21,7 +21,7 @@ const SECTION_IDS = [
   "section-story",
   "section-apartments",
   "section-highlights",
-  "section-price-comparison",
+  "section-availability",
   "section-ranking",
   "section-territorio",
   "section-vivere",
@@ -35,7 +35,7 @@ const LABELS: Record<Locale, Record<(typeof SECTION_IDS)[number], string>> = {
     "section-story": "La Mora",
     "section-apartments": "Appartamenti",
     "section-highlights": "Perché La Mora",
-    "section-price-comparison": "Prenota diretto",
+    "section-availability": "Prezzi e disponibilità",
     "section-ranking": "Riconoscimenti",
     "section-territorio": "Territorio",
     "section-vivere": "La Mora da vivere",
@@ -47,7 +47,7 @@ const LABELS: Record<Locale, Record<(typeof SECTION_IDS)[number], string>> = {
     "section-story": "La Mora",
     "section-apartments": "Apartments",
     "section-highlights": "Why La Mora",
-    "section-price-comparison": "Book directly",
+    "section-availability": "Prices and availability",
     "section-ranking": "Recognition",
     "section-territorio": "The area",
     "section-vivere": "Life at La Mora",
@@ -59,7 +59,7 @@ const LABELS: Record<Locale, Record<(typeof SECTION_IDS)[number], string>> = {
     "section-story": "La Mora",
     "section-apartments": "Appartements",
     "section-highlights": "Pourquoi La Mora",
-    "section-price-comparison": "Réserver en direct",
+    "section-availability": "Prix et disponibilités",
     "section-ranking": "Distinctions",
     "section-territorio": "Le territoire",
     "section-vivere": "Vivre La Mora",
@@ -71,7 +71,7 @@ const LABELS: Record<Locale, Record<(typeof SECTION_IDS)[number], string>> = {
     "section-story": "La Mora",
     "section-apartments": "Apartments",
     "section-highlights": "Warum La Mora",
-    "section-price-comparison": "Direkt buchen",
+    "section-availability": "Preise und Verfügbarkeit",
     "section-ranking": "Auszeichnungen",
     "section-territorio": "Die Umgebung",
     "section-vivere": "Leben in La Mora",

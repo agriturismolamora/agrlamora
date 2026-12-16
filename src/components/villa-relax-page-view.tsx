@@ -10,10 +10,12 @@ import { CertificationsMarquee } from "@/components/certifications-marquee";
 import { VillaBookingBar } from "@/components/villa-booking-bar";
 import { LastMinuteSection } from "@/components/last-minute-section";
 import { LocationMap } from "@/components/location-map";
-import { BbitWidgetCard } from "@/components/bbit-widget-card";
-import { bbitOfferteUrl } from "@/lib/bbit-widget-urls";
+import { BookingModalButton } from "@/components/booking-modal-button";
+import { StayRules } from "@/components/stay-rules";
+import { BbitOffersSection } from "@/components/bbit-offers-section";
 import {
   VILLA_ADDRESS,
+  VILLA_MAPS_URL,
   VILLA_HOST_NAME,
   VILLA_HOST_IMAGE,
   VILLA_CIN,
@@ -33,6 +35,13 @@ import { pageMetadata } from "@/lib/seo";
 import { StructuredData } from "@/components/structured-data";
 import { villaNode } from "@/lib/structured-data";
 import { ALT_VILLA_COUNTRYSIDE, ALT_VILLA_DINING, ALT_VILLA_EXTERIOR_CLASSIC, ALT_VILLA_POOL } from "@/data/photo-alts";
+
+const VILLA_BOOK_CTA: Record<Locale, string> = {
+  it: "Vedi prezzi e disponibilità",
+  en: "See prices and availability",
+  fr: "Voir prix et disponibilités",
+  de: "Preise und Termine ansehen",
+};
 
 const VILLA_OFFERS_WIDGET_TEXT: Record<Locale, { label: string; heading: string }> = {
   it: { label: "Offerte in corso", heading: "Le promozioni attive per Villa Relax" },
@@ -372,7 +381,7 @@ export function VillaRelaxPageView({ locale }: { locale: Locale }) {
   const outdoorFeatures = getVillaOutdoorFeatures(locale);
   const distances = getVillaDistances(locale);
   const whatsappUrl = `https://wa.me/${VILLA_WHATSAPP_NUMBER}?text=${encodeURIComponent(text.waMsg)}`;
-  const mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(`Villa Relax, ${VILLA_ADDRESS}`);
+  const mapsUrl = VILLA_MAPS_URL;
 
   return (
     <>
@@ -553,6 +562,18 @@ export function VillaRelaxPageView({ locale }: { locale: Locale }) {
               ))}
             />
           </div>
+
+          {/* Orari e riscaldamento accanto al pulsante che apre prezzi e
+              disponibilità: si leggono prima di prenotare. */}
+          <Reveal delay={80}>
+            <div className="mt-8 grid grid-cols-1 gap-8 rounded-[6px] border border-ink/10 bg-cream px-7 py-8 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12">
+              <StayRules locale={locale} struttura="villa" className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-[auto_auto_1fr] sm:gap-x-10 [&>div:nth-child(3)]:col-span-2 sm:[&>div:nth-child(3)]:col-span-1" />
+              <BookingModalButton className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-lg bg-raspberry px-7 font-sans text-[13px] font-semibold text-cream transition-[background-color,transform] duration-150 ease-out hover:bg-[#8a3844] active:scale-[0.98] motion-reduce:active:scale-100">
+                {VILLA_BOOK_CTA[locale]}
+                <span aria-hidden="true">→</span>
+              </BookingModalButton>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -702,17 +723,7 @@ export function VillaRelaxPageView({ locale }: { locale: Locale }) {
 
       <LastMinuteSection struttura="villa" locale={locale} />
 
-      <section className="bg-cream-dim py-16 sm:py-20">
-        <div className="mx-auto max-w-[680px] px-6 sm:px-10">
-          <BbitWidgetCard
-            label={VILLA_OFFERS_WIDGET_TEXT[locale].label}
-            heading={VILLA_OFFERS_WIDGET_TEXT[locale].heading}
-            scriptSrc={bbitOfferteUrl("villa")}
-            minHeight={120}
-            locale={locale}
-          />
-        </div>
-      </section>
+      <BbitOffersSection struttura="villa" label={VILLA_OFFERS_WIDGET_TEXT[locale].label} heading={VILLA_OFFERS_WIDGET_TEXT[locale].heading} />
 
       {/* Dove siamo: stessa sezione (e stessa posizione, in fondo prima di
           newsletter/footer) della home La Mora, con dati di Villa Relax. */}

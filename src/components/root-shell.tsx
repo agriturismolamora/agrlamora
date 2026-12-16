@@ -10,6 +10,8 @@ import { RichiesteModal } from "@/components/richieste-modal";
 import { CookieConsentManager } from "@/components/cookie-consent-manager";
 import { RoomsWidgetScript } from "@/components/rooms-widget-script";
 import { OctorateWidgetScript } from "@/components/octorate-widget-script";
+import { PromoClockProvider } from "@/hooks/use-promo-now";
+import { serverNow } from "@/lib/server-now";
 import type { Locale } from "@/lib/i18n";
 
 const cormorant = Cormorant_Garamond({
@@ -50,7 +52,7 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
         </a>
         <SiteHeader locale={locale} />
         <main id="main" tabIndex={-1}>
-          {children}
+          <PromoClockProvider now={serverNow()}>{children}</PromoClockProvider>
         </main>
         {/* Anno del ©: quello della build nell'HTML statico (stesso valore
             al server e all'hydration), poi l'anno del browser (site-footer). */}

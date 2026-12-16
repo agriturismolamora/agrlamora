@@ -2,6 +2,21 @@
 
 import { useEffect, useRef, useState } from "react";
 
+/* Sezione di un widget che non ha (ancora) nulla da mostrare: alta zero e
+   invisibile anche agli screen reader, ma larga quanto la pagina, così
+   l'iframe si misura bene. Mai display:none. */
+export const BBIT_HIDDEN_CLASS = "invisible h-0 overflow-hidden";
+
+/* Il widget ha risposto con almeno un'offerta: c'è del testo e non è
+   l'avviso "nessuna offerta in corso". Documento vuoto (script bloccato o
+   fornitore irraggiungibile) = nessuna offerta. */
+export function hasBbitOffers(body: HTMLElement): boolean {
+  if (body.querySelector(".bbit_avviso")) return false;
+  const copy = body.cloneNode(true) as HTMLElement;
+  copy.querySelectorAll("script, style, .bbit_footer, [class*='bbit_header']").forEach((el) => el.remove());
+  return copy.textContent !== null && copy.textContent.trim() !== "";
+}
+
 /* Contenitore per i widget bed-and-breakfast.it che iniettano contenuto via
    document.write (offerte, last minute, punti di interesse, richieste) —
    tutti diversi dal widget camere (rrp-widget-open-modal), che resta uno
@@ -33,9 +48,9 @@ export function BbitInlineWidget({
   minHeight?: number;
   className?: string;
   /* Richiamata ad ogni variazione di altezza del contenuto, col body
-     dell'iframe già popolato — usata da last-minute-section.tsx per
-     nascondere l'intera sezione quando il widget segnala "nessun last
-     minute in corso" (niente da mostrare, niente sezione vuota). */
+     dell'iframe già popolato — usata da last-minute-section.tsx
+     e bbit-offers-section.tsx per mostrare la sezione solo quando c'è
+     un'offerta (hasBbitOffers). */
   onContent?: (body: HTMLElement) => void;
 }) {
   const iframeRef = useRef<HTMLIFrameElement>(null);

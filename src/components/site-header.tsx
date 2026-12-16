@@ -9,6 +9,7 @@ import { withLocale, splitLocaleFromPath } from "@/lib/i18n";
 import { t } from "@/lib/dictionary";
 import { VillaLogoLink } from "@/components/villa-logo-link";
 import { BookingModalButton } from "@/components/booking-modal-button";
+import { VILLA_ADDRESS } from "@/data/villa";
 import { NO_DIRECT_BOOKING_PATHS } from "@/components/booking-bar";
 import { getActivePromos } from "@/data/promo";
 import { useNow } from "@/hooks/use-now";
@@ -717,7 +718,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
 
             <div className="mt-10 flex flex-col items-center gap-6 border-t border-cream/10 pt-10 sm:mt-12 sm:pt-12">
               <address className="text-center text-[14px] not-italic leading-[1.8] text-gold/90">
-                <p>Via Fonte Citerna, 7 — 06081 Assisi (PG)</p>
+                <p>{onVillaPage ? VILLA_ADDRESS : "Via Fonte Citerna, 7 — 06081 Assisi (PG)"}</p>
                 <p>
                   <a href={PHONE_TEL} className="transition-colors hover:text-cream">
                     {PHONE_DISPLAY}

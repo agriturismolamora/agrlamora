@@ -5,7 +5,7 @@ import type { Locale } from "@/lib/i18n";
    Solo offerte già descritte altrove nel sito, con link alla pagina o alla
    sezione che le spiega per intero: nessuna condizione, percentuale, data o
    cumulabilità nuova. Fonti: PROJECT-BRIEF.md (sezione 2, sconti; sezione 4,
-   Ottavo Centenario, Smartbox, cofanetti) e le pagine collegate. `href` è il
+   Smartbox, cofanetti) e le pagine collegate. `href` è il
    path italiano: la lingua la aggiunge withLocale() in pagina. */
 export type StandingOffer = {
   id: string;
@@ -41,7 +41,7 @@ export const STANDING_OFFERS: StandingOffer[] = [
   {
     id: "tariffa-non-rimborsabile",
     href: "/offerte/#tariffa-non-rimborsabile",
-    stat: "-10%",
+    stat: "-5%",
     text: {
       it: { title: "Tariffa non rimborsabile", body: "Rispetto alla tariffa flessibile, per chi ha già le date certe. Non è rimborsabile in caso di cancellazione." },
       en: { title: "Non-refundable rate", body: "Compared to the flexible rate, for those whose dates are fixed. It is not refundable in case of cancellation." },
@@ -60,16 +60,6 @@ export const STANDING_OFFERS: StandingOffer[] = [
       en: { title: "Reductions for children", body: "Ages 0 to 2 free; from 3 to under 8, 50% reduction; from 8 to under 11, 30% reduction. Tell us the children's ages when you book." },
       fr: { title: "Réductions pour les enfants", body: "De 0 à 2 ans gratuit ; de 3 ans à moins de 8 ans, réduction de 50 % ; de 8 ans à moins de 11 ans, réduction de 30 %. Indiquez l'âge des enfants lors de la réservation." },
       de: { title: "Ermäßigungen für Kinder", body: "0 bis 2 Jahre kostenlos; 3 bis unter 8 Jahre 50 % Ermäßigung; 8 bis unter 11 Jahre 30 % Ermäßigung. Geben Sie bei der Buchung das Alter der Kinder an." },
-    },
-  },
-  {
-    id: "ottavo-centenario",
-    href: "/ottavo-centenario-san-francesco/",
-    text: {
-      it: { title: "Ottavo Centenario di San Francesco", body: "Colazione bio inclusa per chi prenota direttamente dal sito ufficiale." },
-      en: { title: "8th Centenary of St. Francis", body: "Organic breakfast included for those who book directly through the official site." },
-      fr: { title: "8e Centenaire de Saint François", body: "Petit-déjeuner bio inclus pour une réservation directe sur le site officiel." },
-      de: { title: "800. Todestag des Heiligen Franziskus", body: "Bio-Frühstück inklusive bei Direktbuchung über die offizielle Website." },
     },
   },
   {

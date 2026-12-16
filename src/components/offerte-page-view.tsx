@@ -9,8 +9,7 @@ import { BookingModalButton } from "@/components/booking-modal-button";
 import { LocationMap } from "@/components/location-map";
 import { NewsletterSection } from "@/components/newsletter-section";
 import { CertificationsMarquee } from "@/components/certifications-marquee";
-import { BbitWidgetCard } from "@/components/bbit-widget-card";
-import { bbitOfferteUrl } from "@/lib/bbit-widget-urls";
+import { BbitOffersSection } from "@/components/bbit-offers-section";
 import type { Locale } from "@/lib/i18n";
 import { withLocale } from "@/lib/i18n";
 import { EUROCHOCOLATE_2026 } from "@/data/promo";
@@ -77,19 +76,19 @@ const IN_CORSO_LINK: Record<Locale, string> = {
 const METADATA_TEXT: Record<Locale, { title: string; description: string }> = {
   it: {
     title: "Offerte",
-    description: "Le condizioni reali riservate a chi prenota direttamente ad Agriturismo La Mora: -10% da 7 notti, -10% per chi torna, -10% con tariffa non rimborsabile.",
+    description: "Le condizioni reali riservate a chi prenota direttamente ad Agriturismo La Mora: -10% da 7 notti, -10% per chi torna, -5% con tariffa non rimborsabile.",
   },
   en: {
     title: "Direct booking offers in Assisi",
-    description: "The real conditions reserved for those who book directly with Agriturismo La Mora: -10% from 7 nights, -10% for returning guests, -10% with the non-refundable rate.",
+    description: "The real conditions reserved for those who book directly with Agriturismo La Mora: -10% from 7 nights, -10% for returning guests, -5% with the non-refundable rate.",
   },
   fr: {
     title: "Offres de réservation directe à Assise",
-    description: "Les conditions réelles réservées à ceux qui réservent directement chez Agriturismo La Mora : -10% à partir de 7 nuits, -10% pour les hôtes fidèles, -10% avec le tarif non remboursable.",
+    description: "Les conditions réelles réservées à ceux qui réservent directement chez Agriturismo La Mora : -10% à partir de 7 nuits, -10% pour les hôtes fidèles, -5% avec le tarif non remboursable.",
   },
   de: {
     title: "Direktbuchungs-Angebote in Assisi",
-    description: "Die echten Konditionen für alle, die direkt bei Agriturismo La Mora buchen: -10% ab 7 Nächten, -10% für wiederkehrende Gäste, -10% mit nicht rückerstattbarem Tarif.",
+    description: "Die echten Konditionen für alle, die direkt bei Agriturismo La Mora buchen: -10% ab 7 Nächten, -10% für wiederkehrende Gäste, -5% mit nicht rückerstattbarem Tarif.",
   },
 };
 
@@ -152,8 +151,8 @@ const TEXT: Record<
   it: {
     heroLabel: "Prenota direttamente · Assisi",
     heroTitle: "Le offerte di La Mora.",
-    introBody: "Prenotare direttamente con noi non è solo una questione di prezzo: significa avere accesso alle condizioni che riserviamo a chi sceglie di scriverci senza passare da un intermediario.",
-    badgeVantaggio: "Vantaggio diretto",
+    introBody: "Gli sconti per chi prenota con noi e le condizioni per averli.",
+    badgeVantaggio: "Sconto",
     badgeOfferta: "Offerta",
     o1Heading: "Più tempo a La Mora.",
     o1StatLabel: "Soggiorno minimo\n7 notti",
@@ -166,7 +165,7 @@ const TEXT: Record<
     o2WaMsg: "Ciao! Sono già stato vostro ospite e vorrei prenotare di nuovo.",
     o3Heading: "Blocca ora la tua tariffa.",
     o3StatLabel: "Rispetto alla\ntariffa flessibile",
-    o3Body: "Chi ha già le idee chiare sulle date può scegliere la tariffa non rimborsabile e risparmiare un altro 10%.",
+    o3Body: "Chi ha già le idee chiare sulle date può scegliere la tariffa non rimborsabile e pagare il 5% in meno.",
     o3Warning: "Attenzione: questa tariffa non è rimborsabile in caso di cancellazione.",
     o3Cta: "Prenota con questa tariffa",
     altreLabel: "Altre offerte",
@@ -177,16 +176,16 @@ const TEXT: Record<
     diversoWaMsg: "Ciao! Vorrei chiedere informazioni su un soggiorno a La Mora.",
     microItems: [
       { title: "Contatto diretto", text: "Scrivi a chi gestisce La Mora ogni giorno, non a un call center." },
-      { title: "Le offerte del sito", text: "Le condizioni qui sopra valgono solo per chi prenota direttamente con noi." },
-      { title: "Nessun intermediario", text: "Niente commissioni nascoste nel prezzo che vedi." },
+      { title: "Le offerte del sito", text: "Le condizioni qui sopra valgono per chi prenota con noi." },
+      { title: "Prezzi online", text: "Prezzi e giorni liberi sono nel calendario di prenotazione." },
     ],
     microCta: "Scopri gli appartamenti",
   },
   en: {
     heroLabel: "Book directly · Assisi",
     heroTitle: "La Mora's offers.",
-    introBody: "Booking directly with us isn't just about price: it means access to the conditions we reserve for those who choose to write to us without going through a middleman.",
-    badgeVantaggio: "Direct benefit",
+    introBody: "The discounts for guests who book with us, and how to get them.",
+    badgeVantaggio: "Discount",
     badgeOfferta: "Offer",
     o1Heading: "More time at La Mora.",
     o1StatLabel: "Minimum stay\n7 nights",
@@ -199,7 +198,7 @@ const TEXT: Record<
     o2WaMsg: "Hi! I've already stayed with you and I'd like to book again.",
     o3Heading: "Lock in your rate now.",
     o3StatLabel: "Compared to the\nflexible rate",
-    o3Body: "Those who already know their dates can choose the non-refundable rate and save another 10%.",
+    o3Body: "Those who already know their dates can choose the non-refundable rate and pay 5% less.",
     o3Warning: "Please note: this rate is non-refundable in case of cancellation.",
     o3Cta: "Book this rate",
     altreLabel: "Other offers",
@@ -210,16 +209,16 @@ const TEXT: Record<
     diversoWaMsg: "Hi! I'd like information about a stay at La Mora.",
     microItems: [
       { title: "Direct contact", text: "Write to the people who run La Mora every day, not a call centre." },
-      { title: "The offers on this site", text: "The conditions above only apply to those who book directly with us." },
-      { title: "No middleman", text: "No hidden commissions in the price you see." },
+      { title: "The offers on this site", text: "The conditions above apply to guests who book with us." },
+      { title: "Prices online", text: "Prices and free dates are in the booking calendar." },
     ],
     microCta: "Discover the apartments",
   },
   fr: {
     heroLabel: "Réservez directement · Assise",
     heroTitle: "Les offres de La Mora.",
-    introBody: "Réserver directement avec nous n'est pas qu'une question de prix : cela signifie avoir accès aux conditions que nous réservons à ceux qui choisissent de nous écrire sans passer par un intermédiaire.",
-    badgeVantaggio: "Avantage direct",
+    introBody: "Les remises pour ceux qui réservent chez nous, et les conditions pour en profiter.",
+    badgeVantaggio: "Remise",
     badgeOfferta: "Offre",
     o1Heading: "Plus de temps à La Mora.",
     o1StatLabel: "Séjour minimum\n7 nuits",
@@ -232,7 +231,7 @@ const TEXT: Record<
     o2WaMsg: "Bonjour ! J'ai déjà séjourné chez vous et je souhaiterais réserver à nouveau.",
     o3Heading: "Bloquez votre tarif dès maintenant.",
     o3StatLabel: "Par rapport au\ntarif flexible",
-    o3Body: "Ceux qui connaissent déjà leurs dates peuvent choisir le tarif non remboursable et économiser encore 10%.",
+    o3Body: "Ceux qui connaissent déjà leurs dates peuvent choisir le tarif non remboursable et payer 5 % de moins.",
     o3Warning: "Attention : ce tarif n'est pas remboursable en cas d'annulation.",
     o3Cta: "Réserver ce tarif",
     altreLabel: "Autres offres",
@@ -243,16 +242,16 @@ const TEXT: Record<
     diversoWaMsg: "Bonjour ! Je voudrais des informations sur un séjour à La Mora.",
     microItems: [
       { title: "Contact direct", text: "Écrivez à ceux qui gèrent La Mora chaque jour, pas à un centre d'appels." },
-      { title: "Les offres du site", text: "Les conditions ci-dessus ne s'appliquent qu'à une réservation directe avec nous." },
-      { title: "Aucun intermédiaire", text: "Aucune commission cachée dans le prix que vous voyez." },
+      { title: "Les offres du site", text: "Les conditions ci-dessus s'appliquent aux réservations faites chez nous." },
+      { title: "Prix en ligne", text: "Les prix et les dates libres sont dans le calendrier de réservation." },
     ],
     microCta: "Découvrir les appartements",
   },
   de: {
     heroLabel: "Direkt buchen · Assisi",
     heroTitle: "Die Angebote von La Mora.",
-    introBody: "Direkt bei uns zu buchen ist nicht nur eine Preisfrage: es bedeutet Zugang zu den Konditionen, die wir für alle reservieren, die sich entscheiden, uns ohne Vermittler zu schreiben.",
-    badgeVantaggio: "Direkter Vorteil",
+    introBody: "Die Rabatte für Buchungen bei uns und ihre Bedingungen.",
+    badgeVantaggio: "Rabatt",
     badgeOfferta: "Angebot",
     o1Heading: "Mehr Zeit bei La Mora.",
     o1StatLabel: "Mindestaufenthalt\n7 Nächte",
@@ -265,7 +264,7 @@ const TEXT: Record<
     o2WaMsg: "Hallo! Ich war bereits Ihr Gast und möchte erneut buchen.",
     o3Heading: "Sichern Sie sich jetzt Ihren Tarif.",
     o3StatLabel: "Im Vergleich zum\nflexiblen Tarif",
-    o3Body: "Wer seine Daten bereits kennt, kann den nicht rückerstattbaren Tarif wählen und weitere 10% sparen.",
+    o3Body: "Wer seine Daten bereits kennt, kann den nicht rückerstattbaren Tarif wählen und 5 % weniger zahlen.",
     o3Warning: "Achtung: dieser Tarif ist im Falle einer Stornierung nicht rückerstattbar.",
     o3Cta: "Diesen Tarif buchen",
     altreLabel: "Weitere Angebote",
@@ -276,8 +275,8 @@ const TEXT: Record<
     diversoWaMsg: "Hallo! Ich hätte gerne Informationen zu einem Aufenthalt bei La Mora.",
     microItems: [
       { title: "Direkter Kontakt", text: "Schreiben Sie an die, die La Mora jeden Tag führen, nicht an ein Callcenter." },
-      { title: "Die Angebote dieser Seite", text: "Die obigen Konditionen gelten nur bei Direktbuchung bei uns." },
-      { title: "Kein Vermittler", text: "Keine versteckten Provisionen im angezeigten Preis." },
+      { title: "Die Angebote dieser Seite", text: "Die obigen Konditionen gelten für Buchungen bei uns." },
+      { title: "Preise online", text: "Preise und freie Termine stehen im Buchungskalender." },
     ],
     microCta: "Die Apartments entdecken",
   },
@@ -494,7 +493,7 @@ export function OffertePageView({ locale }: { locale: Locale }) {
               {text.o3Heading}
             </h2>
             <div className="mt-6 flex items-baseline gap-3">
-              <span className="font-display text-[56px] leading-none text-raspberry">-10%</span>
+              <span className="font-display text-[56px] leading-none text-raspberry">-5%</span>
               <span className="whitespace-pre-line text-[13px] font-semibold uppercase tracking-[0.06em] text-ink-soft">
                 {text.o3StatLabel}
               </span>
@@ -606,17 +605,7 @@ export function OffertePageView({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className="bg-cream-dim py-16 sm:py-20">
-        <div className="mx-auto max-w-[680px] px-6 sm:px-10">
-          <BbitWidgetCard
-            label={OFFERS_WIDGET_TEXT[locale].label}
-            heading={OFFERS_WIDGET_TEXT[locale].heading}
-            scriptSrc={bbitOfferteUrl("lamora")}
-            minHeight={120}
-            locale={locale}
-          />
-        </div>
-      </section>
+      <BbitOffersSection struttura="lamora" label={OFFERS_WIDGET_TEXT[locale].label} heading={OFFERS_WIDGET_TEXT[locale].heading} />
 
       <LocationMap locale={locale} />
       <NewsletterSection locale={locale} />

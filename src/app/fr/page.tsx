@@ -11,7 +11,7 @@ import { DistancesSection } from "@/components/distances-section";
 import { ReviewsSection } from "@/components/reviews-section";
 import { ReviewGate } from "@/components/review-gate";
 import { getWriteReviewUrl } from "@/lib/google-reviews";
-import { PriceComparisonSection } from "@/components/price-comparison-section";
+import { AvailabilitySection } from "@/components/availability-section";
 import { BlogSection } from "@/components/blog-section";
 import { FacebookFeed } from "@/components/facebook-feed";
 import { LocationMap } from "@/components/location-map";
@@ -45,8 +45,7 @@ export const metadata: Metadata = getHomeMetadata("fr");
 
    BenefitMarquee (striscia di testo che scorreva con sconti/servizi) è
    stata rimossa su richiesta esplicita: i due sconti diretti (7+ notti,
-   clienti di ritorno) stanno nel confronto prezzi qui sotto e nella pagina
-   Offerte. Il PromoPopup compare solo mentre c'è una promo a tempo attiva
+   clienti di ritorno) stanno nella pagina Offerte. Il PromoPopup compare solo mentre c'è una promo a tempo attiva
    (src/data/promo.ts). */
 export default function Home() {
   return (
@@ -60,7 +59,7 @@ export default function Home() {
       <Suspense><ImmersiveStory locale="fr" /></Suspense>
       <Suspense><ApartmentsCarousel locale="fr" /></Suspense>
       <Suspense><StructureHighlights locale="fr" /></Suspense>
-      <Suspense><PriceComparisonSection locale="fr" /></Suspense>
+      <Suspense><AvailabilitySection locale="fr" /></Suspense>
       <Suspense><LastMinuteSection struttura="lamora" locale="fr" fallbackToOffers /></Suspense>
       <Suspense><RankingSection locale="fr" /></Suspense>
       <Suspense><BlogSection locale="fr" /></Suspense>

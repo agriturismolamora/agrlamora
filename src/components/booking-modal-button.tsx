@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, type CSSProperties, type ReactNode } from "react";
-import { openRoomsWidget } from "@/lib/rrp-widget";
+import { openRoomsWidget, type RoomsWidgetParams } from "@/lib/rrp-widget";
 
 /* Intensità del riflesso (classe .booking-sheen in globals.css) in base
    alla palette del pulsante, per non abbassare mai il contrasto del testo:
@@ -32,11 +32,14 @@ export function BookingModalButton({
   children,
   onClick,
   sheen = "soft",
+  params,
 }: {
   className?: string;
   children: ReactNode;
   onClick?: () => void;
   sheen?: keyof typeof SHEEN_CLASS;
+  /* Date già scelte in pagina, passate al motore. */
+  params?: RoomsWidgetParams;
 }) {
   const id = useId();
   return (
@@ -44,7 +47,7 @@ export function BookingModalButton({
       type="button"
       onClick={() => {
         onClick?.(); // es. chiudere il popup prima di aprire la prenotazione
-        openRoomsWidget();
+        openRoomsWidget(params);
       }}
       className={`rrp-widget-open-modal booking-sheen ${SHEEN_CLASS[sheen]} ${className}`}
       style={{ "--sheen-delay": sheenDelay(id) } as CSSProperties}

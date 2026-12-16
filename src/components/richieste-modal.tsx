@@ -1,14 +1,16 @@
 "use client";
 
+import { getCancellation } from "@/data/stay-info";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Fragment, useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
+import { Fragment, useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { APARTMENTS } from "@/data/apartments";
 import { LAMORA_LOGO_DARK_SMALL } from "@/data/logos";
 import { getVillaConfigurations, VILLA_LOGO_ALT, VILLA_LOGO_BLACK_SMALL, VILLA_MAX_GUESTS } from "@/data/villa";
 import type { Locale } from "@/lib/i18n";
 import { splitLocaleFromPath, withLocale } from "@/lib/i18n";
+import { nextDayInputValue, parseInputDate, useToday } from "@/lib/date-input";
 import { t } from "@/lib/dictionary";
 import {
   WEBMAIL_NAMES,
@@ -193,7 +195,7 @@ const TEXT: Record<Locale, Text> = {
   it: {
     fab: "Richiesta",
     title: "Invia una richiesta",
-    intro: "Ti rispondiamo noi direttamente, senza intermediari.",
+    intro: "Ti risponde Paolo in persona, entro 12 ore.",
     nome: "Nome",
     cognome: "Cognome",
     telefono: "Telefono",
@@ -248,7 +250,7 @@ const TEXT: Record<Locale, Text> = {
   en: {
     fab: "Request",
     title: "Send a request",
-    intro: "We answer you directly, no middlemen.",
+    intro: "Paolo will reply to you personally, within 12 hours.",
     nome: "First name",
     cognome: "Last name",
     telefono: "Phone",
@@ -303,7 +305,7 @@ const TEXT: Record<Locale, Text> = {
   fr: {
     fab: "Demande",
     title: "Envoyer une demande",
-    intro: "Nous vous répondons directement, sans intermédiaire.",
+    intro: "Paolo vous répond en personne, sous 12 heures.",
     nome: "Prénom",
     cognome: "Nom",
     telefono: "Téléphone",
@@ -358,7 +360,7 @@ const TEXT: Record<Locale, Text> = {
   de: {
     fab: "Anfrage",
     title: "Anfrage senden",
-    intro: "Wir antworten Ihnen direkt, ohne Vermittler.",
+    intro: "Paolo antwortet Ihnen persönlich, innerhalb von 12 Stunden.",
     nome: "Vorname",
     cognome: "Nachname",
     telefono: "Telefon",
@@ -411,33 +413,6 @@ const TEXT: Record<Locale, Text> = {
     si: "Ja",
   },
 };
-
-function todayInputValue() {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-}
-
-/* "Oggi" calcolato solo nel browser: le pagine sono generate in anticipo,
-   una data calcolata durante il render lato server resterebbe ferma al
-   giorno della build. Sul server (e in hydration) vale "", nessun min. */
-const subscribeNoop = () => () => {};
-function useToday() {
-  return useSyncExternalStore(subscribeNoop, todayInputValue, () => "");
-}
-
-/* I valori di <input type="date"> sono "YYYY-MM-DD": letti come date UTC
-   pure, così giorno successivo e numero di notti non slittano col fuso
-   orario del visitatore. */
-function parseInputDate(value: string) {
-  const [y, m, d] = value.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, d));
-}
-
-function nextDayInputValue(value: string) {
-  const d = parseInputDate(value);
-  d.setUTCDate(d.getUTCDate() + 1);
-  return d.toISOString().slice(0, 10);
-}
 
 function Field({ label, children, className }: { label: string; children: ReactNode; className?: string }) {
   return (
@@ -519,6 +494,7 @@ function CloseIcon() {
    tranne preferenza e messaggio; l'invio apre WhatsApp con il messaggio già
    compilato (nessun server nostro, nessun dato salvato dal sito). */
 function RequestForm({ struttura, locale, titleId }: { struttura: "lamora" | "villa"; locale: Locale; titleId: string }) {
+  const cancellation = getCancellation(locale);
   const text = TEXT[locale];
   const isVilla = struttura === "villa";
   const maxGuests = isVilla ? VILLA_MAX_GUESTS : LAMORA_MAX_GUESTS;
@@ -1074,6 +1050,7 @@ function RequestForm({ struttura, locale, titleId }: { struttura: "lamora" | "vi
         {text.invia}
         <span aria-hidden="true">→</span>
       </button>
+      {cancellation && <p className="text-center text-[12px] leading-[1.6] text-ink-soft">{cancellation.short}</p>}
       <p className="text-center text-[12px] leading-[1.6] text-ink-soft">
         {text.inviaNote}
         <br />

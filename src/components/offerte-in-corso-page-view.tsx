@@ -9,30 +9,27 @@ import { STANDING_OFFERS } from "@/data/standing-offers";
 import type { Locale } from "@/lib/i18n";
 import { withLocale } from "@/lib/i18n";
 import { SITE_URL, pageMetadata } from "@/lib/seo";
+import { serverNow } from "@/lib/server-now";
 import { LD_ID, type JsonLdNode } from "@/lib/structured-data";
 
 const PATH = "/offerte/offerte-in-corso/";
 
-/* Ora della build (pagina statica): stato delle promo nell'HTML generato e
-   nel JSON-LD. Nel browser lo ricalcola TimedPromos con l'ora reale. */
-const BUILT_AT = Date.now();
-
 const METADATA_TEXT: Record<Locale, { title: string; description: string }> = {
   it: {
     title: "Offerte in corso",
-    description: "Le promozioni a tempo attive ad Agriturismo La Mora, ad Assisi, e le altre offerte per chi prenota direttamente: sconti, colazione inclusa e cofanetti regalo, con le condizioni complete.",
+    description: "Le promozioni a tempo attive ad Agriturismo La Mora, ad Assisi, e le altre offerte per chi prenota direttamente: sconti e cofanetti regalo, con le condizioni complete.",
   },
   en: {
     title: "Current offers in Assisi",
-    description: "Time-limited promotions now running at Agriturismo La Mora in Assisi, plus the other offers for direct bookings: discounts, breakfast included and gift boxes, with full conditions.",
+    description: "Time-limited promotions now running at Agriturismo La Mora in Assisi, plus the other offers for direct bookings: discounts and gift boxes, with full conditions.",
   },
   fr: {
     title: "Offres en cours à Assise",
-    description: "Les promotions à durée limitée en cours à l'Agriturismo La Mora, à Assise, et les autres offres pour une réservation directe : remises, petit-déjeuner inclus et coffrets cadeaux, avec les conditions complètes.",
+    description: "Les promotions à durée limitée en cours à l'Agriturismo La Mora, à Assise, et les autres offres pour une réservation directe : remises et coffrets cadeaux, avec les conditions complètes.",
   },
   de: {
     title: "Aktuelle Angebote in Assisi",
-    description: "Zeitlich begrenzte Aktionen im Agriturismo La Mora in Assisi und die weiteren Angebote bei Direktbuchung: Rabatte, Frühstück inklusive und Geschenkboxen, mit allen Bedingungen.",
+    description: "Zeitlich begrenzte Aktionen im Agriturismo La Mora in Assisi und die weiteren Angebote bei Direktbuchung: Rabatte und Geschenkboxen, mit allen Bedingungen.",
   },
 };
 
@@ -66,7 +63,7 @@ const TEXT: Record<
     otherLabel: "Prenotando direttamente",
     otherHeading: "Le altre offerte di La Mora",
     offerCta: "Scopri l'offerta",
-    allOffers: "Tutti i vantaggi della prenotazione diretta",
+    allOffers: "Tutte le offerte",
   },
   en: {
     heroLabel: "Offers · Agriturismo La Mora",
@@ -78,7 +75,7 @@ const TEXT: Record<
     otherLabel: "When you book direct",
     otherHeading: "La Mora's other offers",
     offerCta: "See the offer",
-    allOffers: "All the benefits of booking direct",
+    allOffers: "All offers",
   },
   fr: {
     heroLabel: "Offres · Agriturismo La Mora",
@@ -90,7 +87,7 @@ const TEXT: Record<
     otherLabel: "En réservant en direct",
     otherHeading: "Les autres offres de La Mora",
     offerCta: "Voir l'offre",
-    allOffers: "Tous les avantages de la réservation directe",
+    allOffers: "Toutes les offres",
   },
   de: {
     heroLabel: "Angebote · Agriturismo La Mora",
@@ -102,19 +99,20 @@ const TEXT: Record<
     otherLabel: "Bei Direktbuchung",
     otherHeading: "Die weiteren Angebote von La Mora",
     offerCta: "Zum Angebot",
-    allOffers: "Alle Vorteile der Direktbuchung",
+    allOffers: "Alle Angebote",
   },
 };
 
 /* CollectionPage con l'elenco delle pagine in cui le offerte sono descritte
    (ItemList di link): niente schema Offer, perché prezzi, sconti e
    condizioni stanno nelle pagine collegate e non tutti sono certi. Le promo
-   a tempo entrano solo se attive alla build. */
-function collectionPageNode(locale: Locale, builtAt: number): JsonLdNode {
+   a tempo entrano solo se attive quando la pagina viene generata (le pagine
+   hanno `revalidate`: si rigenera almeno ogni ora). */
+function collectionPageNode(locale: Locale, now: number): JsonLdNode {
   const url = `${SITE_URL}${withLocale(locale, PATH)}`;
   const m = METADATA_TEXT[locale];
   const items = [
-    ...getActivePromos(builtAt).map((p) => ({ name: p.text[locale].title, url: `${SITE_URL}${withLocale(locale, promoArticlePath(p))}` })),
+    ...getActivePromos(now).map((p) => ({ name: p.text[locale].title, url: `${SITE_URL}${withLocale(locale, promoArticlePath(p))}` })),
     ...STANDING_OFFERS.map((o) => ({ name: o.text[locale].title, url: `${SITE_URL}${withLocale(locale, o.href)}` })),
   ];
   return {
@@ -143,7 +141,7 @@ export function OfferteInCorsoPageView({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <StructuredData locale={locale} path={PATH} nodes={[collectionPageNode(locale, BUILT_AT)]} />
+      <StructuredData locale={locale} path={PATH} nodes={[collectionPageNode(locale, serverNow())]} />
       <section className="relative flex h-[46vh] min-h-[340px] items-end overflow-hidden">
         <WatermarkedImage
           src="/images/home/foto dell agriturismo dall alto.webp"
@@ -171,7 +169,7 @@ export function OfferteInCorsoPageView({ locale }: { locale: Locale }) {
           <div className="mt-12">
             <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-olive-950">{text.activeLabel}</span>
             <h2 className="mb-8 mt-3 font-display text-[clamp(24px,2.8vw,32px)] font-normal leading-[1.2] text-ink">{text.activeHeading}</h2>
-            <TimedPromos locale={locale} builtAt={BUILT_AT} show="active" />
+            <TimedPromos locale={locale} show="active" />
           </div>
         </div>
       </section>
@@ -207,7 +205,7 @@ export function OfferteInCorsoPageView({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <TimedPromos locale={locale} builtAt={BUILT_AT} show="expired" />
+      <TimedPromos locale={locale} show="expired" />
 
       <section className="bg-cream py-14 text-center sm:py-16">
         <div className="mx-auto max-w-[640px] px-6 sm:px-10">

@@ -3,7 +3,7 @@
 import styles from "@/components/chocolate-theme.module.css";
 import { PROMOS, FACEBOOK_PAGE_URL, facebookOfferUrl, getPromoStatus, promoWhatsappUrl, type PromoId } from "@/data/promo";
 import { BookingModalButton } from "@/components/booking-modal-button";
-import { useNow } from "@/hooks/use-now";
+import { usePromoNow } from "@/hooks/use-promo-now";
 import type { Locale } from "@/lib/i18n";
 
 /* Box offerta riutilizzabile, configurato per articolo tramite il campo
@@ -11,11 +11,10 @@ import type { Locale } from "@/lib/i18n";
    alto e in fondo all'articolo.
 
    La validità è un testo DATATO nell'HTML statico ("dal 13 al 22 novembre
-   2026"), vero anche senza JavaScript. Lo stato "conclusa" si calcola solo
-   dopo il mount (useNow + getPromoStatus): il primo render è identico su
-   server e client (nessun hydration mismatch), e il contenitore delle CTA
-   ha altezza minima fissa, quindi lo scambio CTA → "Offerta conclusa" non
-   sposta il layout. A offerta conclusa spariscono anche i link Facebook
+   2026"), vero anche senza JavaScript. Lo stato "conclusa" è già nell'HTML
+   del server e si aggiorna nel browser (usePromoNow + getPromoStatus); il
+   contenitore delle CTA ha altezza minima fissa, quindi lo scambio CTA →
+   "Offerta conclusa" non sposta il layout. A offerta conclusa spariscono anche i link Facebook
    dell'offerta: nessun invito promozionale resta attivo.
 
    "Prenota" apre la stessa modale bed-and-breakfast.it di "Prenota ora"
@@ -34,8 +33,7 @@ export function PromoOfferBox({
 }) {
   const promo = PROMOS[promoId];
   const text = promo.text[locale];
-  const now = useNow();
-  const ended = now !== null && getPromoStatus(promo, now) === "expired";
+  const ended = getPromoStatus(promo, usePromoNow()) === "expired";
 
   const Heading = headingAs;
 

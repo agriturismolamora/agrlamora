@@ -9,7 +9,7 @@ const ARIA_LABEL: Record<Locale, string> = {
   de: "Zertifizierungen und Auszeichnungen",
 };
 
-/* Striscia certificazioni: scorrimento infinito via MarqueeTrack (rAF, non
+/* Striscia certificazioni: sotto 1280px scorrimento infinito via MarqueeTrack (rAF, non
    CSS @keyframes — su alcuni mobile la versione CSS restava ferma, vedi
    marquee-track.tsx), sfondo cream-dim per marcare visivamente il cambio
    di sezione. Tutti i loghi in public/certificazioni/, in un riquadro di
@@ -36,9 +36,14 @@ const CERTIFICATIONS: { src: string; alt: Record<Locale, string> }[] = [
   },
 ];
 
+/* Da 1280px i sei loghi stanno tutti in una riga (6 × 206px): ferma e
+   centrata, senza la seconda copia. Sotto, una copia è sempre più larga
+   dello schermo, quindi nello scorrimento non si vede mai un logo doppio. */
+const ALL_FIT = "(min-width: 1280px)";
+
 function CertLogo({ src, alt }: { src: string; alt: string }) {
   return (
-    <div className="flex shrink-0 items-center px-9 md:px-12">
+    <div className="flex shrink-0 items-center px-9 md:px-12 xl:px-6">
       <div className="relative h-16 w-[135px] md:h-[76px] md:w-[158px]">
         <Image src={src} alt={alt} fill unoptimized className="object-contain" />
       </div>
@@ -49,10 +54,18 @@ function CertLogo({ src, alt }: { src: string; alt: string }) {
 export function CertificationsMarquee({ locale }: { locale: Locale }) {
   return (
     <section aria-label={ARIA_LABEL[locale]} className="overflow-hidden bg-cream-dim py-8 md:py-10">
-      <MarqueeTrack className="flex w-max">
-        {[...CERTIFICATIONS, ...CERTIFICATIONS].map((cert, i) => (
-          <CertLogo key={`${cert.src}-${i}`} src={cert.src} alt={cert.alt[locale]} />
-        ))}
+      <MarqueeTrack className="flex w-max xl:w-full" stillFrom={ALL_FIT}>
+        <div className="flex xl:mx-auto">
+          {CERTIFICATIONS.map((cert) => (
+            <CertLogo key={cert.src} src={cert.src} alt={cert.alt[locale]} />
+          ))}
+        </div>
+        {/* Seconda copia: serve solo al ciclo, gli screen reader la saltano. */}
+        <div aria-hidden="true" className="flex xl:hidden">
+          {CERTIFICATIONS.map((cert) => (
+            <CertLogo key={cert.src} src={cert.src} alt="" />
+          ))}
+        </div>
       </MarqueeTrack>
     </section>
   );

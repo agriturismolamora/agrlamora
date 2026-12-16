@@ -80,19 +80,19 @@ const TEXT: Record<
 const METADATA_TEXT: Record<Locale, { title: string; description: string }> = {
   it: {
     title: "Appartamenti ad Assisi",
-    description: "Cinque appartamenti indipendenti ad Assisi, da 4 a 8 posti letto, con piscina, giardino e cucina. Prenotazione diretta senza commissioni e con sconti.",
+    description: "Cinque appartamenti indipendenti ad Assisi, da 4 a 8 posti letto, con piscina, giardino e cucina. Prezzi e date libere online, -10% da 7 notti.",
   },
   en: {
     title: "Self-catering apartments in Assisi, Umbria",
-    description: "Five independent self-catering apartments in Assisi, sleeping 4 to 8, with pool, garden and full kitchen. Book direct: no commission, with exclusive discounts.",
+    description: "Five independent self-catering apartments in Assisi, sleeping 4 to 8, with pool, garden and full kitchen. Prices and free dates online, 10% off from 7 nights.",
   },
   fr: {
     title: "Location d'appartements à Assise, en Ombrie",
-    description: "Cinq appartements indépendants à Assise, de 4 à 8 couchages, avec piscine, jardin et cuisine équipée. Réservation directe sans commission, avec réductions.",
+    description: "Cinq appartements indépendants à Assise, de 4 à 8 couchages, avec piscine, jardin et cuisine équipée. Prix et dates libres en ligne, -10 % dès 7 nuits.",
   },
   de: {
     title: "Ferienwohnungen in Assisi, Umbrien",
-    description: "Fünf unabhängige Ferienwohnungen in Assisi für 4 bis 8 Personen, mit Pool, Garten und eigener Küche. Direkt buchen: ohne Provision, mit Rabatten.",
+    description: "Fünf unabhängige Ferienwohnungen in Assisi für 4 bis 8 Personen, mit Pool, Garten und eigener Küche. Preise und freie Termine online, 10 % Rabatt ab 7 Nächten.",
   },
 };
 

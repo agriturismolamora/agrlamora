@@ -12,7 +12,8 @@ import { ALT_VILLA_DINING, ALT_VILLA_POOL, type LocalizedAlt } from "@/data/phot
 
 export type GalleryImage = { src: string; alt: string };
 
-export const VILLA_ADDRESS = "Via Di Bassano, 19 — 06081 Assisi (PG)";
+export const VILLA_ADDRESS = "Via di Bassano 19, 06081 Rivotorto di Assisi (PG)";
+export const VILLA_MAPS_URL = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(`Villa Relax, ${VILLA_ADDRESS}`);
 
 export const VILLA_HOST_NAME = "Paolo";
 export const VILLA_HOST_IMAGE = "/images/villa/paologestoreagriturismolamora.webp";

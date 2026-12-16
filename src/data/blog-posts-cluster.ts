@@ -9,7 +9,7 @@ import { TRASIMENO_VELE_PHOTO, type CreditedPhoto } from "@/data/photo-credits";
 
    Fatti di La Mora SOLO da PROJECT-BRIEF.md (sezioni 2, 3, 4-bis, 4-ter):
    animali ammessi in Gemelli e Sagittario, al piano terra con giardino
-   privato (mai "recintato"), 25 € a soggiorno, guinzaglio nelle aree
+   privato (recintato solo Gemelli), 25 € a soggiorno, guinzaglio nelle aree
    comuni, taglia e tipo nel modulo; parco giochi sempre libero sotto la
    supervisione degli adulti; piscina 6×12 m dal 1° maggio al 28 settembre,
    9:00–19:00, cuffia obbligatoria per i bambini fino a 16 anni; riduzioni
@@ -615,7 +615,7 @@ export const FAMILY_CHOICE_POST: Record<Locale, BlogPost> = {
       },
       {
         type: "p",
-        text: "Tutti gli appartamenti di La Mora hanno la cucina attrezzata. La colazione bio si serve ogni mattina dalle 8:00 alle 9:30, e alcune tariffe dirette la includono.",
+        text: "Tutti gli appartamenti di La Mora hanno la cucina attrezzata. La colazione bio si serve ogni mattina dalle 8:00 alle 9:30, e costa 5 € a persona al giorno.",
       },
       { type: "h2", text: "Dove giocano i bambini?" },
       {
@@ -752,7 +752,7 @@ export const FAMILY_CHOICE_POST: Record<Locale, BlogPost> = {
       },
       {
         type: "p",
-        text: "All La Mora's apartments have a fully equipped kitchen. The organic breakfast is served every morning from 8:00 to 9:30, and some direct rates include it.",
+        text: "All La Mora's apartments have a fully equipped kitchen. The organic breakfast is served every morning from 8:00 to 9:30, and costs €5 per person per day.",
       },
       { type: "h2", text: "Where do the children play?" },
       {
@@ -889,7 +889,7 @@ export const FAMILY_CHOICE_POST: Record<Locale, BlogPost> = {
       },
       {
         type: "p",
-        text: "Tous les appartements de La Mora disposent d'une cuisine équipée. Le petit-déjeuner bio est servi chaque matin de 8h00 à 9h30, et certains tarifs directs l'incluent.",
+        text: "Tous les appartements de La Mora disposent d'une cuisine équipée. Le petit-déjeuner bio est servi chaque matin de 8h00 à 9h30, et coûte 5 € par personne et par jour.",
       },
       { type: "h2", text: "Où jouent les enfants ?" },
       {
@@ -1026,7 +1026,7 @@ export const FAMILY_CHOICE_POST: Record<Locale, BlogPost> = {
       },
       {
         type: "p",
-        text: "Alle Ferienwohnungen des La Mora haben eine ausgestattete Küche. Das Bio-Frühstück wird jeden Morgen von 8:00 bis 9:30 Uhr serviert, und einige Direkttarife schließen es ein.",
+        text: "Alle Ferienwohnungen des La Mora haben eine ausgestattete Küche. Das Bio-Frühstück wird jeden Morgen von 8:00 bis 9:30 Uhr serviert, und kostet 5 € pro Person und Tag.",
       },
       { type: "h2", text: "Wo spielen die Kinder?" },
       {

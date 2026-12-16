@@ -92,8 +92,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1
    italiana): popup a tema cioccolato che porta all'articolo. Senza promo
    attive il componente non rende nulla: scaduta l'ultima promo il popup
    non compare più, e non torna il vecchio popup di prenotazione diretta
-   (rimosso: i due sconti diretti restano nel confronto prezzi della home e
-   nella pagina Offerte).
+   (rimosso: i due sconti diretti restano nella pagina Offerte).
    Lo stato della promo si legge nel browser, dopo il mount (il sito è
    statico): il popup compare comunque solo dopo un ritardo, quindi non c'è
    alcun contenuto server da far combaciare.

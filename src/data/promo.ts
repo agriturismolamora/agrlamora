@@ -15,10 +15,13 @@ import { EUROCHOCOLATE_2024_PHOTO, type CreditedPhoto } from "@/data/photo-credi
    Le date sono interpretate nel fuso Europe/Rome: `endsAt` è l'ultimo
    istante di validità (fine giornata, ora italiana). Lo stato di una promo
    si legge SOLO da getPromoStatus() / getActivePromos() qui sotto, mai con
-   confronti di date sparsi nei componenti. Il sito è statico (SSG), quindi
-   lo stato va calcolato nel browser, DOPO il mount (hook useNow(), vedi
-   src/hooks/use-now.ts): mai durante il render statico, altrimenti HTML del
-   server e del client divergerebbero. Scaduta una promo, il sito smette da
+   confronti di date sparsi nei componenti. L'ora si prende così:
+   - contenuti della pagina (card, righe, box): usePromoNow(), giusta già
+     nell'HTML del server (src/hooks/use-promo-now.tsx);
+   - metadata e JSON-LD: serverNow() (src/lib/server-now.ts), nelle pagine
+     con `revalidate`, che si rigenerano senza ripubblicare il sito;
+   - popup ed etichetta dell'header: useNow(), solo nel browser.
+   Scaduta una promo, il sito smette da
    solo di mostrarla: niente popup, niente etichetta nell'header, "Offerta
    conclusa" dove resta citata. */
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { getDeposit } from "@/data/stay-info";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useApartmentsSectionActive } from "@/hooks/use-apartments-active";
@@ -69,12 +70,12 @@ function getRules(locale: Locale): Rule[] {
       },
       {
         keywords: ["colazione", "breakfast"],
-        reply: "La colazione biologica è servita ogni mattina dalle 8:00 alle 9:30: dolci tipici umbri di alta pasticceria, frutta di stagione, dolce incluso in alcune tariffe (altrimenti 5€/persona/giorno) e salato su richiesta (+10€). Opzione senza glutine: +5€ a persona.",
+        reply: "La colazione biologica è servita ogni mattina dalle 8:00 alle 9:30: dolci tipici umbri di alta pasticceria, frutta di stagione, colazione dolce a 5€ a persona al giorno, salato su richiesta (+10€). Opzione senza glutine: +5€ a persona.",
         cta: { label: "Scopri la colazione bio", href: withLocale(locale, "/agriturismo-con-colazione-inclusa-assisi/") },
       },
       {
         keywords: ["cane", "cani", "gatt", "animal", "pet"],
-        reply: "Sì, siamo pet friendly: gli appartamenti Gemelli e Sagittario, con giardino privato, accolgono animali (25€/soggiorno). Negli altri tre — Pesci, Acquario e Bilancia — sono ammessi solo animali di piccola taglia, previo accordo con il proprietario, sempre a 25€/soggiorno.",
+        reply: "Sì, siamo pet friendly: gli appartamenti Gemelli e Sagittario, con giardino privato (quello di Gemelli è recintato), accolgono animali (25€/soggiorno). Negli altri tre — Pesci, Acquario e Bilancia — sono ammessi solo animali di piccola taglia, previo accordo con il proprietario, sempre a 25€/soggiorno.",
       },
       {
         // Culla: 15 € a soggiorno a La Mora e a Villa Relax (brief, ottobre 2026).
@@ -98,7 +99,7 @@ function getRules(locale: Locale): Rule[] {
       },
       {
         keywords: ["sconto", "diretta", "caparra"],
-        reply: "Prenotando direttamente hai il 10% di sconto per soggiorni da 7 notti, e un altro 10% se sei già stato nostro ospite. Si versa il 25% come caparra, il saldo si paga all'arrivo.",
+        reply: `Prenotando direttamente hai il 10% di sconto per soggiorni da 7 notti, e un altro 10% se sei già stato nostro ospite. ${getDeposit("it").sentence}`,
         cta: bookingCta,
       },
       {
@@ -130,12 +131,12 @@ function getRules(locale: Locale): Rule[] {
       },
       {
         keywords: ["breakfast"],
-        reply: "Organic breakfast is served every morning from 8am to 9:30am: fine Umbrian pastries, seasonal fruit, sweet breakfast included in some rates (otherwise €5/person/day) and savoury on request (+€10). Gluten-free option: +€5 per person.",
+        reply: "Organic breakfast is served every morning from 8am to 9:30am: fine Umbrian pastries, seasonal fruit, sweet breakfast at €5 per person per day, savoury on request (+€10). Gluten-free option: +€5 per person.",
         cta: { label: "Discover the organic breakfast", href: withLocale(locale, "/agriturismo-con-colazione-inclusa-assisi/") },
       },
       {
         keywords: ["dog", "cat", "pet", "animal"],
-        reply: "Yes, we're pet friendly: Gemelli and Sagittario, with a private garden, welcome pets (€25/stay). In the other three — Pesci, Acquario and Bilancia — only small pets are allowed, subject to the owner's agreement, also at €25/stay.",
+        reply: "Yes, we're pet friendly: Gemelli and Sagittario, with a private garden (Gemelli's is fenced), welcome pets (€25/stay). In the other three — Pesci, Acquario and Bilancia — only small pets are allowed, subject to the owner's agreement, also at €25/stay.",
       },
       {
         // Culla: 15 € a soggiorno a La Mora e a Villa Relax (brief, ottobre 2026).
@@ -159,7 +160,7 @@ function getRules(locale: Locale): Rule[] {
       },
       {
         keywords: ["discount", "direct", "deposit"],
-        reply: "Booking directly gets you 10% off stays of 7 nights or more, plus another 10% if you've stayed with us before. A 25% deposit is due at booking, the balance on arrival.",
+        reply: `Booking directly gets you 10% off stays of 7 nights or more, plus another 10% if you've stayed with us before. ${getDeposit("en").sentence}`,
         cta: bookingCta,
       },
       {
@@ -191,12 +192,12 @@ function getRules(locale: Locale): Rule[] {
       },
       {
         keywords: ["petit-déjeuner", "petit déjeuner"],
-        reply: "Le petit-déjeuner biologique est servi chaque matin de 8h à 9h30 : pâtisseries typiques d'Ombrie, fruits de saison, formule sucrée incluse dans certains tarifs (sinon 5€/personne/jour) et salée sur demande (+10€). Option sans gluten : +5€ par personne.",
+        reply: "Le petit-déjeuner biologique est servi chaque matin de 8h à 9h30 : pâtisseries typiques d'Ombrie, fruits de saison, formule sucrée à 5€ par personne et par jour, salée sur demande (+10€). Option sans gluten : +5€ par personne.",
         cta: { label: "Découvrir le petit-déjeuner bio", href: withLocale(locale, "/agriturismo-con-colazione-inclusa-assisi/") },
       },
       {
         keywords: ["chien", "chat", "animal", "animaux"],
-        reply: "Oui, nous acceptons les animaux : Gemelli et Sagittario, avec jardin privé, accueillent les animaux (25€/séjour). Dans les trois autres — Pesci, Acquario et Bilancia — seuls les animaux de petite taille sont admis, avec l'accord préalable du propriétaire, toujours à 25€/séjour.",
+        reply: "Oui, nous acceptons les animaux : Gemelli et Sagittario, avec jardin privé (celui de Gemelli est clôturé), accueillent les animaux (25€/séjour). Dans les trois autres — Pesci, Acquario et Bilancia — seuls les animaux de petite taille sont admis, avec l'accord préalable du propriétaire, toujours à 25€/séjour.",
       },
       {
         // Culla: 15 € a soggiorno a La Mora e a Villa Relax (brief, ottobre 2026).
@@ -220,7 +221,7 @@ function getRules(locale: Locale): Rule[] {
       },
       {
         keywords: ["réduction", "directe", "acompte"],
-        reply: "En réservant directement, vous avez 10% de réduction pour les séjours de 7 nuits ou plus, et encore 10% si vous avez déjà séjourné chez nous. Un acompte de 25% est versé à la réservation, le solde à l'arrivée.",
+        reply: `En réservant directement, vous avez 10% de réduction pour les séjours de 7 nuits ou plus, et encore 10% si vous avez déjà séjourné chez nous. ${getDeposit("fr").sentence}`,
         cta: bookingCta,
       },
       {
@@ -252,12 +253,12 @@ function getRules(locale: Locale): Rule[] {
       },
       {
         keywords: ["frühstück"],
-        reply: "Das Bio-Frühstück wird jeden Morgen von 8 bis 9:30 Uhr serviert: feines umbrisches Gebäck, saisonales Obst, süßes Frühstück in manchen Tarifen inklusive (sonst 5€/Person/Tag) und herzhaft auf Anfrage (+10€). Glutenfreie Option: +5€ pro Person.",
+        reply: "Das Bio-Frühstück wird jeden Morgen von 8 bis 9:30 Uhr serviert: feines umbrisches Gebäck, saisonales Obst, süßes Frühstück für 5€ pro Person und Tag, herzhaft auf Anfrage (+10€). Glutenfreie Option: +5€ pro Person.",
         cta: { label: "Bio-Frühstück entdecken", href: withLocale(locale, "/agriturismo-con-colazione-inclusa-assisi/") },
       },
       {
         keywords: ["hund", "katze", "haustier", "tier"],
-        reply: "Ja, wir sind haustierfreundlich: Gemelli und Sagittario mit privatem Garten nehmen Haustiere auf (25€/Aufenthalt). In den anderen drei — Pesci, Acquario und Bilancia — sind nur kleine Haustiere erlaubt, nach Absprache mit dem Eigentümer, ebenfalls für 25€/Aufenthalt.",
+        reply: "Ja, wir sind haustierfreundlich: Gemelli und Sagittario mit privatem Garten (der von Gemelli ist eingezäunt) nehmen Haustiere auf (25€/Aufenthalt). In den anderen drei — Pesci, Acquario und Bilancia — sind nur kleine Haustiere erlaubt, nach Absprache mit dem Eigentümer, ebenfalls für 25€/Aufenthalt.",
       },
       {
         // Culla: 15 € a soggiorno a La Mora e a Villa Relax (brief, ottobre 2026).
@@ -281,7 +282,7 @@ function getRules(locale: Locale): Rule[] {
       },
       {
         keywords: ["rabatt", "direkt", "anzahlung"],
-        reply: "Bei Direktbuchung erhalten Sie 10% Rabatt ab 7 Nächten und weitere 10%, wenn Sie schon einmal bei uns waren. Eine Anzahlung von 25% ist bei der Buchung fällig, der Rest bei Ankunft.",
+        reply: `Bei Direktbuchung erhalten Sie 10% Rabatt ab 7 Nächten und weitere 10%, wenn Sie schon einmal bei uns waren. ${getDeposit("de").sentence}`,
         cta: bookingCta,
       },
       {

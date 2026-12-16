@@ -15,8 +15,8 @@ Sintesi operativa del kick-off, organizzata per sviluppo. Brand identity invaria
   - Dotazioni comuni a tutte le unità (da riportare in ogni scheda): TV satellitare, specchi, porta valigie, biancheria da letto e da bagno, cucina attrezzata, cassaforte, aria condizionata, Wi-Fi, parcheggio gratuito all'interno della struttura, barbecue in comune (incluso) — ultimi due aggiunti su indicazione del titolare il 29/09/2026
   - Servizi della struttura con sezione dedicata in ogni scheda: lavatrice in comune, uso incluso (29/09/2026 — nessuna foto disponibile, nessun altro dettaglio confermato)
 - **Piscina** — pagina dedicata: aperta dal 1° maggio al 28 settembre, orario giornaliero 09:00–19:00; nelle ore più calde viene azionata anche una fontana idromassaggio
-- **Colazione** — pagina dedicata: bio, dalle 08:00 alle 09:30, dolce inclusa/opzionale 5€ p/giorno, supplemento salata +10€ a persona, supplemento senza glutine +5€ (quindi 10€ se richiesta anche la dolce), offerta variabile in base a stagionalità/prodotti locali (dolci tipici umbri di alta pasticceria — non più fatti in casa —, frutta di stagione, caffè/cappuccino/tea/ginseng su richiesta)
-- **Villa Relax** — pagina dedicata: villa indipendente, stessa proprietà/P.IVA di Agriturismo La Mora ma immobile e indirizzo distinti (Via Di Bassano, 19 — Assisi PG), gestita dallo stesso host (Paolo). NON è uno dei 5 appartamenti. Fino a 16 ospiti su 6 camere da letto (bagno/doccia privati ciascuna), prenotabile per intero o in due porzioni (6 e 10 persone). Piscina privata, giardino, gazebo, barbecue, campo da calcetto in erba, ping pong, **colonnina di ricarica elettrica da 7 kW** (confermata dal titolare il 13/10/2026; quella di La Mora è da 22 kW, vedi sezione 2), culla su richiesta a 15 € a soggiorno (confermata il 21/10/2026). Booking bar dedicata, separata da quella degli appartamenti. Dati verificati navigando il sito reale https://www.villaassisi.it/it/ il 5 settembre 2026 (dettagli completi in src/data/villa.ts) — non un confronto in tempo reale, non va fatto scraping automatico e continuo.
+- **Colazione** — pagina dedicata: bio, dalle 08:00 alle 09:30, dolce 5€ a persona al giorno (mai "inclusa per chi prenota diretto": dicembre 2026), supplemento salata +10€ a persona, supplemento senza glutine +5€ (quindi 10€ se richiesta anche la dolce), offerta variabile in base a stagionalità/prodotti locali (dolci tipici umbri di alta pasticceria — non più fatti in casa —, frutta di stagione, caffè/cappuccino/tea/ginseng su richiesta)
+- **Villa Relax** — pagina dedicata: villa indipendente, stessa proprietà/P.IVA di Agriturismo La Mora ma immobile e indirizzo distinti (Via di Bassano 19, 06081 Rivotorto di Assisi PG), gestita dallo stesso host (Paolo). NON è uno dei 5 appartamenti. Fino a 16 ospiti su 6 camere da letto (bagno/doccia privati ciascuna), prenotabile per intero o in due porzioni (6 e 10 persone). Piscina privata, giardino, gazebo, barbecue, campo da calcetto in erba, ping pong, **colonnina di ricarica elettrica da 7 kW** (confermata dal titolare il 13/10/2026; quella di La Mora è da 22 kW, vedi sezione 2), culla su richiesta a 15 € a soggiorno (confermata il 21/10/2026). Booking bar dedicata, separata da quella degli appartamenti. Dati verificati navigando il sito reale https://www.villaassisi.it/it/ il 5 settembre 2026 (dettagli completi in src/data/villa.ts) — non un confronto in tempo reale, non va fatto scraping automatico e continuo.
 - **Guida di benvenuto** — creata dal titolare (PDF). NON un link Drive scaricabile dal sito (rimosso su richiesta): il pulsante "Richiedi la guida su WhatsApp", ben visibile in alto su ogni pagina appartamento e nella sezione "Gli appartamenti" della home, apre la chat WhatsApp dell'agriturismo, dove la guida è già pronta (link in src/data/apartments.ts, BROCHURE_WHATSAPP_URL)
 - **Attività & Servizi** — e-bike, cavalli dell'azienda agricola (solo da vedere, vedi nota sezione 3), parco giochi + babysitting, cucina bio (dettaglio sezione 3)
 - **Promozioni & Cofanetti regalo** — vedi sezione 4
@@ -39,19 +39,23 @@ Cartelle immagini per tutti i 5 appartamenti già pronte in `public/images/siste
 **Sconti:**
 - Soggiorno minimo 7 notti → **-10%**
 - Cliente di ritorno (dalla 2ª prenotazione) → **-10%**
-- Tariffa non rimborsabile → **-10%** rispetto alla rimborsabile
+- Tariffa non rimborsabile → **-5%** rispetto alla rimborsabile (come nel motore, dicembre 2026; prima -10%)
 
 **Pagamento:**
-- Caparra **25%** al momento della prenotazione — bonifico bancario, carta di credito (Stripe), PayPal (incl. pagamento a 3 rate)
+- Caparra **30%** (Paolo, 16/12/2026; prima 25%) al momento della prenotazione — bonifico bancario, carta di credito (Stripe), PayPal (incl. pagamento a 3 rate)
 - Saldo all'arrivo
 - Due tariffe: rimborsabile / non rimborsabile
 
 **Politiche di cancellazione:**
-| Stagione | Preavviso disdetta | No-show |
-|---|---|---|
-| Bassa | 7 giorni | Perde la caparra |
-| Media | 14 giorni | Paga l'intero importo |
-| Alta (lug–ago) | 21 giorni | Paga l'intero importo |
+Uguali tutto l'anno, per La Mora e Villa Relax (Paolo, 16/12/2026; sostituiscono quelle per stagione):
+
+| Quando si cancella | Cosa si paga |
+|---|---|
+| Fino a 21 giorni prima dell'arrivo | Nulla |
+| Da 20 a 8 giorni prima | Si perde la caparra del 30% |
+| Ultimi 7 giorni o mancato arrivo | L'intero importo |
+
+Sul sito restano nascoste finché il motore di bed-and-breakfast.it di La Mora non dice lo stesso (vedi 7-bis).
 
 **Conferma:** unificare in un unico flusso richiesta/conferma immediata (dettaglio da definire: conferma immediata se disponibilità certa, altrimenti richiesta con risposta manuale).
 
@@ -65,7 +69,7 @@ Cartelle immagini per tutti i 5 appartamenti già pronte in `public/images/siste
 - Checkbox presenza animali → se selezionata, redirect automatico alle sole unità pet-friendly (**confermato: solo Gemelli e Sagittario**)
 
 **Animali:**
-- 25€/soggiorno, in Gemelli e Sagittario (gli unici due con giardino privato). Su indicazione del titolare (ottobre 2026) il giardino NON va descritto come "recintato" in nessun testo.
+- 25€/soggiorno, in Gemelli e Sagittario (gli unici due con giardino privato). Il giardino di **Gemelli è recintato** (confermato dal titolare, dicembre 2026: supera l'indicazione di ottobre). Quello di Sagittario resta "privato": non scriverlo recintato.
 - Dropdown taglia + razza, con blacklist per razze considerate pericolose (sistema segnala "non accettato")
 - Nota obbligatoria: guinzaglio all'interno della struttura
 - Negli altri tre appartamenti (Pesci, Acquario, Bilancia): ammessi solo animali di piccola taglia, previo accordo diretto col proprietario, sempre a 25€/soggiorno (confermato dal titolare)
@@ -100,7 +104,7 @@ Cartelle immagini per tutti i 5 appartamenti già pronte in `public/images/siste
 
 ## 4. Promozioni & Cofanetti regalo
 
-**Promo Ottavo Centenario di San Francesco** — colazione bio inclusa per chi prenota direttamente dal sito ufficiale. **Contenuto permanente** (non a tempo), landing page dedicata da ricreare (attuale: [/agriturismo-con-colazione-inclusa-assisi/](https://www.agriturismoinassisi.it/agriturismo-con-colazione-inclusa-assisi/)).
+**Promo Ottavo Centenario di San Francesco** — la colazione inclusa per chi prenota diretto non vale più (dicembre 2026): la pagina resta, senza offerta. **Contenuto permanente** (non a tempo), landing page dedicata da ricreare (attuale: [/agriturismo-con-colazione-inclusa-assisi/](https://www.agriturismoinassisi.it/agriturismo-con-colazione-inclusa-assisi/)).
 
 **Smartbox** — redirect esterno verso [https://myaccount.smartbox.com/it/voucher/register/](https://myaccount.smartbox.com/it/voucher/register/) (registrazione voucher, gestita interamente da Smartbox, nessuna integrazione lato nostro oltre al link).
 
@@ -119,7 +123,7 @@ Cartelle immagini per tutti i 5 appartamenti già pronte in `public/images/siste
 
 Pagine sul sito: `/vacanza-con-animali/` e `/vacanza-in-famiglia/` (dati in `src/data/hubs.ts`).
 
-- **Supplemento animali**: 25 € a soggiorno. Appartamenti pet friendly: solo Gemelli e Sagittario (negli altri, piccola taglia previo accordo, vedi sezione 2). Il modulo richieste ha taglia e tipo di animale. **Non dichiarare "giardini recintati".**
+- **Supplemento animali**: 25 € a soggiorno. Appartamenti pet friendly: solo Gemelli e Sagittario (negli altri, piccola taglia previo accordo, vedi sezione 2). Il modulo richieste ha taglia e tipo di animale. **Giardino recintato: solo Gemelli** (dicembre 2026), mai Sagittario.
 - **Culla**: 15 € a soggiorno (sostituisce i 10 € precedenti), su richiesta, **anche a Villa Relax** (21/10/2026: `src/data/villa.ts`, pagina Villa, JSON-LD, chat). **Non menzionare i seggioloni.**
 - **Riduzioni bambini** (gestite nella sezione sconti di bed-and-breakfast.it): 0–2 anni gratis; da 3 a 8 anni non compiuti 50%; da 8 a 11 anni non compiuti 30%. Il titolare non ha detto su quale voce si applicano: sul sito solo "riduzioni per i bambini" con le fasce e l'invito a indicare le età in prenotazione, senza dire che il motore le applica da solo. Da chiarire: confine a 8 anni (un bambino di 2 anni e mezzo? e chi ha esattamente 8 anni ricade nella fascia 30%?) e base di applicazione.
 - **Parco giochi**: sempre libero, sotto la supervisione degli adulti.
@@ -203,6 +207,18 @@ Sistema di consenso proprietario (nessuna CMP esterna a pagamento), costruito do
 | **P.IVA 03900200548** | ⚠️ **Da riconfermare col titolare** | Riportata identica a quella già presente nel footer del sito (mai stata modificata), ma PLAN.md la segnalava già come "da verificare" prima di questo lavoro — non risolto qui, solo ereditato |
 | Durata di conservazione fiscale/contabile dei dati di prenotazione | ⚠️ **Da confermare col commercialista** | La Privacy Policy usa una formula generica ("per il tempo previsto dagli obblighi di legge") invece di un numero di anni non verificabile da codice |
 | Validazione legale complessiva | ⚠️ **Mai dichiarata "100% conforme"** | Le pagine legali sono tecnicamente accurate rispetto al codice reale, ma restano un documento operativo: revisione di un legale/commercialista raccomandata prima di considerarle definitive |
+
+## 7-bis. Regole del soggiorno confermate dal titolare (dicembre 2026)
+
+Dati in `src/data/stay-info.ts`, mostrati da `<StayRules>`.
+
+- **Check-in** dalle 16:00 alle 24:00, **check-out** entro le 9:30 a La Mora, entro le 10:00 a Villa Relax.
+- **Testi sul prezzo diretto**: nessun confronto ("miglior prezzo", "condizioni migliori", "senza commissioni"). Solo fatti: si parla con il titolare, risposta entro 12 ore (scritta solo in modulo, Chi siamo e FAQ), -10% da 7 notti.
+- **Risposta alle richieste** entro 12 ore: "Ti risponde Paolo in persona, entro 12 ore."
+- **Villa Relax, riscaldamento**: 5 € a persona al giorno dal 15 novembre al 15 marzo; fuori da quel periodo stessa tariffa, se usato. Va mostrato vicino a prezzi e prenotazione.
+- **Cancellazione e caparra** (sezione 2): pronte ma nascoste, `STAY_TERMS_PUBLISHED = false` in `stay-info.ts`. Il 16/12/2026 il motore di La Mora diceva altro: dopo i 21 giorni trattiene solo l'anticipo, mai l'intero importo. Quando il pannello è allineato si mette `true` e si aggiorna la riga della caparra in `public/llms.txt`.
+- **In attesa**: tassa di soggiorno, soggiorno minimo per periodo. Nel codice sono `null` e non si mostrano: non usare i valori più vecchi di questo brief.
+- **Confronto prezzi con le OTA** tolto dal sito su richiesta del titolare: al suo posto il riquadro "Controlla prezzi e disponibilità per le tue date" (il popup di confronto della sezione 2 non si fa).
 
 ## 8. Prossimi passi suggeriti
 

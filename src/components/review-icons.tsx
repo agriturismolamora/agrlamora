@@ -44,7 +44,7 @@ export function TripadvisorMark({ size = 26 }: { size?: number }) {
 }
 
 /* Era hardcoded in italiano ("Valutazione X su 5 stelle") anche quando
-   chiamato da reviews-section.tsx/price-comparison-section.tsx sulle
+   chiamato da reviews-section.tsx sulle
    pagine EN/FR/DE — bug trovato durante la verifica multilingua. locale
    opzionale (default "it") per non rompere chiamate esistenti non
    ancora aggiornate. */

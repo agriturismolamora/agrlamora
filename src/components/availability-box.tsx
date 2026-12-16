@@ -1,9 +1,11 @@
+import { getDeposit } from "@/data/stay-info";
 import Link from "next/link";
 import type { Apartment } from "@/data/apartments";
 import type { Locale } from "@/lib/i18n";
 import { withLocale } from "@/lib/i18n";
 import { PawIcon } from "@/components/amenity-icons";
 import { BookingModalButton } from "@/components/booking-modal-button";
+import { StayRules } from "@/components/stay-rules";
 
 const WHATSAPP_URL = (name: string) =>
   `https://wa.me/393934363917?text=${encodeURIComponent(`Ciao! Vorrei informazioni sulla disponibilità dell'appartamento ${name}.`)}`;
@@ -38,7 +40,7 @@ const TEXT: Record<
     animaliPiccolaTaglia: "Piccola taglia, previo accordo",
     prenotaOra: "Prenota ora",
     scriviciWhatsapp: "Scrivici su WhatsApp",
-    condizioni: "Caparra 25% alla prenotazione, saldo all'arrivo. -10% da 7 notti, -10% per chi torna.",
+    condizioni: `${getDeposit("it").line}. -10% da 7 notti, -10% per chi torna.`,
     tornaAgliAppartamenti: "Torna a tutti gli appartamenti",
   },
   en: {
@@ -53,7 +55,7 @@ const TEXT: Record<
     animaliPiccolaTaglia: "Small breeds, subject to agreement",
     prenotaOra: "Book now",
     scriviciWhatsapp: "Message us on WhatsApp",
-    condizioni: "25% deposit at booking, balance on arrival. -10% from 7 nights, -10% for returning guests.",
+    condizioni: `${getDeposit("en").line}. -10% from 7 nights, -10% for returning guests.`,
     tornaAgliAppartamenti: "Back to all apartments",
   },
   fr: {
@@ -68,7 +70,7 @@ const TEXT: Record<
     animaliPiccolaTaglia: "Petite taille, sous réserve d'accord",
     prenotaOra: "Réserver",
     scriviciWhatsapp: "Écrivez-nous sur WhatsApp",
-    condizioni: "Acompte de 25% à la réservation, solde à l'arrivée. -10% dès 7 nuits, -10% pour les clients fidèles.",
+    condizioni: `${getDeposit("fr").line}. -10% dès 7 nuits, -10% pour les clients fidèles.`,
     tornaAgliAppartamenti: "Retour à tous les appartements",
   },
   de: {
@@ -83,7 +85,7 @@ const TEXT: Record<
     animaliPiccolaTaglia: "Kleine Rassen, nach Absprache",
     prenotaOra: "Jetzt buchen",
     scriviciWhatsapp: "Schreiben Sie uns auf WhatsApp",
-    condizioni: "25% Anzahlung bei Buchung, Restzahlung bei Ankunft. -10% ab 7 Nächten, -10% für wiederkehrende Gäste.",
+    condizioni: `${getDeposit("de").line}. -10% ab 7 Nächten, -10% für wiederkehrende Gäste.`,
     tornaAgliAppartamenti: "Zurück zu allen Apartments",
   },
 };
@@ -138,6 +140,7 @@ export function AvailabilityBox({ apt, locale }: { apt: Apartment; locale: Local
             )}
           </div>
         </dl>
+        <StayRules locale={locale} struttura="lamora" className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-ink/10 pt-4" />
 
         <BookingModalButton className="mt-6 w-full rounded-[3px] bg-raspberry py-3.5 font-sans text-[12px] font-semibold uppercase tracking-[0.05em] text-cream transition-colors hover:bg-[#8a3844]">
           {text.prenotaOra}

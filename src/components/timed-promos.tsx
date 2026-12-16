@@ -8,7 +8,7 @@ import { PhotoCreditLine } from "@/components/photo-credit";
 import { WatermarkedImage } from "@/components/watermarked-image";
 import { PackageCta } from "@/components/capodanno-package";
 import { getActivePromos, getExpiredPromos, promoArticlePath, type PackagePromo, type Promo } from "@/data/promo";
-import { useNow } from "@/hooks/use-now";
+import { usePromoNow } from "@/hooks/use-promo-now";
 import type { Locale } from "@/lib/i18n";
 import { withLocale } from "@/lib/i18n";
 
@@ -127,11 +127,10 @@ function ActivePackageCard({ pkg, locale }: { pkg: PackagePromo; locale: Locale 
    `show="expired"` le concluse in una sezione più sobria (grigie, più
    piccole, "Conclusa", nessuna pill né CTA), che non compare se non ce ne
    sono. Stato da getActivePromos()/getExpiredPromos() (src/data/promo.ts)
-   con l'ora del browser dopo il mount (useNow); prima, sul server e durante
-   l'hydration, con l'ora della build (`builtAt`, passata dal server
-   component): HTML statico e primo render client coincidono. */
-export function TimedPromos({ locale, builtAt, show }: { locale: Locale; builtAt: number; show: "active" | "expired" }) {
-  const now = useNow() ?? builtAt;
+   con usePromoNow(): ora di generazione della pagina sul server, poi quella
+   del browser. */
+export function TimedPromos({ locale, show }: { locale: Locale; show: "active" | "expired" }) {
+  const now = usePromoNow();
   const text = TEXT[locale];
 
   if (show === "active") {

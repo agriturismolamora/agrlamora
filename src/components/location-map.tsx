@@ -4,7 +4,7 @@ import { PinnedHold } from "@/components/pinned-hold";
 import { HoverFill } from "@/components/hover-fill";
 import type { Locale } from "@/lib/i18n";
 import { t } from "@/lib/dictionary";
-import { VILLA_ADDRESS } from "@/data/villa";
+import { VILLA_ADDRESS, VILLA_MAPS_URL } from "@/data/villa";
 
 type Struttura = "lamora" | "villa";
 type Text = { label: string; heading: string; body: string; maps: string };
@@ -67,8 +67,8 @@ const CONFIG: Record<
     },
   },
   villa: {
-    address: "Via di Bassano, 19 — 06081 Rivotorto di Assisi (PG)",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(`Villa Relax, ${VILLA_ADDRESS}`),
+    address: VILLA_ADDRESS,
+    mapsUrl: VILLA_MAPS_URL,
     image: "/images/home/villa%20relax%20posizione%20reale.png",
     alt: {
       it: "Mappa illustrata della zona intorno a Villa Relax, a Rivotorto di Assisi, tra Assisi e Spello",

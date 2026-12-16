@@ -20,10 +20,14 @@ export function MarqueeTrack({
   children,
   speed = 32,
   className,
+  stillFrom,
 }: {
   children: React.ReactNode;
   speed?: number;
   className?: string;
+  /* Media query da cui la striscia sta ferma (tutto il contenuto ci sta, la
+     seconda copia è nascosta dal chiamante). */
+  stillFrom?: string;
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -47,8 +51,11 @@ export function MarqueeTrack({
       raf = window.requestAnimationFrame(frame);
     }
 
+    const still = stillFrom ? window.matchMedia(stillFrom) : null;
+    let visible = false;
+
     function start() {
-      if (raf) return;
+      if (raf || still?.matches) return;
       last = 0;
       raf = window.requestAnimationFrame(frame);
     }
@@ -58,20 +65,34 @@ export function MarqueeTrack({
       raf = 0;
     }
 
+    function onStillChange() {
+      stop();
+      if (still?.matches) {
+        offset = 0;
+        track!.style.transform = "";
+      } else if (visible) start();
+    }
+    still?.addEventListener("change", onStillChange);
+
     const resize = new ResizeObserver(() => {
       halfWidth = track.scrollWidth / 2;
     });
     resize.observe(track);
     // Osservato il contenitore fermo, non la traccia che scorre.
-    const visibility = new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop()));
+    const visibility = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) start();
+      else stop();
+    });
     visibility.observe(track.parentElement ?? track);
 
     return () => {
       stop();
+      still?.removeEventListener("change", onStillChange);
       visibility.disconnect();
       resize.disconnect();
     };
-  }, [speed]);
+  }, [speed, stillFrom]);
 
   return (
     <div ref={trackRef} className={className}>

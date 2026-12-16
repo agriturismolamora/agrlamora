@@ -25,6 +25,16 @@ export type ApartmentDetail = {
   gallery: GalleryImage[];
 };
 
+/* Solo Gemelli: giardino privato recintato, confermato dal titolare
+   (dicembre 2026). Quello di Sagittario resta "privato" e basta. Usato anche
+   per l'icona (amenity-icons.tsx) e nel JSON-LD dell'appartamento. */
+export const FENCED_GARDEN: Record<Locale, string> = {
+  it: "Giardino privato recintato",
+  en: "Fenced private garden",
+  fr: "Jardin privé clôturé",
+  de: "Eingezäunter privater Garten",
+};
+
 const GALLERIES: Record<string, LocalizedPhoto[]> = {
   gemelli: [
     { src: "/images/alloggi/appartamento gemelli/stanza letto app gemelli.jpeg", alt: { it: "Camera da letto dell'appartamento Gemelli", en: "Bedroom of the Gemelli apartment", fr: "Chambre de l'appartement Gemelli", de: "Schlafzimmer des Apartments Gemelli" } },
@@ -88,11 +98,11 @@ const TEXT_BY_LOCALE: Record<Locale, Record<string, TextOnly>> = {
     gemelli: {
       tagline: "Un giardino tutto suo, anche per chi viaggia a quattro zampe.",
       description: [
-        "Gemelli è il più raccolto dei cinque, pensato per due persone (o due più un cane): una camera con letto matrimoniale, un piccolo soggiorno con cucina attrezzata con lavastoviglie e divano letto matrimoniale con tv, un bagno. Fuori, un giardino privato che è suo e di nessun altro — non condiviso col resto della struttura.",
-        "È l'appartamento che consigliamo a chi arriva con un cane: ha un giardino privato tutto suo, e la vicinanza alla direzione rende comodo qualsiasi bisogno nei primi giorni di ambientamento. Negli spazi comuni della struttura, fuori dal giardino privato, il guinzaglio resta obbligatorio.",
+        "Gemelli è il più raccolto dei cinque, pensato per due persone (o due più un cane): una camera con letto matrimoniale, un piccolo soggiorno con cucina attrezzata con lavastoviglie e divano letto matrimoniale con tv, un bagno. Fuori c'è un giardino privato recintato, tutto suo: non è condiviso col resto della struttura.",
+        "È l'appartamento che consigliamo a chi arriva con un cane: il giardino privato è recintato, e la vicinanza alla direzione rende comodo qualsiasi bisogno nei primi giorni di ambientamento. Negli spazi comuni della struttura, fuori dal giardino privato, il guinzaglio resta obbligatorio.",
       ],
-      distinctiveFeature: "Giardino privato, ideale per chi viaggia con animali",
-      specificAmenities: ["Piano terra", "Giardino privato", "Pet friendly (25€/soggiorno)", "Guinzaglio obbligatorio negli spazi comuni"],
+      distinctiveFeature: "Giardino privato recintato, ideale per chi viaggia con animali",
+      specificAmenities: ["Piano terra", FENCED_GARDEN.it, "Pet friendly (25€/soggiorno)", "Guinzaglio obbligatorio negli spazi comuni"],
     },
     bilancia: {
       tagline: "Tre camere, una cucina grande, spazio vero per un gruppo.",
@@ -135,11 +145,11 @@ const TEXT_BY_LOCALE: Record<Locale, Record<string, TextOnly>> = {
     gemelli: {
       tagline: "A garden all its own, even for those travelling on four paws.",
       description: [
-        "Gemelli is the coziest of the five, made for two people (or two plus a dog): a bedroom with a double bed, a small living room with an equipped kitchen with dishwasher and a double sofa bed with TV, one bathroom. Outside, a private garden that's entirely its own — not shared with the rest of the property.",
-        "It's the apartment we recommend for those arriving with a dog: it has a private garden all its own, and the closeness to the owners' house makes any need easy to handle in the first days of settling in. In the property's common areas, outside the private garden, dogs must stay on a leash.",
+        "Gemelli is the coziest of the five, made for two people (or two plus a dog): a bedroom with a double bed, a small living room with an equipped kitchen with dishwasher and a double sofa bed with TV, one bathroom. Outside there's a fenced private garden, all its own: it isn't shared with the rest of the property.",
+        "It's the apartment we recommend for those arriving with a dog: the private garden is fenced, and the closeness to the owners' house makes any need easy to handle in the first days of settling in. In the property's common areas, outside the private garden, dogs must stay on a leash.",
       ],
-      distinctiveFeature: "Private garden, ideal for travelling with pets",
-      specificAmenities: ["Ground floor", "Private garden", "Pet friendly (€25/stay)", "Leash required in common areas"],
+      distinctiveFeature: "Fenced private garden, ideal for travelling with pets",
+      specificAmenities: ["Ground floor", FENCED_GARDEN.en, "Pet friendly (€25/stay)", "Leash required in common areas"],
     },
     bilancia: {
       tagline: "Three bedrooms, a large kitchen, real space for a group.",
@@ -182,11 +192,11 @@ const TEXT_BY_LOCALE: Record<Locale, Record<string, TextOnly>> = {
     gemelli: {
       tagline: "Un jardin bien à lui, même pour ceux qui voyagent à quatre pattes.",
       description: [
-        "Gemelli est le plus intime des cinq, pensé pour deux personnes (ou deux plus un chien) : une chambre avec lit double, un petit salon avec cuisine équipée avec lave-vaisselle et canapé-lit double avec télévision, une salle de bain. Dehors, un jardin privé qui n'appartient qu'à lui — non partagé avec le reste de la structure.",
-        "C'est l'appartement que nous recommandons à qui arrive avec un chien : il a son propre jardin privé, et la proximité de la direction facilite tout besoin dans les premiers jours d'adaptation. Dans les espaces communs de la structure, en dehors du jardin privé, la laisse reste obligatoire.",
+        "Gemelli est le plus intime des cinq, pensé pour deux personnes (ou deux plus un chien) : une chambre avec lit double, un petit salon avec cuisine équipée avec lave-vaisselle et canapé-lit double avec télévision, une salle de bain. Dehors, un jardin privé clôturé, rien que pour lui : il n'est pas partagé avec le reste de la structure.",
+        "C'est l'appartement que nous recommandons à qui arrive avec un chien : le jardin privé est clôturé, et la proximité de la direction facilite tout besoin dans les premiers jours d'adaptation. Dans les espaces communs de la structure, en dehors du jardin privé, la laisse reste obligatoire.",
       ],
-      distinctiveFeature: "Jardin privé, idéal pour voyager avec des animaux",
-      specificAmenities: ["Rez-de-chaussée", "Jardin privé", "Animaux acceptés (25€/séjour)", "Laisse obligatoire dans les espaces communs"],
+      distinctiveFeature: "Jardin privé clôturé, idéal pour voyager avec des animaux",
+      specificAmenities: ["Rez-de-chaussée", FENCED_GARDEN.fr, "Animaux acceptés (25€/séjour)", "Laisse obligatoire dans les espaces communs"],
     },
     bilancia: {
       tagline: "Trois chambres, une grande cuisine, un vrai espace pour un groupe.",
@@ -229,11 +239,11 @@ const TEXT_BY_LOCALE: Record<Locale, Record<string, TextOnly>> = {
     gemelli: {
       tagline: "Ein eigener Garten, auch für Reisende auf vier Pfoten.",
       description: [
-        "Gemelli ist das gemütlichste der fünf Apartments, für zwei Personen gedacht (oder zwei plus einen Hund): ein Schlafzimmer mit Doppelbett, ein kleines Wohnzimmer mit ausgestatteter Küche mit Geschirrspüler und Doppelschlafsofa mit TV, ein Bad. Draußen ein privater Garten, der ganz für sich allein steht — nicht mit dem Rest der Unterkunft geteilt.",
-        "Es ist das Apartment, das wir für Gäste mit Hund empfehlen: Es hat einen eigenen privaten Garten, und die Nähe zur Leitung macht jedes Anliegen in den ersten Eingewöhnungstagen einfach. In den Gemeinschaftsbereichen der Unterkunft, außerhalb des privaten Gartens, gilt weiterhin Leinenpflicht.",
+        "Gemelli ist das gemütlichste der fünf Apartments, für zwei Personen gedacht (oder zwei plus einen Hund): ein Schlafzimmer mit Doppelbett, ein kleines Wohnzimmer mit ausgestatteter Küche mit Geschirrspüler und Doppelschlafsofa mit TV, ein Bad. Draußen liegt ein eingezäunter privater Garten, der nur zu diesem Apartment gehört und nicht mit dem Rest der Unterkunft geteilt wird.",
+        "Es ist das Apartment, das wir für Gäste mit Hund empfehlen: Der private Garten ist eingezäunt, und die Nähe zur Leitung macht jedes Anliegen in den ersten Eingewöhnungstagen einfach. In den Gemeinschaftsbereichen der Unterkunft, außerhalb des privaten Gartens, gilt weiterhin Leinenpflicht.",
       ],
-      distinctiveFeature: "Privater Garten, ideal für Reisen mit Haustieren",
-      specificAmenities: ["Erdgeschoss", "Privater Garten", "Haustierfreundlich (25€/Aufenthalt)", "Leinenpflicht in Gemeinschaftsbereichen"],
+      distinctiveFeature: "Eingezäunter privater Garten, ideal für Reisen mit Haustieren",
+      specificAmenities: ["Erdgeschoss", FENCED_GARDEN.de, "Haustierfreundlich (25€/Aufenthalt)", "Leinenpflicht in Gemeinschaftsbereichen"],
     },
     bilancia: {
       tagline: "Drei Schlafzimmer, eine große Küche, echter Raum für eine Gruppe.",

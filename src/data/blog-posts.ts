@@ -1,5 +1,6 @@
 import type { Locale } from "@/lib/i18n";
-import type { PackageId, PromoId } from "@/data/promo";
+import { PROMOS, getPromoStatus, type PackageId, type PromoId } from "@/data/promo";
+import { serverNow } from "@/lib/server-now";
 import type { StayBoxData } from "@/components/stay-box";
 import {
   EUROCHOCOLATE_2024_PHOTO,
@@ -110,10 +111,16 @@ export type BlogPost = {
   introCtaLabel?: string;
   introCtaHref?: string;
   content: ContentBlock[];
-  /* FAQ visibili in fondo all'articolo, riprese nel JSON-LD FAQPage. */
-  faq?: { heading: string; items: { q: string; a: string }[] };
+  /* FAQ visibili in fondo all'articolo, riprese nel JSON-LD FAQPage.
+     `promo`: domanda sull'offerta a tempo, tolta da entrambi dopo la
+     scadenza. */
+  faq?: { heading: string; items: { q: string; a: string; promo?: PromoId }[] };
   /* Box offerta di src/data/promo.ts, mostrato in alto e in fondo. */
   offerBox?: PromoId;
+  /* Testi che citano l'offerta di offerBox, nella versione da usare quando è
+     conclusa: li applica currentPost(), quindi valgono per card, metadata e
+     JSON-LD. */
+  afterPromo?: { excerpt: string; metaDescription: string };
   /* Pacchetto a prezzo fisso di src/data/promo.ts (Capodanno): sezione con
      ancora dopo "In breve" (capodanno-package.tsx). */
   packageBox?: PackageId;
@@ -180,6 +187,10 @@ const EUROCHOCOLATE_POST: Record<Locale, BlogPost> = {
     schemaType: "BlogPosting",
     theme: "chocolate",
     offerBox: "eurochocolate-2026",
+    afterPromo: {
+      excerpt: "Date, programma e consigli pratici per Eurochocolate 2026 (Perugia, 13–22 novembre), a 21 km da Agriturismo La Mora.",
+      metaDescription: "Eurochocolate 2026 a Perugia, 13–22 novembre: date, orari e programma. Agriturismo La Mora è a 23 minuti dal centro, con parcheggio gratuito.",
+    },
     inBreve: {
       heading: "In breve",
       items: [
@@ -331,7 +342,7 @@ const EUROCHOCOLATE_POST: Record<Locale, BlogPost> = {
         { q: "Quali sono gli orari di Eurochocolate 2026?", a: "Secondo gli organizzatori, gli stand sono aperti dal lunedì al venerdì dalle 10:00 alle 19:30, il sabato dalle 9:30 alle 22:00 e la domenica dalle 9:00 alle 20:00." },
         { q: "Quanto dista Agriturismo La Mora da Eurochocolate?", a: "Il centro storico di Perugia è a 21,0 km da Agriturismo La Mora, circa 23 minuti in auto secondo Google Maps." },
         { q: "Dove parcheggiare per Eurochocolate?", a: "Gli organizzatori indicano il parcheggio gratuito Porta Nova (Piazzale Umbria Jazz), collegato al centro dal minimetrò fino alla stazione Pincetto, e alcuni parcheggi a pagamento collegati da scale mobili o ascensori, come Mercato Coperto, Piazzale Europa e Piazza Partigiani." },
-        { q: "Come funziona lo sconto del 10% di La Mora?", a: "Vale per tutta la durata dell'evento, dal 13 al 22 novembre 2026. Condizioni: mettere «Mi piace» alla pagina Facebook di Agriturismo La Mora e salvare il post dell'offerta oppure mostrare il biglietto di Eurochocolate al momento del pagamento. Disponibilità limitata nei giorni dell'evento." },
+        { promo: "eurochocolate-2026", q: "Come funziona lo sconto del 10% di La Mora?", a: "Vale per tutta la durata dell'evento, dal 13 al 22 novembre 2026. Condizioni: mettere «Mi piace» alla pagina Facebook di Agriturismo La Mora e salvare il post dell'offerta oppure mostrare il biglietto di Eurochocolate al momento del pagamento. Disponibilità limitata nei giorni dell'evento." },
         { q: "Quando ha aperto la Città del Cioccolato?", a: "È stata inaugurata il 30 ottobre 2025 e ha aperto ai visitatori il 1° novembre 2025, negli spazi dell'ex Mercato Coperto di Perugia." },
       ],
     },
@@ -357,6 +368,10 @@ const EUROCHOCOLATE_POST: Record<Locale, BlogPost> = {
     schemaType: "BlogPosting",
     theme: "chocolate",
     offerBox: "eurochocolate-2026",
+    afterPromo: {
+      excerpt: "Dates, programme and practical tips for Eurochocolate 2026 (Perugia, 13–22 November), 21 km from Agriturismo La Mora.",
+      metaDescription: "Eurochocolate 2026 in Perugia, 13–22 November: dates, hours and programme. Agriturismo La Mora is 23 minutes from the centre, with kitchens and free parking.",
+    },
     inBreve: {
       heading: "At a glance",
       items: [
@@ -508,7 +523,7 @@ const EUROCHOCOLATE_POST: Record<Locale, BlogPost> = {
         { q: "What are the opening hours of Eurochocolate 2026?", a: "According to the organisers, stalls are open Monday to Friday from 10:00 to 19:30, Saturday from 9:30 to 22:00 and Sunday from 9:00 to 20:00." },
         { q: "How far is Agriturismo La Mora from Eurochocolate?", a: "Perugia's historic centre is 21.0 km from Agriturismo La Mora, about 23 minutes by car according to Google Maps." },
         { q: "Where can you park for Eurochocolate?", a: "The organisers recommend the free Porta Nova car park (Piazzale Umbria Jazz), linked to the centre by the Minimetrò to Pincetto station, as well as several paid car parks connected by escalators or lifts, such as Mercato Coperto, Piazzale Europa and Piazza Partigiani." },
-        { q: "How does La Mora's 10% discount work?", a: "It applies for the whole event, from 13 to 22 November 2026. Conditions: like the Agriturismo La Mora Facebook page, and save the offer post or show your Eurochocolate ticket when you pay. Limited availability on the days of the event." },
+        { promo: "eurochocolate-2026", q: "How does La Mora's 10% discount work?", a: "It applies for the whole event, from 13 to 22 November 2026. Conditions: like the Agriturismo La Mora Facebook page, and save the offer post or show your Eurochocolate ticket when you pay. Limited availability on the days of the event." },
         { q: "When did the Città del Cioccolato open?", a: "It was inaugurated on 30 October 2025 and opened to visitors on 1 November 2025, in the former Mercato Coperto in Perugia." },
       ],
     },
@@ -534,6 +549,10 @@ const EUROCHOCOLATE_POST: Record<Locale, BlogPost> = {
     schemaType: "BlogPosting",
     theme: "chocolate",
     offerBox: "eurochocolate-2026",
+    afterPromo: {
+      excerpt: "Dates, programme et conseils pratiques pour Eurochocolate 2026 (Pérouse, 13–22 novembre), à 21 km de l'Agriturismo La Mora.",
+      metaDescription: "Eurochocolate 2026 à Pérouse, du 13 au 22 novembre : dates, horaires et programme. L'Agriturismo La Mora est à 23 minutes du centre, parking gratuit.",
+    },
     inBreve: {
       heading: "En bref",
       items: [
@@ -685,7 +704,7 @@ const EUROCHOCOLATE_POST: Record<Locale, BlogPost> = {
         { q: "Quels sont les horaires d'Eurochocolate 2026 ?", a: "Selon les organisateurs, les stands sont ouverts du lundi au vendredi de 10h00 à 19h30, le samedi de 9h30 à 22h00 et le dimanche de 9h00 à 20h00." },
         { q: "À quelle distance l'Agriturismo La Mora se trouve-t-il d'Eurochocolate ?", a: "Le centre historique de Pérouse est à 21,0 km de l'Agriturismo La Mora, environ 23 minutes en voiture selon Google Maps." },
         { q: "Où se garer pour Eurochocolate ?", a: "Les organisateurs indiquent le parking gratuit Porta Nova (Piazzale Umbria Jazz), relié au centre par le Minimetrò jusqu'à la station Pincetto, ainsi que plusieurs parkings payants reliés par escalators ou ascenseurs, comme Mercato Coperto, Piazzale Europa et Piazza Partigiani." },
-        { q: "Comment fonctionne la remise de 10 % de La Mora ?", a: "Elle est valable pendant toute la durée de l'événement, du 13 au 22 novembre 2026. Conditions : aimer la page Facebook de l'Agriturismo La Mora, et enregistrer la publication de l'offre ou présenter votre billet Eurochocolate au moment du paiement. Disponibilité limitée pendant les jours de l'événement." },
+        { promo: "eurochocolate-2026", q: "Comment fonctionne la remise de 10 % de La Mora ?", a: "Elle est valable pendant toute la durée de l'événement, du 13 au 22 novembre 2026. Conditions : aimer la page Facebook de l'Agriturismo La Mora, et enregistrer la publication de l'offre ou présenter votre billet Eurochocolate au moment du paiement. Disponibilité limitée pendant les jours de l'événement." },
         { q: "Quand la Città del Cioccolato a-t-elle ouvert ?", a: "Elle a été inaugurée le 30 octobre 2025 et a ouvert au public le 1er novembre 2025, dans l'ancien Mercato Coperto de Pérouse." },
       ],
     },
@@ -711,6 +730,10 @@ const EUROCHOCOLATE_POST: Record<Locale, BlogPost> = {
     schemaType: "BlogPosting",
     theme: "chocolate",
     offerBox: "eurochocolate-2026",
+    afterPromo: {
+      excerpt: "Termine, Programm und praktische Tipps zur Eurochocolate 2026 (Perugia, 13.–22. November), 21 km vom Agriturismo La Mora entfernt.",
+      metaDescription: "Eurochocolate 2026 in Perugia, 13.–22. November: Termine, Zeiten, Programm. Das Agriturismo La Mora liegt 23 Autominuten entfernt, mit Gratisparkplatz.",
+    },
     inBreve: {
       heading: "Auf einen Blick",
       items: [
@@ -862,7 +885,7 @@ const EUROCHOCOLATE_POST: Record<Locale, BlogPost> = {
         { q: "Wie sind die Öffnungszeiten der Eurochocolate 2026?", a: "Laut den Veranstaltern sind die Stände montags bis freitags von 10:00 bis 19:30 Uhr, samstags von 9:30 bis 22:00 Uhr und sonntags von 9:00 bis 20:00 Uhr geöffnet." },
         { q: "Wie weit ist das Agriturismo La Mora von der Eurochocolate entfernt?", a: "Die Altstadt von Perugia liegt 21,0 km vom Agriturismo La Mora entfernt, laut Google Maps rund 23 Minuten mit dem Auto." },
         { q: "Wo parkt man zur Eurochocolate?", a: "Die Veranstalter empfehlen den kostenlosen Parkplatz Porta Nova (Piazzale Umbria Jazz), mit dem Minimetrò bis zur Station Pincetto mit dem Zentrum verbunden, sowie mehrere kostenpflichtige Parkplätze mit Rolltreppen oder Aufzügen, etwa Mercato Coperto, Piazzale Europa und Piazza Partigiani." },
-        { q: "Wie funktioniert der 10-%-Rabatt von La Mora?", a: "Er gilt während der gesamten Veranstaltung, vom 13. bis 22. November 2026. Bedingungen: der Facebook-Seite des Agriturismo La Mora ein „Gefällt mir“ geben und den Beitrag mit dem Angebot speichern oder beim Bezahlen das Eurochocolate-Ticket vorzeigen. Begrenzte Verfügbarkeit an den Veranstaltungstagen." },
+        { promo: "eurochocolate-2026", q: "Wie funktioniert der 10-%-Rabatt von La Mora?", a: "Er gilt während der gesamten Veranstaltung, vom 13. bis 22. November 2026. Bedingungen: der Facebook-Seite des Agriturismo La Mora ein „Gefällt mir“ geben und den Beitrag mit dem Angebot speichern oder beim Bezahlen das Eurochocolate-Ticket vorzeigen. Begrenzte Verfügbarkeit an den Veranstaltungstagen." },
         { q: "Wann wurde die Città del Cioccolato eröffnet?", a: "Sie wurde am 30. Oktober 2025 eingeweiht und am 1. November 2025 für Besucher geöffnet, in der ehemaligen Markthalle Mercato Coperto in Perugia." },
       ],
     },
@@ -3865,7 +3888,7 @@ const BLOG_POSTS_BY_LOCALE: Record<Locale, BlogPost[]> = {
         {
           type: "cta",
           heading: "Prenota direttamente e organizza la visita senza pensieri.",
-          body: "Scrivendoci parli con chi gestisce La Mora ogni giorno: nessun intermediario, condizioni migliori di quelle delle piattaforme.",
+          body: "Scrivendoci parli con chi gestisce La Mora ogni giorno.",
           label: "Vai alla prenotazione diretta",
           href: BOOKING_MODAL_HREF,
         },
@@ -4008,10 +4031,10 @@ const BLOG_POSTS_BY_LOCALE: Record<Locale, BlogPost[]> = {
         },
         {
           type: "cta",
-          heading: "Prenoti direttamente, risparmi di più.",
-          body: "Nessuna commissione di intermediazione, sconti dedicati a chi prenota diretto.",
-          label: "Scopri il vantaggio diretto",
-          href: "/#section-price-comparison",
+          heading: "Prenota il tuo soggiorno a La Mora.",
+          body: "Sconto del 10% da 7 notti.",
+          label: "Scopri le offerte",
+          href: "/#section-availability",
         },
         { type: "h2", text: "Da Agriturismo La Mora" },
         {
@@ -4217,7 +4240,7 @@ const BLOG_POSTS_BY_LOCALE: Record<Locale, BlogPost[]> = {
             { label: "Distanza da Umbriafiere", value: "3,4 km · circa 6 min in auto" },
             { label: "Distanza da Assisi", value: "6,8 km (Piazza del Comune) · circa 14 min" },
             { label: "Appartamenti", value: "5 indipendenti, con cucina propria" },
-            { label: "Prenotazione", value: "Diretta, senza intermediari" },
+            { label: "Prenotazione", value: "Online dal sito o scrivendo a Paolo" },
           ],
         },
         {
@@ -4226,7 +4249,7 @@ const BLOG_POSTS_BY_LOCALE: Record<Locale, BlogPost[]> = {
         },
         {
           type: "cta",
-          heading: "Prenota direttamente: niente commissioni, condizioni migliori.",
+          heading: "Prenota il tuo soggiorno a La Mora.",
           body: "Scrivendoci parli con chi gestisce La Mora ogni giorno.",
           label: "Scopri gli appartamenti",
           href: "/alloggi/",
@@ -4284,7 +4307,7 @@ const BLOG_POSTS_BY_LOCALE: Record<Locale, BlogPost[]> = {
             { label: "Distanza da Umbriafiere", value: "3,4 km · circa 6 min in auto" },
             { label: "Distanza da Assisi", value: "6,8 km (Piazza del Comune) · circa 14 min" },
             { label: "Appartamenti", value: "5 indipendenti, con cucina propria" },
-            { label: "Prenotazione", value: "Diretta, senza intermediari" },
+            { label: "Prenotazione", value: "Online dal sito o scrivendo a Paolo" },
           ],
         },
         {
@@ -4293,7 +4316,7 @@ const BLOG_POSTS_BY_LOCALE: Record<Locale, BlogPost[]> = {
         },
         {
           type: "cta",
-          heading: "Prenota direttamente: niente commissioni, condizioni migliori.",
+          heading: "Prenota il tuo soggiorno a La Mora.",
           body: "Scrivendoci parli con chi gestisce La Mora ogni giorno.",
           label: "Scopri gli appartamenti",
           href: "/alloggi/",
@@ -4390,7 +4413,7 @@ const BLOG_POSTS_BY_LOCALE: Record<Locale, BlogPost[]> = {
         {
           type: "cta",
           heading: "Book directly and plan your visit without a worry.",
-          body: "By writing to us, you speak directly with the people who run La Mora every day: no middlemen, better terms than the platforms.",
+          body: "By writing to us, you speak directly with the people who run La Mora every day.",
           label: "Go to direct booking",
           href: BOOKING_MODAL_HREF,
         },
@@ -4533,10 +4556,10 @@ const BLOG_POSTS_BY_LOCALE: Record<Locale, BlogPost[]> = {
         },
         {
           type: "cta",
-          heading: "Book directly, save more.",
-          body: "No booking commission, and discounts dedicated to direct bookings.",
+          heading: "Book your stay at La Mora.",
+          body: "10% off from 7 nights.",
           label: "Discover the direct-booking advantage",
-          href: "/#section-price-comparison",
+          href: "/#section-availability",
         },
         { type: "h2", text: "From Agriturismo La Mora" },
         {
@@ -4742,7 +4765,7 @@ const BLOG_POSTS_BY_LOCALE: Record<Locale, BlogPost[]> = {
             { label: "Distance from Umbriafiere", value: "3.4 km · about 6 min by car" },
             { label: "Distance from Assisi", value: "6.8 km (Piazza del Comune) · about 14 min" },
             { label: "Apartments", value: "5 independent, each with its own kitchen" },
-            { label: "Booking", value: "Direct, no intermediaries" },
+            { label: "Booking", value: "Online on this site or by writing to Paolo" },
           ],
         },
         {
@@ -4751,7 +4774,7 @@ const BLOG_POSTS_BY_LOCALE: Record<Locale, BlogPost[]> = {
         },
         {
           type: "cta",
-          heading: "Book directly: no commissions, better terms.",
+          heading: "Book your stay at La Mora.",
           body: "By writing to us, you speak directly with the people who run La Mora every day.",
           label: "Discover the apartments",
           href: "/alloggi/",
@@ -4809,7 +4832,7 @@ const BLOG_POSTS_BY_LOCALE: Record<Locale, BlogPost[]> = {
             { label: "Distance from Umbriafiere", value: "3.4 km · about 6 min by car" },
             { label: "Distance from Assisi", value: "6.8 km (Piazza del Comune) · about 14 min" },
             { label: "Apartments", value: "5 independent, each with its own kitchen" },
-            { label: "Booking", value: "Direct, no intermediaries" },
+            { label: "Booking", value: "Online on this site or by writing to Paolo" },
           ],
         },
         {
@@ -4818,7 +4841,7 @@ const BLOG_POSTS_BY_LOCALE: Record<Locale, BlogPost[]> = {
         },
         {
           type: "cta",
-          heading: "Book directly: no commissions, better terms.",
+          heading: "Book your stay at La Mora.",
           body: "By writing to us, you speak directly with the people who run La Mora every day.",
           label: "Discover the apartments",
           href: "/alloggi/",
@@ -4915,7 +4938,7 @@ const BLOG_POSTS_BY_LOCALE: Record<Locale, BlogPost[]> = {
         {
           type: "cta",
           heading: "Réservez en direct et organisez votre visite sans souci.",
-          body: "En nous écrivant, vous parlez directement à ceux qui gèrent La Mora au quotidien : aucun intermédiaire, de meilleures conditions que sur les plateformes.",
+          body: "En nous écrivant, vous parlez directement à ceux qui gèrent La Mora au quotidien.",
           label: "Aller à la réservation directe",
           href: BOOKING_MODAL_HREF,
         },
@@ -5058,10 +5081,10 @@ const BLOG_POSTS_BY_LOCALE: Record<Locale, BlogPost[]> = {
         },
         {
           type: "cta",
-          heading: "Réservez en direct, économisez davantage.",
-          body: "Aucune commission d'intermédiation, des réductions dédiées à la réservation directe.",
-          label: "Découvrir l'avantage direct",
-          href: "/#section-price-comparison",
+          heading: "Réservez votre séjour à La Mora.",
+          body: "10 % de remise dès 7 nuits.",
+          label: "Découvrir les offres",
+          href: "/#section-availability",
         },
         { type: "h2", text: "Depuis Agriturismo La Mora" },
         {
@@ -5267,7 +5290,7 @@ const BLOG_POSTS_BY_LOCALE: Record<Locale, BlogPost[]> = {
             { label: "Distance depuis Umbriafiere", value: "3,4 km · env. 6 min en voiture" },
             { label: "Distance depuis Assise", value: "6,8 km (Piazza del Comune) · env. 14 min" },
             { label: "Appartements", value: "5 indépendants, avec cuisine propre" },
-            { label: "Réservation", value: "Directe, sans intermédiaire" },
+            { label: "Réservation", value: "En ligne sur ce site ou en écrivant à Paolo" },
           ],
         },
         {
@@ -5276,7 +5299,7 @@ const BLOG_POSTS_BY_LOCALE: Record<Locale, BlogPost[]> = {
         },
         {
           type: "cta",
-          heading: "Réservez en direct : aucune commission, de meilleures conditions.",
+          heading: "Réservez votre séjour à La Mora.",
           body: "En nous écrivant, vous parlez directement à ceux qui gèrent La Mora au quotidien.",
           label: "Découvrir les appartements",
           href: "/alloggi/",
@@ -5334,7 +5357,7 @@ const BLOG_POSTS_BY_LOCALE: Record<Locale, BlogPost[]> = {
             { label: "Distance depuis Umbriafiere", value: "3,4 km · env. 6 min en voiture" },
             { label: "Distance depuis Assise", value: "6,8 km (Piazza del Comune) · env. 14 min" },
             { label: "Appartements", value: "5 indépendants, avec cuisine propre" },
-            { label: "Réservation", value: "Directe, sans intermédiaire" },
+            { label: "Réservation", value: "En ligne sur ce site ou en écrivant à Paolo" },
           ],
         },
         {
@@ -5343,7 +5366,7 @@ const BLOG_POSTS_BY_LOCALE: Record<Locale, BlogPost[]> = {
         },
         {
           type: "cta",
-          heading: "Réservez en direct : aucune commission, de meilleures conditions.",
+          heading: "Réservez votre séjour à La Mora.",
           body: "En nous écrivant, vous parlez directement à ceux qui gèrent La Mora au quotidien.",
           label: "Découvrir les appartements",
           href: "/alloggi/",
@@ -5440,7 +5463,7 @@ const BLOG_POSTS_BY_LOCALE: Record<Locale, BlogPost[]> = {
         {
           type: "cta",
           heading: "Buchen Sie direkt und planen Sie den Besuch ganz ohne Sorgen.",
-          body: "Wenn Sie uns schreiben, sprechen Sie direkt mit denen, die La Mora jeden Tag führen: kein Vermittler, bessere Konditionen als auf den Plattformen.",
+          body: "Wenn Sie uns schreiben, sprechen Sie direkt mit denen, die La Mora jeden Tag führen.",
           label: "Zur Direktbuchung",
           href: BOOKING_MODAL_HREF,
         },
@@ -5583,10 +5606,10 @@ const BLOG_POSTS_BY_LOCALE: Record<Locale, BlogPost[]> = {
         },
         {
           type: "cta",
-          heading: "Direkt buchen, mehr sparen.",
-          body: "Keine Vermittlungsgebühr, Rabatte speziell für die Direktbuchung.",
-          label: "Den Direktbuchungs-Vorteil entdecken",
-          href: "/#section-price-comparison",
+          heading: "Buchen Sie Ihren Aufenthalt im La Mora.",
+          body: "10 % Rabatt ab 7 Nächten.",
+          label: "Angebote entdecken",
+          href: "/#section-availability",
         },
         { type: "h2", text: "Von Agriturismo La Mora aus" },
         {
@@ -5792,7 +5815,7 @@ const BLOG_POSTS_BY_LOCALE: Record<Locale, BlogPost[]> = {
             { label: "Entfernung von Umbriafiere", value: "3,4 km · ca. 6 Min. mit dem Auto" },
             { label: "Entfernung von Assisi", value: "6,8 km (Piazza del Comune) · ca. 14 Min." },
             { label: "Apartments", value: "5 unabhängige, mit eigener Küche" },
-            { label: "Buchung", value: "Direkt, ohne Vermittler" },
+            { label: "Buchung", value: "Online auf dieser Website oder per Nachricht an Paolo" },
           ],
         },
         {
@@ -5801,7 +5824,7 @@ const BLOG_POSTS_BY_LOCALE: Record<Locale, BlogPost[]> = {
         },
         {
           type: "cta",
-          heading: "Direkt buchen: keine Provisionen, bessere Konditionen.",
+          heading: "Buchen Sie Ihren Aufenthalt im La Mora.",
           body: "Wenn Sie uns schreiben, sprechen Sie direkt mit denen, die La Mora jeden Tag führen.",
           label: "Die Apartments entdecken",
           href: "/alloggi/",
@@ -5859,7 +5882,7 @@ const BLOG_POSTS_BY_LOCALE: Record<Locale, BlogPost[]> = {
             { label: "Entfernung von Umbriafiere", value: "3,4 km · ca. 6 Min. mit dem Auto" },
             { label: "Entfernung von Assisi", value: "6,8 km (Piazza del Comune) · ca. 14 Min." },
             { label: "Apartments", value: "5 unabhängige, mit eigener Küche" },
-            { label: "Buchung", value: "Direkt, ohne Vermittler" },
+            { label: "Buchung", value: "Online auf dieser Website oder per Nachricht an Paolo" },
           ],
         },
         {
@@ -5868,7 +5891,7 @@ const BLOG_POSTS_BY_LOCALE: Record<Locale, BlogPost[]> = {
         },
         {
           type: "cta",
-          heading: "Direkt buchen: keine Provisionen, bessere Konditionen.",
+          heading: "Buchen Sie Ihren Aufenthalt im La Mora.",
           body: "Wenn Sie uns schreiben, sprechen Sie direkt mit denen, die La Mora jeden Tag führen.",
           label: "Die Apartments entdecken",
           href: "/alloggi/",
@@ -5887,16 +5910,29 @@ const BLOG_POSTS_BY_LOCALE: Record<Locale, BlogPost[]> = {
   ],
 };
 
+/* Articolo come va mostrato adesso: conclusa la promo a tempo, spariscono
+   estratto, descrizione e FAQ che la offrono ancora. */
+function currentPost(post: BlogPost): BlogPost {
+  const now = serverNow();
+  const ended = (id: PromoId) => getPromoStatus(PROMOS[id], now) === "expired";
+  return {
+    ...post,
+    ...(post.offerBox && post.afterPromo && ended(post.offerBox) ? post.afterPromo : {}),
+    ...(post.faq ? { faq: { ...post.faq, items: post.faq.items.filter((item) => !item.promo || !ended(item.promo)) } } : {}),
+  };
+}
+
 export function getBlogPosts(locale: Locale): BlogPost[] {
-  return BLOG_POSTS_BY_LOCALE[locale];
+  return BLOG_POSTS_BY_LOCALE[locale].map(currentPost);
 }
 
 export function getBlogPostsByTopic(locale: Locale, topic: BlogTopic): BlogPost[] {
-  return BLOG_POSTS_BY_LOCALE[locale].filter((p) => p.topics?.includes(topic));
+  return BLOG_POSTS_BY_LOCALE[locale].filter((p) => p.topics?.includes(topic)).map(currentPost);
 }
 
 export function getBlogPost(locale: Locale, slug: string): BlogPost | undefined {
-  return BLOG_POSTS_BY_LOCALE[locale].find((p) => p.slug === slug);
+  const post = BLOG_POSTS_BY_LOCALE[locale].find((p) => p.slug === slug);
+  return post && currentPost(post);
 }
 
 /* Retro-compatibilità per eventuali import diretti dell'array italiano. */

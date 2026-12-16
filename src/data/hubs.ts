@@ -8,7 +8,7 @@ import type { BlogTopic } from "@/data/blog-posts";
    piscina fino a 16 anni) e dati già nel progetto: PROJECT-BRIEF.md,
    apartments.ts, piscina e home (6×12 m, 1° maggio–28 settembre,
    9:00–19:00), places.ts (6,8 km da Piazza del Comune, circa 14 minuti),
-   ristorante convenzionato (menù bambini). Mai "giardino recintato" né
+   ristorante convenzionato (menù bambini). Recintato solo il giardino di Gemelli; mai
    seggioloni (indicazione del titolare). */
 
 export type HubId = "pets" | "family";
@@ -80,7 +80,7 @@ export const PETS_HUB: Hub = {
       offerHeading: "Tutto quello che serve a te e al tuo cane",
       offers: [
         { icon: "paw", title: "Due appartamenti pet friendly", body: "Gemelli (fino a 4 ospiti) e Sagittario (fino a 6), entrambi al piano terra." },
-        { icon: "garden", title: "Un giardino privato", body: "Ogni appartamento pet friendly ha il suo giardino, non condiviso con il resto della struttura." },
+        { icon: "garden", title: "Un giardino privato", body: "Ogni appartamento pet friendly ha il suo giardino, non condiviso con il resto della struttura. Quello di Gemelli è recintato." },
         { icon: "shower", title: "Doccia esterna per i cani", body: "Per una sciacquata dopo una passeggiata in campagna." },
         { icon: "euro", title: "25 € a soggiorno", body: "Un solo supplemento per tutto il soggiorno, non a notte." },
         { icon: "leash", title: "Guinzaglio nelle aree comuni", body: "Negli spazi condivisi della struttura gli animali vanno tenuti al guinzaglio." },
@@ -113,7 +113,7 @@ export const PETS_HUB: Hub = {
         {
           question: "Quali appartamenti accettano animali?",
           answer:
-            "Gemelli e Sagittario, al piano terra con giardino privato. Negli altri appartamenti (Pesci, Acquario e Bilancia) sono ammessi solo animali di piccola taglia, previo accordo con il proprietario.",
+            "Gemelli e Sagittario, al piano terra con giardino privato (quello di Gemelli è recintato). Negli altri appartamenti (Pesci, Acquario e Bilancia) sono ammessi solo animali di piccola taglia, previo accordo con il proprietario.",
         },
         { question: "Quanto costa portare un animale?", answer: "Il supplemento è di 25 € a soggiorno, non a notte." },
         { question: "Gli animali devono stare al guinzaglio?", answer: "Sì, nelle aree comuni della struttura." },
@@ -143,7 +143,7 @@ export const PETS_HUB: Hub = {
       offerHeading: "Everything you and your dog need",
       offers: [
         { icon: "paw", title: "Two pet-friendly apartments", body: "Gemelli (up to 4 guests) and Sagittario (up to 6), both on the ground floor." },
-        { icon: "garden", title: "A private garden", body: "Each pet-friendly apartment has its own garden, not shared with the rest of the property." },
+        { icon: "garden", title: "A private garden", body: "Each pet-friendly apartment has its own garden, not shared with the rest of the property. The one at Gemelli is fenced." },
         { icon: "shower", title: "Outdoor shower for dogs", body: "For a rinse after a walk in the countryside." },
         { icon: "euro", title: "€25 per stay", body: "One supplement for the whole stay, not per night." },
         { icon: "leash", title: "Lead in shared areas", body: "In the shared spaces of the property, pets must be kept on a lead." },
@@ -175,7 +175,7 @@ export const PETS_HUB: Hub = {
         {
           question: "Which apartments accept pets?",
           answer:
-            "Gemelli and Sagittario, on the ground floor with a private garden. The other apartments (Pesci, Acquario and Bilancia) accept small pets only, by prior agreement with the owner.",
+            "Gemelli and Sagittario, on the ground floor with a private garden (Gemelli's is fenced). The other apartments (Pesci, Acquario and Bilancia) accept small pets only, by prior agreement with the owner.",
         },
         { question: "How much does it cost to bring a pet?", answer: "The supplement is €25 per stay, not per night." },
         { question: "Do pets have to be kept on a lead?", answer: "Yes, in the shared areas of the property." },
@@ -205,7 +205,7 @@ export const PETS_HUB: Hub = {
       offerHeading: "Tout ce qu'il faut pour vous et votre chien",
       offers: [
         { icon: "paw", title: "Deux appartements pet friendly", body: "Gemelli (jusqu'à 4 personnes) et Sagittario (jusqu'à 6), tous deux au rez-de-chaussée." },
-        { icon: "garden", title: "Un jardin privé", body: "Chaque appartement qui accepte les animaux a son propre jardin, non partagé avec le reste de la structure." },
+        { icon: "garden", title: "Un jardin privé", body: "Chaque appartement qui accepte les animaux a son propre jardin, non partagé avec le reste de la structure. Celui de Gemelli est clôturé." },
         { icon: "shower", title: "Douche extérieure pour les chiens", body: "Pour un rinçage après une promenade dans la campagne." },
         { icon: "euro", title: "25 € par séjour", body: "Un seul supplément pour tout le séjour, et non par nuit." },
         { icon: "leash", title: "Laisse dans les espaces communs", body: "Dans les espaces partagés de la structure, les animaux doivent être tenus en laisse." },
@@ -238,7 +238,7 @@ export const PETS_HUB: Hub = {
         {
           question: "Quels appartements acceptent les animaux ?",
           answer:
-            "Gemelli et Sagittario, au rez-de-chaussée avec jardin privé. Les autres appartements (Pesci, Acquario et Bilancia) acceptent uniquement les animaux de petite taille, après accord avec le propriétaire.",
+            "Gemelli et Sagittario, au rez-de-chaussée avec jardin privé (celui de Gemelli est clôturé). Les autres appartements (Pesci, Acquario et Bilancia) acceptent uniquement les animaux de petite taille, après accord avec le propriétaire.",
         },
         { question: "Combien coûte la venue d'un animal ?", answer: "Le supplément est de 25 € par séjour, et non par nuit." },
         { question: "Les animaux doivent-ils être tenus en laisse ?", answer: "Oui, dans les espaces communs de la structure." },
@@ -268,7 +268,7 @@ export const PETS_HUB: Hub = {
       offerHeading: "Alles, was Sie und Ihr Hund brauchen",
       offers: [
         { icon: "paw", title: "Zwei haustierfreundliche Apartments", body: "Gemelli (bis zu 4 Gäste) und Sagittario (bis zu 6), beide im Erdgeschoss." },
-        { icon: "garden", title: "Ein privater Garten", body: "Jedes haustierfreundliche Apartment hat einen eigenen Garten, nicht mit dem Rest der Unterkunft geteilt." },
+        { icon: "garden", title: "Ein privater Garten", body: "Jedes haustierfreundliche Apartment hat einen eigenen Garten, nicht mit dem Rest der Unterkunft geteilt. Der von Gemelli ist eingezäunt." },
         { icon: "shower", title: "Außendusche für Hunde", body: "Zum Abspülen nach einem Spaziergang auf dem Land." },
         { icon: "euro", title: "25 € pro Aufenthalt", body: "Ein einziger Aufpreis für den ganzen Aufenthalt, nicht pro Nacht." },
         { icon: "leash", title: "Leine in den Gemeinschaftsbereichen", body: "In den gemeinsamen Bereichen der Unterkunft sind Tiere an der Leine zu führen." },
@@ -301,7 +301,7 @@ export const PETS_HUB: Hub = {
         {
           question: "Welche Apartments nehmen Haustiere auf?",
           answer:
-            "Gemelli und Sagittario im Erdgeschoss, mit privatem Garten. In den übrigen Apartments (Pesci, Acquario und Bilancia) sind nur kleine Haustiere nach vorheriger Absprache mit dem Eigentümer erlaubt.",
+            "Gemelli und Sagittario im Erdgeschoss, mit privatem Garten (der von Gemelli ist eingezäunt). In den übrigen Apartments (Pesci, Acquario und Bilancia) sind nur kleine Haustiere nach vorheriger Absprache mit dem Eigentümer erlaubt.",
         },
         { question: "Was kostet es, ein Haustier mitzubringen?", answer: "Der Aufpreis beträgt 25 € pro Aufenthalt, nicht pro Nacht." },
         { question: "Müssen Tiere an der Leine geführt werden?", answer: "Ja, in den gemeinsamen Bereichen der Unterkunft." },

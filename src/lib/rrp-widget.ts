@@ -14,13 +14,24 @@
    in formato DD/MM/YYYY vengono letti e pre-selezionati nel calendario
    reale, e che riscrivere gli eventuali flag esistenti (?wl&widget) in
    forma esplicita (wl=&widget=) non cambia il comportamento della pagina. */
-function formatDateParam(d: Date): string {
-  const dd = String(d.getDate()).padStart(2, "0");
-  const mm = String(d.getMonth() + 1).padStart(2, "0");
-  return `${dd}/${mm}/${d.getFullYear()}`;
+function formatDateParam(date: string): string {
+  const [year, month, day] = date.split("-");
+  return `${day}/${month}/${year}`;
 }
 
-export function openRoomsWidget(params?: { checkIn?: Date | null; checkOut?: Date | null; guests?: number }) {
+/* Date nel formato dei campi <input type="date"> ("YYYY-MM-DD"), mai come
+   Date: così il giorno non slitta col fuso del visitatore. Un campo assente
+   lascia l'URL com'è (chi ha già scelto le date le ritrova da qualunque
+   pulsante), una stringa vuota toglie la data scelta prima. */
+export type RoomsWidgetParams = { checkIn?: string; checkOut?: string; guests?: number };
+
+function setDateParam(url: URL, name: "checkin" | "checkout", value: string | undefined) {
+  if (value === undefined) return;
+  if (value) url.searchParams.set(name, formatDateParam(value));
+  else url.searchParams.delete(name);
+}
+
+export function openRoomsWidget(params?: RoomsWidgetParams) {
   const modal = document.getElementById("rrpWidgetModal");
   const iframe = modal?.querySelector<HTMLIFrameElement>(".rrp-widget-iframe-form-camere");
 
@@ -30,8 +41,8 @@ export function openRoomsWidget(params?: { checkIn?: Date | null; checkOut?: Dat
     const current = iframe.getAttribute("src") || iframe.dataset.rrpSrc || "";
     try {
       const url = new URL(current);
-      if (params?.checkIn) url.searchParams.set("checkin", formatDateParam(params.checkIn));
-      if (params?.checkOut) url.searchParams.set("checkout", formatDateParam(params.checkOut));
+      setDateParam(url, "checkin", params?.checkIn);
+      setDateParam(url, "checkout", params?.checkOut);
       if (params?.guests) {
         url.searchParams.set("NumberRooms", "1");
         url.searchParams.set("NumberPeople", String(params.guests));

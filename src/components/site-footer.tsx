@@ -12,6 +12,7 @@ import { openCookiePreferences } from "@/lib/consent";
 import { RecensioniBadge } from "@/components/recensioni-badge";
 import { VillaLogoLink } from "@/components/villa-logo-link";
 import { useNow } from "@/hooks/use-now";
+import { VILLA_ADDRESS, VILLA_MAPS_URL } from "@/data/villa";
 import { LAMORA_LOGO_WHITE_SMALL } from "@/data/logos";
 
 const ADDRESS = "Via Fonte Citerna, 7 — 06081 Assisi (PG)";
@@ -207,9 +208,9 @@ export function SiteFooter({ locale, buildYear }: { locale: Locale; buildYear: n
           <div>
             <p className={HEADING}>{t("nav", "contatti", locale)}</p>
             <address className="mt-4 space-y-3 text-[13px] not-italic leading-[1.5]">
-              <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className={CONTACT}>
+              <a href={onVillaPage ? VILLA_MAPS_URL : MAPS_URL} target="_blank" rel="noopener noreferrer" className={CONTACT}>
                 <span className="mt-0.5 shrink-0 text-cream/45"><PinIcon /></span>
-                <span>{ADDRESS}</span>
+                <span>{onVillaPage ? VILLA_ADDRESS : ADDRESS}</span>
               </a>
               <a href={PHONE_TEL} className={CONTACT}>
                 <span className="mt-0.5 shrink-0 text-cream/45"><PhoneIcon /></span>
@@ -236,7 +237,7 @@ export function SiteFooter({ locale, buildYear }: { locale: Locale; buildYear: n
         {/* Riga legale */}
         <div className="mt-8 flex flex-col gap-4 border-t border-cream/10 pt-6 text-[11px] leading-[1.6] text-cream/50 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
           <p>
-            AZ. AGR. LA MORA DI MAZZOLI GIUSEPPINA E PAOLO SOC. SEMP. AGRICOLA — P.IVA 03900200548 — CIN IT054001B501006846
+            AZ. AGR. LA MORA DI MAZZOLI GIUSEPPINA E PAOLO SOC. SEMP. AGRICOLA — P.IVA 03900200548 — CIN IT054001B501006646
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5">
             <Link href={withLocale(locale, "/privacy/")} className="hover:text-cream/80">

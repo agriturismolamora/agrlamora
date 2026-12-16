@@ -11,9 +11,9 @@ export const PETS_TEXT: Record<Locale, { label: string; heading: string; body: s
   it: {
     label: "Animali",
     heading: "Agriturismo ad Assisi con animali",
-    body: "Gemelli e Sagittario, al piano terra con giardino privato, accolgono chi viaggia con il proprio animale: il supplemento è di 25 € a soggiorno. Nelle aree comuni della struttura gli animali vanno tenuti al guinzaglio. Negli appartamenti Pesci, Acquario e Bilancia sono ammessi solo animali di piccola taglia, previo accordo con il proprietario, sempre a 25 € a soggiorno.",
+    body: "Gemelli e Sagittario, al piano terra con giardino privato (quello di Gemelli è recintato), accolgono chi viaggia con il proprio animale: il supplemento è di 25 € a soggiorno. Nelle aree comuni della struttura gli animali vanno tenuti al guinzaglio. Negli appartamenti Pesci, Acquario e Bilancia sono ammessi solo animali di piccola taglia, previo accordo con il proprietario, sempre a 25 € a soggiorno.",
     faq: [
-      { question: "Quali appartamenti accettano animali?", answer: "Gemelli e Sagittario, al piano terra con giardino privato. Negli altri appartamenti (Pesci, Acquario e Bilancia) sono ammessi solo animali di piccola taglia, previo accordo con il proprietario." },
+      { question: "Quali appartamenti accettano animali?", answer: "Gemelli e Sagittario, al piano terra con giardino privato (quello di Gemelli è recintato). Negli altri appartamenti (Pesci, Acquario e Bilancia) sono ammessi solo animali di piccola taglia, previo accordo con il proprietario." },
       { question: "Quanto costa portare un animale?", answer: "Il supplemento è di 25 € a soggiorno, non a notte." },
       { question: "Gli animali devono stare al guinzaglio?", answer: "Sì, nelle aree comuni della struttura." },
       { question: "Come segnalo che viaggio con un animale?", answer: "Indicalo quando prenoti o nella richiesta: nel modulo c'è la voce «Viaggio con animali», con taglia e tipo di animale." },
@@ -22,9 +22,9 @@ export const PETS_TEXT: Record<Locale, { label: string; heading: string; body: s
   en: {
     label: "Pets",
     heading: "Pet-friendly agriturismo in Assisi",
-    body: "Gemelli and Sagittario, on the ground floor with a private garden, welcome guests travelling with their pet: the supplement is €25 per stay. In the shared areas of the property pets must be kept on a lead. The Pesci, Acquario and Bilancia apartments accept small pets only, by prior agreement with the owner, also at €25 per stay.",
+    body: "Gemelli and Sagittario, on the ground floor with a private garden (Gemelli's is fenced), welcome guests travelling with their pet: the supplement is €25 per stay. In the shared areas of the property pets must be kept on a lead. The Pesci, Acquario and Bilancia apartments accept small pets only, by prior agreement with the owner, also at €25 per stay.",
     faq: [
-      { question: "Which apartments accept pets?", answer: "Gemelli and Sagittario, on the ground floor with a private garden. The other apartments (Pesci, Acquario and Bilancia) accept small pets only, by prior agreement with the owner." },
+      { question: "Which apartments accept pets?", answer: "Gemelli and Sagittario, on the ground floor with a private garden (Gemelli's is fenced). The other apartments (Pesci, Acquario and Bilancia) accept small pets only, by prior agreement with the owner." },
       { question: "How much does it cost to bring a pet?", answer: "The supplement is €25 per stay, not per night." },
       { question: "Do pets have to be kept on a lead?", answer: "Yes, in the shared areas of the property." },
       { question: "How do I tell you I'm travelling with a pet?", answer: "Mention it when you book or in your request: the form has a 'Travelling with pets' option, with the animal's size and type." },
@@ -33,9 +33,9 @@ export const PETS_TEXT: Record<Locale, { label: string; heading: string; body: s
   fr: {
     label: "Animaux",
     heading: "Agritourisme à Assise avec animaux",
-    body: "Gemelli et Sagittario, au rez-de-chaussée avec jardin privé, accueillent les voyageurs avec leur animal : le supplément est de 25 € par séjour. Dans les espaces communs de la structure, les animaux doivent être tenus en laisse. Les appartements Pesci, Acquario et Bilancia acceptent uniquement les animaux de petite taille, après accord avec le propriétaire, également à 25 € par séjour.",
+    body: "Gemelli et Sagittario, au rez-de-chaussée avec jardin privé (celui de Gemelli est clôturé), accueillent les voyageurs avec leur animal : le supplément est de 25 € par séjour. Dans les espaces communs de la structure, les animaux doivent être tenus en laisse. Les appartements Pesci, Acquario et Bilancia acceptent uniquement les animaux de petite taille, après accord avec le propriétaire, également à 25 € par séjour.",
     faq: [
-      { question: "Quels appartements acceptent les animaux ?", answer: "Gemelli et Sagittario, au rez-de-chaussée avec jardin privé. Les autres appartements (Pesci, Acquario et Bilancia) acceptent uniquement les animaux de petite taille, après accord avec le propriétaire." },
+      { question: "Quels appartements acceptent les animaux ?", answer: "Gemelli et Sagittario, au rez-de-chaussée avec jardin privé (celui de Gemelli est clôturé). Les autres appartements (Pesci, Acquario et Bilancia) acceptent uniquement les animaux de petite taille, après accord avec le propriétaire." },
       { question: "Combien coûte la venue d'un animal ?", answer: "Le supplément est de 25 € par séjour, et non par nuit." },
       { question: "Les animaux doivent-ils être tenus en laisse ?", answer: "Oui, dans les espaces communs de la structure." },
       { question: "Comment signaler que je voyage avec un animal ?", answer: "Indiquez-le lors de la réservation ou dans votre demande : le formulaire comporte l'option « Je voyage avec des animaux », avec la taille et le type d'animal." },
@@ -44,9 +44,9 @@ export const PETS_TEXT: Record<Locale, { label: string; heading: string; body: s
   de: {
     label: "Haustiere",
     heading: "Agriturismo in Assisi mit Haustieren",
-    body: "Gemelli und Sagittario im Erdgeschoss, mit privatem Garten, nehmen Gäste mit ihrem Haustier auf: Der Aufpreis beträgt 25 € pro Aufenthalt. In den gemeinsamen Bereichen der Unterkunft sind Tiere an der Leine zu führen. In den Apartments Pesci, Acquario und Bilancia sind nur kleine Haustiere nach vorheriger Absprache mit dem Eigentümer erlaubt, ebenfalls für 25 € pro Aufenthalt.",
+    body: "Gemelli und Sagittario im Erdgeschoss, mit privatem Garten (der von Gemelli ist eingezäunt), nehmen Gäste mit ihrem Haustier auf: Der Aufpreis beträgt 25 € pro Aufenthalt. In den gemeinsamen Bereichen der Unterkunft sind Tiere an der Leine zu führen. In den Apartments Pesci, Acquario und Bilancia sind nur kleine Haustiere nach vorheriger Absprache mit dem Eigentümer erlaubt, ebenfalls für 25 € pro Aufenthalt.",
     faq: [
-      { question: "Welche Apartments nehmen Haustiere auf?", answer: "Gemelli und Sagittario im Erdgeschoss, mit privatem Garten. In den übrigen Apartments (Pesci, Acquario und Bilancia) sind nur kleine Haustiere nach vorheriger Absprache mit dem Eigentümer erlaubt." },
+      { question: "Welche Apartments nehmen Haustiere auf?", answer: "Gemelli und Sagittario im Erdgeschoss, mit privatem Garten (der von Gemelli ist eingezäunt). In den übrigen Apartments (Pesci, Acquario und Bilancia) sind nur kleine Haustiere nach vorheriger Absprache mit dem Eigentümer erlaubt." },
       { question: "Was kostet die Mitnahme eines Haustiers?", answer: "Der Aufpreis beträgt 25 € pro Aufenthalt, nicht pro Nacht." },
       { question: "Müssen Tiere an der Leine geführt werden?", answer: "Ja, in den gemeinsamen Bereichen der Unterkunft." },
       { question: "Wie gebe ich an, dass ich mit Haustier reise?", answer: "Geben Sie es bei der Buchung oder in Ihrer Anfrage an: Im Formular gibt es die Option „Ich reise mit Haustieren“, mit Größe und Art des Tieres." },

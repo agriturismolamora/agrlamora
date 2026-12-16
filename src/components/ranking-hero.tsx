@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/scroll-reveal";
 import { HoverFill } from "@/components/hover-fill";
@@ -6,54 +5,51 @@ import { CountUp } from "@/components/count-up";
 import { StarRow } from "@/components/review-icons";
 import type { Locale } from "@/lib/i18n";
 
-/* Impaginazione confermata dal titolare, sfondo passato da scuro a chiaro
-   (l'inchiostro scuro del badge non si leggeva su sfondo scuro) e la
-   medaglia disegnata sostituita di nuovo dal badge reale fornito dal
-   titolare. Nota per il futuro: quel badge riutilizza il logo/marchio
-   TripAdvisor in una grafica auto-prodotta ("Miglior Prezzo" non è una
-   categoria di premio che TripAdvisor rilascia davvero) — rischio di
-   marchio già segnalato esplicitamente al titolare; usato qui su sua
-   richiesta ripetuta ed esplicita, non una scelta presa di iniziativa.
-   Il badge PNG ha il testo Italiano incorporato nell'immagine stessa: resta
-   invariato in ogni lingua (nessuna versione tradotta fornita dal cliente),
-   solo l'alt text e il copy intorno cambiano lingua. */
+/* Posizione su TripAdvisor, solo testo. Il badge grafico "N.1 Miglior
+   Prezzo" è stato tolto (dicembre 2026): TripAdvisor non rilascia quel
+   riconoscimento e il sito non fa confronti di prezzo. L'immagine è in
+   assets-originali/, non pubblicata. */
 const TRIPADVISOR_URL = "https://www.tripadvisor.it/ShowUserReviews-g187905-d1021888-r1068110253";
 
-const TEXT: Record<Locale, { srHeading: string; label: string; badgeAlt: string; outOf: string; accordingTo: string; body: string; cta: string }> = {
+const TEXT: Record<Locale, { srHeading: string; label: string; rank: string; among: string; outOf: string; accordingTo: string; body: string; cta: string }> = {
   it: {
     srHeading: "Agriturismo La Mora è il numero 1 su TripAdvisor tra 38 agriturismi ad Assisi",
     label: "Riconoscimenti",
-    badgeAlt: "Agriturismo La Mora — N.1 Agriturismo ad Assisi, miglior prezzo secondo TripAdvisor",
+    rank: "N. 1",
+    among: "su",
     outOf: "agriturismi ad Assisi",
     accordingTo: "Secondo le recensioni TripAdvisor",
-    body: "Non lo diciamo noi: sono le recensioni degli ospiti a metterci al primo posto — e a dirti che, prenotando diretto, hai anche il prezzo migliore.",
+    body: "Sono le recensioni degli ospiti su TripAdvisor a metterci al primo posto.",
     cta: "Leggi le recensioni",
   },
   en: {
     srHeading: "Agriturismo La Mora is ranked #1 on TripAdvisor among 38 agriturismi in Assisi",
     label: "Recognition",
-    badgeAlt: "Agriturismo La Mora — #1 Agriturismo in Assisi, best price according to TripAdvisor",
+    rank: "No. 1",
+    among: "out of",
     outOf: "agriturismi in Assisi",
     accordingTo: "According to TripAdvisor reviews",
-    body: "We're not the ones saying it: it's our guests' reviews that put us in first place — and tell you that booking directly also gets you the best price.",
+    body: "Our guests' reviews on TripAdvisor put us in first place.",
     cta: "Read the reviews",
   },
   fr: {
     srHeading: "Agriturismo La Mora est classé numéro 1 sur TripAdvisor parmi 38 agriturismi à Assise",
     label: "Reconnaissances",
-    badgeAlt: "Agriturismo La Mora — N°1 Agriturismo à Assise, meilleur prix selon TripAdvisor",
+    rank: "N° 1",
+    among: "sur",
     outOf: "agriturismi à Assise",
     accordingTo: "Selon les avis TripAdvisor",
-    body: "Ce n'est pas nous qui le disons : ce sont les avis de nos hôtes qui nous placent en première position — et qui vous disent qu'en réservant directement, vous avez aussi le meilleur prix.",
+    body: "Ce sont les avis de nos hôtes sur TripAdvisor qui nous placent en première position.",
     cta: "Lire les avis",
   },
   de: {
     srHeading: "Agriturismo La Mora ist auf TripAdvisor die Nummer 1 unter 38 Agriturismi in Assisi",
     label: "Auszeichnungen",
-    badgeAlt: "Agriturismo La Mora — Nr. 1 Agriturismo in Assisi, bester Preis laut TripAdvisor",
+    rank: "Nr. 1",
+    among: "von",
     outOf: "Agriturismi in Assisi",
     accordingTo: "Laut TripAdvisor-Bewertungen",
-    body: "Das sagen nicht wir: Es sind die Bewertungen unserer Gäste, die uns auf Platz eins bringen — und Ihnen zeigen, dass Sie bei Direktbuchung auch den besten Preis bekommen.",
+    body: "Die Bewertungen unserer Gäste auf TripAdvisor bringen uns auf Platz eins.",
     cta: "Bewertungen lesen",
   },
 };
@@ -78,21 +74,12 @@ export function RankingHero({ locale }: { locale: Locale }) {
         </Reveal>
 
         <Reveal delay={100}>
-          <div className="mt-8 w-full max-w-[240px]">
-            <Image
-              src="/certificazioni/agriturismo numero 1 ad assisi agriturismo la mora.png"
-              alt={text.badgeAlt}
-              width={1536}
-              height={1024}
-              unoptimized
-              className="h-auto w-full"
-            />
-          </div>
+          <p className="mt-6 font-display text-[clamp(64px,9vw,92px)] font-normal leading-none text-ink">{text.rank}</p>
         </Reveal>
 
         <Reveal delay={200}>
           <p className="mt-2 font-display text-[19px] font-normal leading-[1.3] text-ink [text-wrap:balance]">
-            {locale === "it" ? "Su " : ""}
+            {text.among}{" "}
             <CountUp to={38} className="tabular-nums" /> {text.outOf}
           </p>
         </Reveal>
