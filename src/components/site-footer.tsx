@@ -2,17 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
-import { withLocale, splitLocaleFromPath } from "@/lib/i18n";
+import { withLocale } from "@/lib/i18n";
 import { t } from "@/lib/dictionary";
 import { CONSENT_TEXT } from "@/data/consent-text";
 import { openCookiePreferences } from "@/lib/consent";
 import { RecensioniBadge } from "@/components/recensioni-badge";
-import { VillaLogoLink } from "@/components/villa-logo-link";
 import { useNow } from "@/hooks/use-now";
-import { VILLA_ADDRESS, VILLA_MAPS_URL } from "@/data/villa";
+import { VILLA_SITE_LABEL, VILLA_SITE_URL } from "@/data/villa";
 import { LAMORA_LOGO_WHITE_SMALL } from "@/data/logos";
 
 const ADDRESS = "Via Fonte Citerna, 7 — 06081 Assisi (PG)";
@@ -109,6 +107,8 @@ const ArrowUpIcon = () => (
 
 const HEADING = "text-[10px] font-semibold uppercase tracking-[0.2em] text-cream/60";
 const SOCIAL = "flex h-9 w-9 items-center justify-center rounded-full border border-cream/20 text-cream/80 transition-colors hover:border-gold hover:text-gold";
+const NAV_LINK_BASE = "font-sans text-[11px] font-semibold text-cream/75 transition-colors hover:text-cream";
+const NAV_LINK = `${NAV_LINK_BASE} uppercase tracking-[0.05em]`;
 const CONTACT = "flex items-start gap-3 text-cream/80 transition-colors hover:text-cream";
 
 /* Footer scuro (continua l'olive-950 del pannello mappa sopra). Riordinato
@@ -126,14 +126,6 @@ const CONTACT = "flex items-start gap-3 text-cream/80 transition-colors hover:te
 export function SiteFooter({ locale, buildYear }: { locale: Locale; buildYear: number }) {
   const nav = getNav(locale);
   const consentText = CONSENT_TEXT[locale];
-  // Confine La Mora <-> Villa Relax: due account bed-and-breakfast.it
-  // separati, due script del widget camere (rooms-widget-script.tsx). Un
-  // link che attraversa questo confine deve forzare una navigazione piena
-  // (<a>, non <Link>), altrimenti lo script si smonta/rimonta a pagina
-  // già caricata e document.write() cancella la pagina.
-  const pathname = usePathname();
-  const { path: barePath } = splitLocaleFromPath(pathname ?? "/");
-  const onVillaPage = barePath.startsWith("/villa-relax-assisi");
   // Le pagine sono statiche: calcolare l'anno qui con new Date() durante il
   // render darebbe un errore di hydration dal 1° gennaio fino al deploy
   // successivo. Si parte dall'anno della build e si passa a quello del
@@ -157,20 +149,9 @@ export function SiteFooter({ locale, buildYear }: { locale: Locale; buildYear: n
         <div className="grid gap-x-12 gap-y-11 sm:grid-cols-2 lg:grid-cols-[1.1fr_1fr_1.1fr]">
           {/* Marchio + social */}
           <div className="sm:col-span-2 lg:col-span-1">
-            {/* Pagine Villa: logo Villa Relax al posto di quello di La Mora. */}
-            {onVillaPage ? (
-              <VillaLogoLink
-                href={withLocale(locale, "/villa-relax-assisi/")}
-                width={120}
-                height={99}
-                className="inline-block"
-                imgClassName="h-auto w-[104px] sm:w-[120px]"
-              />
-            ) : (
-              <Link href={withLocale(locale, "/")} aria-label={logoLabel} className="inline-block">
-                {logo}
-              </Link>
-            )}
+            <Link href={withLocale(locale, "/")} aria-label={logoLabel} className="inline-block">
+              {logo}
+            </Link>
             <p className={`mt-7 ${HEADING}`}>{t("nav", "seguici", locale)}</p>
             <div className="mt-3 flex gap-3">
               <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" aria-label="Facebook Agriturismo La Mora" className={SOCIAL}>
@@ -183,24 +164,21 @@ export function SiteFooter({ locale, buildYear }: { locale: Locale; buildYear: n
           <nav aria-label={t("footer", "linkUtili", locale)}>
             <p className={HEADING}>{t("footer", "linkUtili", locale)}</p>
             <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3.5">
-              {nav.map((item) => {
-                const targetIsVilla = item.href.includes("/villa-relax-assisi");
-                const crossesBoundary = targetIsVilla !== onVillaPage;
-                const linkClassName = "font-sans text-[11px] font-semibold uppercase tracking-[0.05em] text-cream/75 transition-colors hover:text-cream";
-                return (
-                  <li key={item.href}>
-                    {crossesBoundary ? (
-                      <a href={item.href} className={linkClassName}>
-                        {item.label}
-                      </a>
-                    ) : (
-                      <Link href={item.href} className={linkClassName}>
-                        {item.label}
-                      </Link>
-                    )}
-                  </li>
-                );
-              })}
+              {nav.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className={NAV_LINK}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+              {/* Sito ufficiale della villa, sotto "Villa Relax" (seconda
+                  colonna). Link esterno nella stessa scheda, senza nofollow: stessa
+                  proprietà. */}
+              <li className="col-start-2">
+                <a href={VILLA_SITE_URL} className={`${NAV_LINK_BASE} tracking-[0.02em]`}>
+                  {VILLA_SITE_LABEL}
+                </a>
+              </li>
             </ul>
           </nav>
 
@@ -208,9 +186,9 @@ export function SiteFooter({ locale, buildYear }: { locale: Locale; buildYear: n
           <div>
             <p className={HEADING}>{t("nav", "contatti", locale)}</p>
             <address className="mt-4 space-y-3 text-[13px] not-italic leading-[1.5]">
-              <a href={onVillaPage ? VILLA_MAPS_URL : MAPS_URL} target="_blank" rel="noopener noreferrer" className={CONTACT}>
+              <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className={CONTACT}>
                 <span className="mt-0.5 shrink-0 text-cream/45"><PinIcon /></span>
-                <span>{onVillaPage ? VILLA_ADDRESS : ADDRESS}</span>
+                <span>{ADDRESS}</span>
               </a>
               <a href={PHONE_TEL} className={CONTACT}>
                 <span className="mt-0.5 shrink-0 text-cream/45"><PhoneIcon /></span>
@@ -228,10 +206,9 @@ export function SiteFooter({ locale, buildYear }: { locale: Locale; buildYear: n
           </div>
         </div>
 
-        {/* Badge recensioni: account Villa Relax sulle pagine Villa, La Mora
-            ovunque altro (stesso confine onVillaPage dei link qui sopra). */}
+        {/* Badge recensioni di La Mora. */}
         <div className="mt-12 border-t border-cream/10 pt-8">
-          <RecensioniBadge struttura={onVillaPage ? "villa" : "lamora"} locale={locale} />
+          <RecensioniBadge locale={locale} />
         </div>
 
         {/* Riga legale */}

@@ -14,7 +14,7 @@ function WhatsAppIcon() {
 }
 
 /* Barra di prenotazione fissa in fondo allo schermo, condivisa da La Mora
-   (booking-bar.tsx) e Villa Relax (villa-booking-bar.tsx): solo il CTA di
+   (booking-bar.tsx): solo il CTA di
    prenotazione (BookingModalButton, stessa modale di tutti gli altri CTA di
    prenotazione del sito) + un pulsante WhatsApp, niente campi date/ospiti (richiesta
    esplicita del titolare — date e ospiti si scelgono direttamente nel

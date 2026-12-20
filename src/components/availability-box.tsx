@@ -140,7 +140,7 @@ export function AvailabilityBox({ apt, locale }: { apt: Apartment; locale: Local
             )}
           </div>
         </dl>
-        <StayRules locale={locale} struttura="lamora" className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-ink/10 pt-4" />
+        <StayRules locale={locale} className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-ink/10 pt-4" />
 
         <BookingModalButton className="mt-6 w-full rounded-[3px] bg-raspberry py-3.5 font-sans text-[12px] font-semibold uppercase tracking-[0.05em] text-cream transition-colors hover:bg-[#8a3844]">
           {text.prenotaOra}

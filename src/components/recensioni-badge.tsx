@@ -51,7 +51,7 @@ function adoptRowLayout(host: HTMLElement) {
   }
 }
 
-function RecensioniBadgeWidget({ struttura, locale }: { struttura: "lamora" | "villa"; locale: Locale }) {
+function RecensioniBadgeWidget({ locale }: { locale: Locale }) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -61,15 +61,10 @@ function RecensioniBadgeWidget({ struttura, locale }: { struttura: "lamora" | "v
     container.innerHTML = "";
     const el = document.createElement("div");
     el.id = "wdg-reviews";
-    el.dataset.id = bbitRecensioniBadgeId(struttura);
+    el.dataset.id = bbitRecensioniBadgeId();
     el.dataset.lang = locale;
     el.dataset.layout = "badge";
-    el.dataset.color = struttura === "villa" ? "default" : "green";
-    // Col colore "default" il link di credito "Bed-and-breakfast.it" (e il
-    // contorno di focus delle card) è #333: invisibile sul footer scuro.
-    // Una custom property impostata sull'host batte la regola :host del
-    // loro Shadow DOM; col colore "green" la ridefiniscono loro, già leggibile.
-    if (struttura === "villa") el.style.setProperty("--rw-link", "var(--color-cream)");
+    el.dataset.color = "green";
     container.appendChild(el);
     adoptRowLayout(el);
 
@@ -94,7 +89,7 @@ function RecensioniBadgeWidget({ struttura, locale }: { struttura: "lamora" | "v
       script.addEventListener("load", () => window.WdgReviews?.wdgInit());
       document.body.appendChild(script);
     }
-  }, [struttura, locale]);
+  }, [locale]);
 
   return <div ref={containerRef} />;
 }
@@ -108,8 +103,7 @@ function RecensioniBadgeWidget({ struttura, locale }: { struttura: "lamora" | "v
    pagina senza il wrapper iframe di BbitInlineWidget.
 
    Collocazione: nel footer di ogni pagina (site-footer.tsx), in basso a
-   destra, account La Mora ovunque e account Villa Relax sulle pagine
-   Villa. Scelta consapevole del titolare (settembre 2026) che SOSTITUISCE
+   destra, account La Mora. Scelta consapevole del titolare (settembre 2026) che SOSTITUISCE
    la precedente richiesta "solo pagine appartamento e Villa, mai in
    homepage": ora compare anche in home. Continua a NON sostituire la
    sezione "Ospiti e riconoscimenti" (reviews-section.tsx).
@@ -134,7 +128,7 @@ function RecensioniBadgeWidget({ struttura, locale }: { struttura: "lamora" | "v
    contenitore scorrevole si allarga fino ai bordi dello schermo (-mx) così
    le schede scorrono da bordo a bordo; scroll-px riallinea l'aggancio
    (snap) al margine del footer invece che al bordo dello schermo. */
-export function RecensioniBadge({ struttura, locale }: { struttura: "lamora" | "villa"; locale: Locale }) {
+export function RecensioniBadge({ locale }: { locale: Locale }) {
   const consentText = CONSENT_TEXT[locale];
   return (
     <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
@@ -153,7 +147,7 @@ export function RecensioniBadge({ struttura, locale }: { struttura: "lamora" | "
           </button>
         }
       >
-        <RecensioniBadgeWidget struttura={struttura} locale={locale} />
+        <RecensioniBadgeWidget locale={locale} />
       </ExternalContentGate>
       </div>
     </div>

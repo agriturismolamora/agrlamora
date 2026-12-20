@@ -4,9 +4,7 @@ import { PinnedHold } from "@/components/pinned-hold";
 import { HoverFill } from "@/components/hover-fill";
 import type { Locale } from "@/lib/i18n";
 import { t } from "@/lib/dictionary";
-import { VILLA_ADDRESS, VILLA_MAPS_URL } from "@/data/villa";
 
-type Struttura = "lamora" | "villa";
 type Text = { label: string; heading: string; body: string; maps: string };
 
 const PHONE_TEL = "tel:+393934363917";
@@ -21,82 +19,38 @@ const MAPS_LABEL: Record<Locale, string> = {
   de: "In Google Maps öffnen",
 };
 
-/* Dati per struttura. Villa Relax: indirizzo fornito dal titolare
-   (29/09/2026) con la frazione, Rivotorto; CAP 06081 come su villa.ts e sul
-   sito ufficiale villaassisi.it. Link Maps identico a quello già usato
-   nella pagina Villa Relax (stessa ricerca, stesso pin). Distanze nel testo
-   solo da villa.ts (Santuario di Rivotorto 2 km, Basilica di San
-   Francesco 6 km). */
-const CONFIG: Record<
-  Struttura,
-  { address: string; mapsUrl: string; image: string; alt: Record<Locale, string>; text: Record<Locale, Omit<Text, "maps">> }
-> = {
-  lamora: {
-    address: "Via Fonte Citerna, 7 — 06081 Assisi PG",
-    mapsUrl:
-      "https://www.google.com/maps/search/?api=1&query=" +
-      encodeURIComponent("Agriturismo La Mora, Via Fonte Citerna 7, 06081 Assisi PG"),
-    image: "/images/home/mappa%20della%20zona%20agriturismo%20la%20mora.png",
-    alt: {
-      it: "Mappa della zona intorno ad Agriturismo La Mora, ad Assisi",
-      en: "Map of the area around Agriturismo La Mora, in Assisi",
-      fr: "Carte des environs de l'Agriturismo La Mora, à Assise",
-      de: "Karte der Umgebung von Agriturismo La Mora in Assisi",
-    },
-    text: {
-      it: {
-        label: "Dove siamo",
-        heading: "Assisi fuori dalla finestra. L'Umbria tutt'intorno.",
-        body: "La Mora è in aperta campagna, a 6,8 km dal centro di Assisi e a 11,4 km dall'aeroporto di Perugia Sant'Egidio: un punto d'appoggio comodo per muoversi in tutta l'Umbria e tornare ogni sera nel silenzio della campagna.",
-      },
-      en: {
-        label: "Where we are",
-        heading: "Assisi right outside the window. Umbria all around.",
-        body: "La Mora is in open countryside, 6.8 km from the centre of Assisi and 11.4 km from Perugia Sant'Egidio airport: a convenient base for getting around Umbria and returning every evening to the quiet of the countryside.",
-      },
-      fr: {
-        label: "Où nous sommes",
-        heading: "Assise juste devant la fenêtre. L'Ombrie tout autour.",
-        body: "La Mora est en pleine campagne, à 6,8 km du centre d'Assise et à 11,4 km de l'aéroport de Pérouse Sant'Egidio : une base pratique pour parcourir toute l'Ombrie et retrouver chaque soir le calme de la campagne.",
-      },
-      de: {
-        label: "Wo wir sind",
-        heading: "Assisi direkt vor dem Fenster. Umbrien ringsum.",
-        body: "La Mora liegt in offener Landschaft, 6,8 km vom Zentrum Assisis und 11,4 km vom Flughafen Perugia Sant'Egidio entfernt: eine praktische Basis, um ganz Umbrien zu erkunden und jeden Abend in die Stille der Landschaft zurückzukehren.",
-      },
-    },
+const CONFIG: { address: string; mapsUrl: string; image: string; alt: Record<Locale, string>; text: Record<Locale, Omit<Text, "maps">> } = {
+  address: "Via Fonte Citerna, 7 — 06081 Assisi PG",
+  mapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent("Agriturismo La Mora, Via Fonte Citerna 7, 06081 Assisi PG"),
+  image: "/images/home/mappa%20della%20zona%20agriturismo%20la%20mora.png",
+  alt: {
+    it: "Mappa della zona intorno ad Agriturismo La Mora, ad Assisi",
+    en: "Map of the area around Agriturismo La Mora, in Assisi",
+    fr: "Carte des environs de l'Agriturismo La Mora, à Assise",
+    de: "Karte der Umgebung von Agriturismo La Mora in Assisi",
   },
-  villa: {
-    address: VILLA_ADDRESS,
-    mapsUrl: VILLA_MAPS_URL,
-    image: "/images/home/villa%20relax%20posizione%20reale.png",
-    alt: {
-      it: "Mappa illustrata della zona intorno a Villa Relax, a Rivotorto di Assisi, tra Assisi e Spello",
-      en: "Illustrated map of the area around Villa Relax, in Rivotorto di Assisi, between Assisi and Spello",
-      fr: "Carte illustrée des environs de Villa Relax, à Rivotorto di Assisi, entre Assise et Spello",
-      de: "Illustrierte Karte der Umgebung der Villa Relax in Rivotorto di Assisi, zwischen Assisi und Spello",
+  text: {
+    it: {
+      label: "Dove siamo",
+      heading: "Assisi fuori dalla finestra. L'Umbria tutt'intorno.",
+      body: "La Mora è in aperta campagna, a 6,8 km dal centro di Assisi e a 11,4 km dall'aeroporto di Perugia Sant'Egidio: un punto d'appoggio comodo per muoversi in tutta l'Umbria e tornare ogni sera nel silenzio della campagna.",
     },
-    text: {
-      it: {
-        label: "Dove siamo",
-        heading: "Tra Assisi e Spello, nella campagna di Rivotorto.",
-        body: "Villa Relax è una villa indipendente nella campagna di Rivotorto, a 2 km dal Santuario di Rivotorto e a 6 km dalla Basilica di San Francesco: abbastanza vicina ad Assisi per andarci ogni giorno, abbastanza lontana da ritrovare ogni sera il silenzio della campagna.",
-      },
-      en: {
-        label: "Where we are",
-        heading: "Between Assisi and Spello, in the Rivotorto countryside.",
-        body: "Villa Relax is an independent villa in the Rivotorto countryside, 2 km from the Sanctuary of Rivotorto and 6 km from the Basilica of St. Francis: close enough to Assisi to go there every day, far enough to find the quiet of the countryside every evening.",
-      },
-      fr: {
-        label: "Où nous sommes",
-        heading: "Entre Assise et Spello, dans la campagne de Rivotorto.",
-        body: "Villa Relax est une villa indépendante dans la campagne de Rivotorto, à 2 km du Sanctuaire de Rivotorto et à 6 km de la Basilique Saint-François : assez proche d'Assise pour y aller chaque jour, assez loin pour retrouver chaque soir le calme de la campagne.",
-      },
-      de: {
-        label: "Wo wir sind",
-        heading: "Zwischen Assisi und Spello, in der Landschaft von Rivotorto.",
-        body: "Villa Relax ist eine unabhängige Villa in der Landschaft von Rivotorto, 2 km von der Wallfahrtskirche Rivotorto und 6 km von der Basilika des Heiligen Franziskus entfernt: nah genug an Assisi, um jeden Tag hinzufahren, weit genug, um jeden Abend die Stille der Landschaft wiederzufinden.",
-      },
+    en: {
+      label: "Where we are",
+      heading: "Assisi right outside the window. Umbria all around.",
+      body: "La Mora is in open countryside, 6.8 km from the centre of Assisi and 11.4 km from Perugia Sant'Egidio airport: a convenient base for getting around Umbria and returning every evening to the quiet of the countryside.",
+    },
+    fr: {
+      label: "Où nous sommes",
+      heading: "Assise juste devant la fenêtre. L'Ombrie tout autour.",
+      body: "La Mora est en pleine campagne, à 6,8 km du centre d'Assise et à 11,4 km de l'aéroport de Pérouse Sant'Egidio : une base pratique pour parcourir toute l'Ombrie et retrouver chaque soir le calme de la campagne.",
+    },
+    de: {
+      label: "Wo wir sind",
+      heading: "Assisi direkt vor dem Fenster. Umbrien ringsum.",
+      body: "La Mora liegt in offener Landschaft, 6,8 km vom Zentrum Assisis und 11,4 km vom Flughafen Perugia Sant'Egidio entfernt: eine praktische Basis, um ganz Umbrien zu erkunden und jeden Abend in die Stille der Landschaft zurückzukehren.",
     },
   },
 };
@@ -108,8 +62,8 @@ const CONFIG: Record<
    sui lati eccedenti, senza mai deformare le proporzioni né inclinare il
    contenuto. Nessuna coordinata inventata: il link Maps usa l'indirizzo
    reale via ricerca. */
-export function LocationMap({ locale, struttura = "lamora" }: { locale: Locale; struttura?: Struttura }) {
-  const config = CONFIG[struttura];
+export function LocationMap({ locale }: { locale: Locale }) {
+  const config = CONFIG;
   const text: Text = { ...config.text[locale], maps: MAPS_LABEL[locale] };
   return (
     <section id="section-map" aria-labelledby="location-heading" className="bg-cream lg:min-h-[140vh]">

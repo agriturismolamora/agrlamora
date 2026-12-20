@@ -4,16 +4,18 @@ import { dict, t } from "@/lib/dictionary";
 import { SITE_URL, absoluteUrl } from "@/lib/seo";
 import { APARTMENTS, type Apartment } from "@/data/apartments";
 import { FENCED_GARDEN, getApartmentDetails } from "@/data/apartment-details";
-import { CHECK_IN_FROM, CHECK_OUT_BY, getVillaHeating } from "@/data/stay-info";
-import { VILLA_LOGO_BLACK, VILLA_MAX_GUESTS, getVillaCot, getVillaEvCharger } from "@/data/villa";
+import { CHECK_IN_FROM, CHECK_OUT_BY } from "@/data/stay-info";
+import { VILLA_SITE_URL } from "@/data/villa";
 
 /* Dati strutturati (JSON-LD) in un unico @graph per pagina, stampato da
    <StructuredData> (src/components/structured-data.tsx). Gli @id sono
    stabili, uguali in tutte le lingue, e collegano i nodi tra loro:
-   - WebSite e LodgingBusiness di La Mora: su ogni pagina;
+   - WebSite, LodgingBusiness di La Mora e Organization dell'azienda
+     agricola: su ogni pagina;
    - Apartment, uno per appartamento di apartments.ts: home, /alloggi/ e
      scheda dell'appartamento;
-   - Villa Relax: LodgingBusiness a sé, solo sulle pagine Villa;
+   - Villa Relax: solo un riferimento leggero al nodo del suo sito
+     (villaassisi.it), sulla pagina Villa;
    - BreadcrumbList: su tutte le pagine interne;
    - Article e FAQPage: dove la pagina li mostra.
    Solo fatti di PROJECT-BRIEF.md e dei file in src/data; niente
@@ -24,7 +26,9 @@ export type JsonLdNode = Record<string, unknown>;
 export const LD_ID = {
   website: `${SITE_URL}/#website`,
   lamora: `${SITE_URL}/#lodgingbusiness`,
-  villa: `${SITE_URL}/villa-relax-assisi/#lodgingbusiness`,
+  // Nodi che vivono su villaassisi.it: stessi @id usati da quel sito.
+  villa: "https://www.villaassisi.it/#lodgingbusiness",
+  azienda: "https://www.villaassisi.it/#azienda",
   apartment: (href: string) => `${SITE_URL}${href}#apartment`,
 };
 
@@ -113,13 +117,6 @@ const SMALL_PETS_ONLY: Record<Locale, string> = {
   de: "Nur kleine Haustiere, nach vorheriger Absprache mit dem Eigentümer",
 };
 
-const VILLA_DESCRIPTION: Record<Locale, string> = {
-  it: "Villa indipendente in locazione esclusiva a Rivotorto di Assisi, con piscina privata e giardino: fino a 16 ospiti in 6 camere da letto.",
-  en: "Independent villa rented exclusively in Rivotorto di Assisi, with a private pool and garden: up to 16 guests in 6 bedrooms.",
-  fr: "Villa indépendante en location exclusive à Rivotorto di Assisi, avec piscine privée et jardin : jusqu'à 16 personnes dans 6 chambres.",
-  de: "Unabhängige Villa zur exklusiven Vermietung in Rivotorto di Assisi, mit privatem Pool und Garten: bis zu 16 Gäste in 6 Schlafzimmern.",
-};
-
 const absolute = (locale: Locale, path: string) => `${SITE_URL}${withLocale(locale, path)}`;
 
 function websiteNode(): JsonLdNode {
@@ -158,18 +155,32 @@ function lamoraNode(locale: Locale): JsonLdNode {
     geo: { "@type": "GeoCoordinates", ...GEO },
     hasMap: GOOGLE_MAPS_URL,
     checkinTime: CHECK_IN_FROM,
-    checkoutTime: CHECK_OUT_BY.lamora,
+    checkoutTime: CHECK_OUT_BY,
     numberOfRooms: APARTMENTS.length,
     petsAllowed: text.petsAllowed,
     amenityFeature: text.amenities.map((name) => ({ "@type": "LocationFeatureSpecification", name, value: true })),
     containsPlace: APARTMENTS.map((apt) => ({ "@id": LD_ID.apartment(apt.href) })),
     sameAs: [FACEBOOK_URL, GOOGLE_MAPS_URL],
+    parentOrganization: { "@id": LD_ID.azienda },
+  };
+}
+
+/* L'azienda agricola proprietaria delle due strutture. IDENTICO al nodo
+   pubblicato da villaassisi.it (stesso @id, stessi campi, stesso ordine):
+   se cambia lì, cambia anche qui. */
+function aziendaNode(): JsonLdNode {
+  return {
+    "@type": "Organization",
+    "@id": LD_ID.azienda,
+    name: "Azienda Agricola La Mora di Mazzoli Giuseppina e Mazzoli Paolo Società Semplice",
+    vatID: "IT03900200548",
+    subOrganization: [{ "@id": LD_ID.lamora }, { "@id": LD_ID.villa }],
   };
 }
 
 /* Nodi presenti su ogni pagina. */
 export function siteNodes(locale: Locale): JsonLdNode[] {
-  return [websiteNode(), lamoraNode(locale)];
+  return [websiteNode(), lamoraNode(locale), aziendaNode()];
 }
 
 export function apartmentName(locale: Locale, apt: Apartment): string {
@@ -199,36 +210,14 @@ export function apartmentNodes(locale: Locale): JsonLdNode[] {
   return APARTMENTS.map((apt) => apartmentNode(locale, apt));
 }
 
-export function villaNode(locale: Locale): JsonLdNode {
+/* Villa Relax: riferimento leggero al nodo del sito della villa. Indirizzo,
+   servizi, camere e valutazioni stanno solo su villaassisi.it. */
+export function villaNode(): JsonLdNode {
   return {
     "@type": "LodgingBusiness",
     "@id": LD_ID.villa,
-    name: "Villa Relax",
-    description: VILLA_DESCRIPTION[locale],
-    url: absolute(locale, "/villa-relax-assisi/"),
-    logo: { "@type": "ImageObject", url: absoluteUrl(VILLA_LOGO_BLACK.src), width: VILLA_LOGO_BLACK.width, height: VILLA_LOGO_BLACK.height },
-    image: absoluteUrl("/images/villa/villa esterna.webp"),
-    telephone: PHONE,
-    email: EMAIL,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Via di Bassano 19",
-      postalCode: "06081",
-      addressLocality: "Rivotorto di Assisi",
-      addressRegion: "PG",
-      addressCountry: "IT",
-    },
-    checkinTime: CHECK_IN_FROM,
-    checkoutTime: CHECK_OUT_BY.villa,
-    numberOfRooms: 6,
-    containsPlace: { "@type": "Accommodation", name: "Villa Relax", occupancy: { "@type": "QuantitativeValue", maxValue: VILLA_MAX_GUESTS } },
-    // Colonnina della Villa: 7 kW (quella di La Mora, nel nodo sopra, è da 22 kW).
-    // Culla su richiesta, 15 € a soggiorno (come a La Mora).
-    amenityFeature: [
-      { "@type": "LocationFeatureSpecification", name: getVillaEvCharger(locale), value: true },
-      { "@type": "LocationFeatureSpecification", name: getVillaCot(locale), value: true },
-      { "@type": "LocationFeatureSpecification", name: getVillaHeating(locale), value: true },
-    ],
+    name: "Villa Relax di Assisi",
+    url: VILLA_SITE_URL,
   };
 }
 

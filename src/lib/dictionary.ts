@@ -58,9 +58,7 @@ export const dict = {
     adulti: { it: "Adulti", en: "Adults", fr: "Adultes", de: "Erwachsene" },
     bambini: { it: "Bambini", en: "Children", fr: "Enfants", de: "Kinder" },
     prenotaOra: { it: "Prenota ora", en: "Book now", fr: "Réserver", de: "Jetzt buchen" },
-    prenotaVilla: { it: "Prenota Villa", en: "Book the Villa", fr: "Réserver la Villa", de: "Villa buchen" },
     whatsappAgriturismo: { it: "Scrivi su WhatsApp ad Agriturismo La Mora", en: "Message Agriturismo La Mora on WhatsApp", fr: "Écrire à Agriturismo La Mora sur WhatsApp", de: "Agriturismo La Mora auf WhatsApp schreiben" },
-    whatsappVilla: { it: "Scrivi su WhatsApp per Villa Relax", en: "Message us on WhatsApp about Villa Relax", fr: "Écrire sur WhatsApp pour Villa Relax", de: "Wegen Villa Relax auf WhatsApp schreiben" },
   },
   concierge: {
     title: { it: "Host di Agriturismo La Mora", en: "Host of Agriturismo La Mora", fr: "Hôte d'Agriturismo La Mora", de: "Gastgeber von Agriturismo La Mora" },

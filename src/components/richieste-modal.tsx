@@ -7,7 +7,6 @@ import { usePathname } from "next/navigation";
 import { Fragment, useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { APARTMENTS } from "@/data/apartments";
 import { LAMORA_LOGO_DARK_SMALL } from "@/data/logos";
-import { getVillaConfigurations, VILLA_LOGO_ALT, VILLA_LOGO_BLACK_SMALL, VILLA_MAX_GUESTS } from "@/data/villa";
 import type { Locale } from "@/lib/i18n";
 import { splitLocaleFromPath, withLocale } from "@/lib/i18n";
 import { nextDayInputValue, parseInputDate, useToday } from "@/lib/date-input";
@@ -24,9 +23,7 @@ import {
 
 const WHATSAPP_NUMBER = "393934363917";
 
-/* Email della struttura già pubblicata (footer, menu, JSON-LD di La Mora e
-   di Villa Relax): la Villa non ha un indirizzo proprio verificato, usa
-   questo. Composta solo nel browser, al passo finale: non compare
+/* Email della struttura già pubblicata (footer, menu, JSON-LD). Composta solo nel browser, al passo finale: non compare
    nell'HTML statico del modulo. */
 const EMAIL_USER = "agriturismolamora";
 const EMAIL_DOMAIN = "gmail.com";
@@ -100,8 +97,7 @@ async function copyText(value: string): Promise<boolean> {
   }
 }
 const INTL_TAG: Record<Locale, string> = { it: "it-IT", en: "en-GB", fr: "fr-FR", de: "de-DE" };
-/* Capienza massima di una richiesta: somma reale dei 5 appartamenti per
-   La Mora, capienza della villa intera per Villa Relax. */
+/* Capienza massima di una richiesta: somma reale dei 5 appartamenti. */
 const LAMORA_MAX_GUESTS = APARTMENTS.reduce((sum, apt) => sum + apt.maxGuests, 0);
 const CHILD_MAX_AGE = 17;
 /* Ordine del selettore appartamento richiesto dal titolare (non quello del
@@ -119,10 +115,8 @@ type ShortLabels = {
   adulti: string;
   bambini: string;
   appartamento: string;
-  soluzione: string;
   animale: string;
   colonnina: string;
-  colonninaVilla: string;
   ebike: string;
 };
 
@@ -137,7 +131,6 @@ type Text = {
   ospiti: string;
   etaBambino: (n: number) => string;
   appartamento: string;
-  soluzione: string;
   nessunaPreferenza: string;
   animali: string;
   taglia: string;
@@ -183,8 +176,6 @@ type Text = {
   msgNights: (n: number) => string;
   msgAnimale: string;
   colonnina: string;
-  /* Villa Relax: colonnina da 7 kW (La Mora: 22 kW). */
-  colonninaVilla: string;
   ebike: string;
   ebikeDurata: string;
   ebikeOpzioni: [string, string, string, string];
@@ -203,7 +194,7 @@ const TEXT: Record<Locale, Text> = {
     ospiti: "Ospiti",
     etaBambino: (n) => `Età bambino ${n}`,
     appartamento: "Appartamento preferito",
-    soluzione: "Soluzione preferita",
+   
     nessunaPreferenza: "Nessuna preferenza",
     animali: "Viaggio con animali",
     taglia: "Taglia",
@@ -235,13 +226,12 @@ const TEXT: Record<Locale, Text> = {
     tooLong: "Il riepilogo è troppo lungo per aprirsi già scritto nell'app di posta: premendo «Invia via email» lo copiamo per te, poi incollalo nel testo dell'email.",
     pasteHere: "Incolla qui il riepilogo della richiesta.",
     emailSubject: (s) => `Richiesta di soggiorno – ${s}`,
-    short: { nome: "Nome", cognome: "Cogn.", telefono: "Tel.", email: "Email", arrivo: "Arr.", partenza: "Part.", adulti: "Ad.", bambini: "Bamb.", appartamento: "App.", soluzione: "Sol.", animale: "Anim.", colonnina: "Ricarica 22 kW", colonninaVilla: "Ricarica 7 kW", ebike: "E-bike" },
+    short: { nome: "Nome", cognome: "Cogn.", telefono: "Tel.", email: "Email", arrivo: "Arr.", partenza: "Part.", adulti: "Ad.", bambini: "Bamb.", appartamento: "App.", animale: "Anim.", colonnina: "Ricarica 22 kW", ebike: "E-bike" },
     sentEdit: "Modifica la richiesta",
     msgIntro: (s) => `Ciao! Vi scrivo dal sito con una richiesta per ${s}.`,
     msgNights: (n) => `${n} ${n === 1 ? "notte" : "notti"}`,
     msgAnimale: "Animale",
     colonnina: "Colonnina di ricarica elettrica (22 kW)",
-    colonninaVilla: "Colonnina di ricarica elettrica (7 kW)",
     ebike: "Noleggio e-bike",
     ebikeDurata: "Durata noleggio",
     ebikeOpzioni: ["Mezza giornata — €15", "Giornata intera — €25", "Weekend — €40", "7 giorni — €90"],
@@ -258,7 +248,7 @@ const TEXT: Record<Locale, Text> = {
     ospiti: "Guests",
     etaBambino: (n) => `Age of child ${n}`,
     appartamento: "Preferred apartment",
-    soluzione: "Preferred option",
+   
     nessunaPreferenza: "No preference",
     animali: "Travelling with pets",
     taglia: "Size",
@@ -290,13 +280,12 @@ const TEXT: Record<Locale, Text> = {
     tooLong: "The summary is too long to open pre-filled in your email app: when you press “Send by email” we'll copy it for you, then paste it into the email.",
     pasteHere: "Paste the request summary here.",
     emailSubject: (s) => `Stay request – ${s}`,
-    short: { nome: "Name", cognome: "Surname", telefono: "Tel.", email: "Email", arrivo: "In", partenza: "Out", adulti: "Adults", bambini: "Children", appartamento: "Apt.", soluzione: "Option", animale: "Pet", colonnina: "EV 22 kW", colonninaVilla: "EV 7 kW", ebike: "E-bike" },
+    short: { nome: "Name", cognome: "Surname", telefono: "Tel.", email: "Email", arrivo: "In", partenza: "Out", adulti: "Adults", bambini: "Children", appartamento: "Apt.", animale: "Pet", colonnina: "EV 22 kW", ebike: "E-bike" },
     sentEdit: "Edit the request",
     msgIntro: (s) => `Hi! I'm writing from the website with a request for ${s}.`,
     msgNights: (n) => `${n} ${n === 1 ? "night" : "nights"}`,
     msgAnimale: "Pet",
     colonnina: "EV charging point (22 kW)",
-    colonninaVilla: "EV charging point (7 kW)",
     ebike: "E-bike rental",
     ebikeDurata: "Rental length",
     ebikeOpzioni: ["Half day — €15", "Full day — €25", "Weekend — €40", "7 days — €90"],
@@ -313,7 +302,7 @@ const TEXT: Record<Locale, Text> = {
     ospiti: "Voyageurs",
     etaBambino: (n) => `Âge enfant ${n}`,
     appartamento: "Appartement préféré",
-    soluzione: "Formule préférée",
+   
     nessunaPreferenza: "Pas de préférence",
     animali: "Je voyage avec des animaux",
     taglia: "Taille",
@@ -345,13 +334,12 @@ const TEXT: Record<Locale, Text> = {
     tooLong: "Le récapitulatif est trop long pour s'ouvrir pré-rempli dans votre messagerie : en appuyant sur « Envoyer par e-mail », nous le copions pour vous ; collez-le ensuite dans l'e-mail.",
     pasteHere: "Collez ici le récapitulatif de la demande.",
     emailSubject: (s) => `Demande de séjour – ${s}`,
-    short: { nome: "Prénom", cognome: "Nom", telefono: "Tél.", email: "E-mail", arrivo: "Arr.", partenza: "Dép.", adulti: "Adultes", bambini: "Enfants", appartamento: "Appt.", soluzione: "Formule", animale: "Animal", colonnina: "Recharge 22 kW", colonninaVilla: "Recharge 7 kW", ebike: "Vélo él." },
+    short: { nome: "Prénom", cognome: "Nom", telefono: "Tél.", email: "E-mail", arrivo: "Arr.", partenza: "Dép.", adulti: "Adultes", bambini: "Enfants", appartamento: "Appt.", animale: "Animal", colonnina: "Recharge 22 kW", ebike: "Vélo él." },
     sentEdit: "Modifier la demande",
     msgIntro: (s) => `Bonjour ! Je vous écris depuis le site avec une demande pour ${s}.`,
     msgNights: (n) => `${n} ${n === 1 ? "nuit" : "nuits"}`,
     msgAnimale: "Animal",
     colonnina: "Borne de recharge électrique (22 kW)",
-    colonninaVilla: "Borne de recharge électrique (7 kW)",
     ebike: "Location de vélo électrique",
     ebikeDurata: "Durée de location",
     ebikeOpzioni: ["Demi-journée — 15 €", "Journée entière — 25 €", "Week-end — 40 €", "7 jours — 90 €"],
@@ -368,7 +356,7 @@ const TEXT: Record<Locale, Text> = {
     ospiti: "Gäste",
     etaBambino: (n) => `Alter Kind ${n}`,
     appartamento: "Bevorzugtes Apartment",
-    soluzione: "Bevorzugte Option",
+   
     nessunaPreferenza: "Keine Präferenz",
     animali: "Ich reise mit Haustieren",
     taglia: "Größe",
@@ -400,13 +388,12 @@ const TEXT: Record<Locale, Text> = {
     tooLong: "Die Zusammenfassung ist zu lang, um ausgefüllt in Ihrem E-Mail-Programm zu öffnen: Wenn Sie auf „Per E-Mail senden“ tippen, kopieren wir sie für Sie; fügen Sie sie dann in die E-Mail ein.",
     pasteHere: "Fügen Sie hier die Zusammenfassung der Anfrage ein.",
     emailSubject: (s) => `Aufenthaltsanfrage – ${s}`,
-    short: { nome: "Vorname", cognome: "Name", telefono: "Tel.", email: "E-Mail", arrivo: "Anreise", partenza: "Abreise", adulti: "Erw.", bambini: "Kinder", appartamento: "Apt.", soluzione: "Option", animale: "Tier", colonnina: "Laden 22 kW", colonninaVilla: "Laden 7 kW", ebike: "E-Bike" },
+    short: { nome: "Vorname", cognome: "Name", telefono: "Tel.", email: "E-Mail", arrivo: "Anreise", partenza: "Abreise", adulti: "Erw.", bambini: "Kinder", appartamento: "Apt.", animale: "Tier", colonnina: "Laden 22 kW", ebike: "E-Bike" },
     sentEdit: "Anfrage bearbeiten",
     msgIntro: (s) => `Hallo! Ich schreibe Ihnen über die Website mit einer Anfrage für ${s}.`,
     msgNights: (n) => `${n} ${n === 1 ? "Nacht" : "Nächte"}`,
     msgAnimale: "Haustier",
     colonnina: "E-Ladestation (22 kW)",
-    colonninaVilla: "E-Ladestation (7 kW)",
     ebike: "E-Bike-Verleih",
     ebikeDurata: "Mietdauer",
     ebikeOpzioni: ["Halber Tag — 15 €", "Ganzer Tag — 25 €", "Wochenende — 40 €", "7 Tage — 90 €"],
@@ -490,15 +477,14 @@ function CloseIcon() {
   );
 }
 
-/* Modulo di richiesta (La Mora o Villa Relax): tutti i campi obbligatori
+/* Modulo di richiesta: tutti i campi obbligatori
    tranne preferenza e messaggio; l'invio apre WhatsApp con il messaggio già
    compilato (nessun server nostro, nessun dato salvato dal sito). */
-function RequestForm({ struttura, locale, titleId }: { struttura: "lamora" | "villa"; locale: Locale; titleId: string }) {
+function RequestForm({ locale, titleId }: { locale: Locale; titleId: string }) {
   const cancellation = getCancellation(locale);
   const text = TEXT[locale];
-  const isVilla = struttura === "villa";
-  const maxGuests = isVilla ? VILLA_MAX_GUESTS : LAMORA_MAX_GUESTS;
-  const preferenceOptions = isVilla ? getVillaConfigurations(locale).map((c) => c.name) : APARTMENT_NAMES;
+  const maxGuests = LAMORA_MAX_GUESTS;
+  const preferenceOptions = APARTMENT_NAMES;
 
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -572,14 +558,12 @@ function RequestForm({ struttura, locale, titleId }: { struttura: "lamora" | "vi
           adulti: t("booking", "adulti", locale),
           bambini: t("booking", "bambini", locale),
           appartamento: text.appartamento,
-          soluzione: text.soluzione,
           animale: text.msgAnimale,
           colonnina: text.colonnina,
-          colonninaVilla: text.colonninaVilla,
           ebike: text.ebike,
         };
     const lines = [
-      text.msgIntro(isVilla ? "Villa Relax" : "Agriturismo La Mora"),
+      text.msgIntro("Agriturismo La Mora"),
       "",
       `${label.nome}: ${firstName.trim()}`,
       `${label.cognome}: ${lastName.trim()}`,
@@ -592,10 +576,10 @@ function RequestForm({ struttura, locale, titleId }: { struttura: "lamora" | "vi
     if (childAges.length > 0) {
       lines.push(`${label.bambini}: ${childAges.length} (${childAges.map((age) => (age === "0" ? "<1" : age)).join(", ")})`);
     }
-    if (preference) lines.push(`${isVilla ? label.soluzione : label.appartamento}: ${preference}`);
+    if (preference) lines.push(`${label.appartamento}: ${preference}`);
     if (pets) lines.push(`${label.animale}: ${petType} (${text.taglia}: ${petSize})`);
-    if (evCharger) lines.push(`${isVilla ? label.colonninaVilla : label.colonnina}: ${text.si}`);
-    if (!isVilla && ebike) lines.push(`${label.ebike}: ${ebikeOption}`);
+    if (evCharger) lines.push(`${label.colonnina}: ${text.si}`);
+    if (ebike) lines.push(`${label.ebike}: ${ebikeOption}`);
     if (message.trim()) lines.push("", message.trim());
     return lines.join("\n");
   }
@@ -605,7 +589,7 @@ function RequestForm({ struttura, locale, titleId }: { struttura: "lamora" | "vi
   function emailSubject() {
     const short = new Intl.DateTimeFormat(INTL_TAG[locale], { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" });
     const dates = checkIn && checkOut ? ` (${short.format(parseInputDate(checkIn))} – ${short.format(parseInputDate(checkOut))})` : "";
-    return `${text.emailSubject(isVilla ? "Villa Relax Assisi" : "Agriturismo La Mora")}${dates}`;
+    return `${text.emailSubject("Agriturismo La Mora")}${dates}`;
   }
 
   /* Link della bozza (mailto o webmail) per un dato corpo. `account`:
@@ -720,15 +704,9 @@ function RequestForm({ struttura, locale, titleId }: { struttura: "lamora" | "vi
   const privacyNote = (
     <>
       {text.privacyPrefix}{" "}
-      {isVilla ? (
-        <a href={privacyHref} className={privacyLinkClass}>
-          {text.privacyLink}
-        </a>
-      ) : (
-        <Link href={privacyHref} className={privacyLinkClass}>
-          {text.privacyLink}
-        </Link>
-      )}
+      <Link href={privacyHref} className={privacyLinkClass}>
+        {text.privacyLink}
+      </Link>
     </>
   );
 
@@ -946,7 +924,7 @@ function RequestForm({ struttura, locale, titleId }: { struttura: "lamora" | "vi
       </fieldset>
 
       <label className="flex flex-col gap-1 rounded-[3px] border border-ink/10 bg-white px-4 py-2.5 transition-colors focus-within:border-ink/40">
-        <span className="text-[9px] font-semibold uppercase tracking-[0.06em] text-ink-soft">{isVilla ? text.soluzione : text.appartamento}</span>
+        <span className="text-[9px] font-semibold uppercase tracking-[0.06em] text-ink-soft">{text.appartamento}</span>
         <select value={preference} onChange={(e) => setPreference(e.target.value)} className={CONTROL_CLASS}>
           <option value="">{text.nessunaPreferenza}</option>
           {preferenceOptions.map((option) => (
@@ -1002,23 +980,19 @@ function RequestForm({ struttura, locale, titleId }: { struttura: "lamora" | "vi
         )}
       </div>
 
-      {/* Extra facoltativi. Colonnina di ricarica in entrambi i moduli, da
-          segnalare subito (serve a Paolo per organizzarsi): 22 kW a La Mora,
-          7 kW a Villa Relax (PROJECT-BRIEF.md, villa.ts). Noleggio e-bike col
-          listino ufficiale: solo La Mora; la
-          durata è obbligatoria solo se si sceglie l'e-bike. */}
+      {/* Extra facoltativi. Colonnina di ricarica (22 kW), da segnalare
+          subito: serve a Paolo per organizzarsi. Noleggio e-bike col listino
+          ufficiale; la durata è obbligatoria solo se si sceglie l'e-bike. */}
       <div className="space-y-3 rounded-[3px] border border-ink/10 bg-white px-4 py-3">
         <label className="flex items-center gap-2.5 text-[14px] text-ink">
           <input type="checkbox" checked={evCharger} onChange={(e) => setEvCharger(e.target.checked)} className="h-4 w-4 accent-raspberry" />
-          {isVilla ? text.colonninaVilla : text.colonnina}
+          {text.colonnina}
         </label>
-        {!isVilla && (
-          <label className="flex items-center gap-2.5 text-[14px] text-ink">
-            <input type="checkbox" checked={ebike} onChange={(e) => setEbike(e.target.checked)} className="h-4 w-4 accent-raspberry" />
-            {text.ebike}
-          </label>
-        )}
-        {!isVilla && ebike && (
+        <label className="flex items-center gap-2.5 text-[14px] text-ink">
+          <input type="checkbox" checked={ebike} onChange={(e) => setEbike(e.target.checked)} className="h-4 w-4 accent-raspberry" />
+          {text.ebike}
+        </label>
+        {ebike && (
           <label className="flex flex-col gap-1">
             <span className="text-[9px] font-semibold uppercase tracking-[0.06em] text-ink-soft">
               {text.ebikeDurata}
@@ -1063,13 +1037,14 @@ function RequestForm({ struttura, locale, titleId }: { struttura: "lamora" | "vi
 /* Pulsante flottante "Richiesta" in basso a sinistra, su ogni pagina, che
    apre il modulo di richiesta in una finestra centrata (al posto della
    sezione con il modulo aperto in pagina — richiesta esplicita del
-   titolare). Sulle pagine Villa Relax il modulo è quello della Villa,
-   altrove quello di Agriturismo La Mora. Come la booking bar, si dissolve
+   titolare). Non compare sulla pagina Villa Relax, che rimanda al sito
+   della villa. Come la booking bar, si dissolve
    vicino al footer per non coprirne i contenuti. Il modulo resta montato
    quando la finestra si chiude, così i dati già inseriti non si perdono. */
 export function RichiesteModal({ locale }: { locale: Locale }) {
   const pathname = usePathname();
-  const struttura = splitLocaleFromPath(pathname ?? "/").path.startsWith("/villa-relax-assisi") ? "villa" : "lamora";
+  // La pagina Villa Relax rimanda al sito della villa: lì niente modulo.
+  const onVillaPage = splitLocaleFromPath(pathname ?? "/").path.startsWith("/villa-relax-assisi");
   const text = TEXT[locale];
   const titleId = useId();
   const [open, setOpen] = useState(false);
@@ -1102,6 +1077,8 @@ export function RichiesteModal({ locale }: { locale: Locale }) {
   }, [open]);
 
   const fabHidden = open || nearFooter;
+
+  if (onVillaPage) return null;
 
   return (
     <>
@@ -1136,16 +1113,10 @@ export function RichiesteModal({ locale }: { locale: Locale }) {
           >
             <CloseIcon />
           </button>
-          {/* Logo della struttura del modulo: Villa Relax (scritte nere, su
-              fondo chiaro) sulle pagine Villa, La Mora altrove. */}
           <div className="flex justify-center pb-3">
-            {struttura === "villa" ? (
-              <Image src={VILLA_LOGO_BLACK_SMALL} alt={VILLA_LOGO_ALT} width={96} height={79} unoptimized className="h-auto w-[96px]" />
-            ) : (
-              <Image src={LAMORA_LOGO_DARK_SMALL} alt="Agriturismo La Mora" width={1448} height={1086} unoptimized className="h-auto w-[104px]" />
-            )}
+            <Image src={LAMORA_LOGO_DARK_SMALL} alt="Agriturismo La Mora" width={1448} height={1086} unoptimized className="h-auto w-[104px]" />
           </div>
-          <RequestForm key={struttura} struttura={struttura} locale={locale} titleId={titleId} />
+          <RequestForm locale={locale} titleId={titleId} />
         </div>
       </div>
     </>

@@ -1,8 +1,8 @@
-import { WatermarkedImage } from "@/components/watermarked-image";
+import Image from "next/image";
 import { Reveal } from "@/components/scroll-reveal";
 import type { Locale } from "@/lib/i18n";
 import { withLocale } from "@/lib/i18n";
-import { ALT_VILLA_POOL_NEAR_ASSISI } from "@/data/photo-alts";
+import { VILLA_PHOTO_HERO } from "@/data/villa";
 
 /* Villa Relax aveva una pagina completa e una voce di menu propria, ma
    nessun richiamo in homepage: chi non nota il menu non scopre mai
@@ -46,9 +46,9 @@ export function VillaTeaser({ locale }: { locale: Locale }) {
     <section aria-labelledby="villa-teaser-heading" className="bg-cream-dim py-20 sm:py-24">
       <div className="mx-auto grid max-w-[1140px] grid-cols-1 items-center gap-10 px-6 sm:grid-cols-2 sm:gap-16 sm:px-10">
         <Reveal className="relative aspect-[4/5] overflow-hidden rounded-[3px] sm:aspect-[16/11]">
-          <WatermarkedImage
-            src="/images/villa/vista esterno della villa.webp"
-            alt={ALT_VILLA_POOL_NEAR_ASSISI[locale]}
+          <Image
+            src={VILLA_PHOTO_HERO.src}
+            alt={VILLA_PHOTO_HERO.alt}
             fill
             sizes="(max-width: 640px) 100vw, 540px"
             className="object-cover"
@@ -66,12 +66,6 @@ export function VillaTeaser({ locale }: { locale: Locale }) {
             {text.heading}
           </h2>
           <p className="mt-5 max-w-[440px] text-[15px] leading-[1.85] text-ink-soft">{text.body}</p>
-          {/* <a> pieno, non <Link>: attraversa il confine La Mora -> Villa
-              Relax, due account bed-and-breakfast.it separati con due
-              script del widget camere distinti (vedi rooms-widget-script.tsx).
-              Una navigazione client-side qui smonterebbe/rimonterebbe lo
-              script a pagina già caricata, rischiando di cancellare la
-              pagina (document.write dopo il load). */}
           <a
             href={withLocale(locale, "/villa-relax-assisi/")}
             className="group mt-8 inline-flex items-center gap-2.5 rounded-[3px] bg-raspberry px-6 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-cream transition-colors duration-200 hover:bg-[#8a3844]"
