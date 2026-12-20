@@ -1,19 +1,13 @@
 import type { Locale } from "@/lib/i18n";
 
-/* Regole del soggiorno confermate dal titolare (dicembre 2026), uguali per
-   La Mora e Villa Relax dove non indicato: UNICA fonte per schede
-   appartamenti, pagina Villa, riquadro prezzi della home, FAQ e JSON-LD.
+/* Regole del soggiorno di La Mora confermate dal titolare (dicembre
+   2026): UNICA fonte per schede appartamenti, riquadro prezzi della home,
+   FAQ e JSON-LD. Quelle di Villa Relax stanno solo su villaassisi.it.
    In pagina le mostra <StayRules> (src/components/stay-rules.tsx). */
-
-export type Struttura = "lamora" | "villa";
 
 /* Formato schema.org (checkinTime / checkoutTime). */
 export const CHECK_IN_FROM = "16:00";
-export const CHECK_OUT_BY: Record<Struttura, string> = { lamora: "09:30", villa: "10:00" };
-
-/* Villa Relax: 5 € a persona al giorno dal 15 novembre al 15 marzo; fuori
-   da quel periodo stessa tariffa, se il riscaldamento viene usato. */
-export const VILLA_HEATING_EUR = 5;
+export const CHECK_OUT_BY = "09:30";
 
 /* IN ATTESA DEI DATI DEL TITOLARE: finché restano null non compare nulla in
    pagina, nemmeno "da confermare". Compilati, si mostrano da soli ovunque
@@ -23,10 +17,10 @@ export const VILLA_HEATING_EUR = 5;
    Esempio di forma, NON dati reali:
    - TOURIST_TAX: { it: "…", en: "…", fr: "…", de: "…" }
    - MIN_STAY: [{ period: { it: "…", en: "…", fr: "…", de: "…" }, nights: N }] */
-export const TOURIST_TAX: Record<Struttura, Record<Locale, string> | null> = { lamora: null, villa: null };
-export const MIN_STAY: Record<Struttura, { period: Record<Locale, string>; nights: number }[] | null> = { lamora: null, villa: null };
+export const TOURIST_TAX: Record<Locale, string> | null = null;
+export const MIN_STAY: { period: Record<Locale, string>; nights: number }[] | null = null;
 
-/* CANCELLAZIONE E CAPARRA (Paolo, 16/12/2026): tutto l'anno, La Mora e Villa.
+/* CANCELLAZIONE E CAPARRA (Paolo, 16/12/2026): tutto l'anno.
    NON ancora pubblicate: lette lo stesso giorno, le condizioni del motore di
    La Mora erano diverse (dopo i 21 giorni trattiene solo l'anticipo, mai
    l'intero importo). Allineato il pannello di bed-and-breakfast.it, mettere
@@ -98,10 +92,7 @@ const TEXT: Record<
     checkIn: string;
     checkInValue: string;
     checkOut: string;
-    checkOutValue: Record<Struttura, string>;
-    heating: string;
-    heatingValue: string;
-    heatingNote: string;
+    checkOutValue: string;
     touristTax: string;
     minStay: string;
     nights: (n: number) => string;
@@ -112,10 +103,7 @@ const TEXT: Record<
     checkIn: "Check-in",
     checkInValue: "Dalle 16:00 alle 24:00",
     checkOut: "Check-out",
-    checkOutValue: { lamora: "Entro le 9:30", villa: "Entro le 10:00" },
-    heating: "Riscaldamento",
-    heatingValue: `${VILLA_HEATING_EUR} € a persona al giorno, dal 15 novembre al 15 marzo`,
-    heatingNote: "Negli altri mesi si paga solo se lo si usa, alla stessa tariffa.",
+    checkOutValue: "Entro le 9:30",
     touristTax: "Tassa di soggiorno",
     minStay: "Soggiorno minimo",
     nights: (n) => `${n} ${n === 1 ? "notte" : "notti"}`,
@@ -125,10 +113,7 @@ const TEXT: Record<
     checkIn: "Check-in",
     checkInValue: "From 4pm to midnight",
     checkOut: "Check-out",
-    checkOutValue: { lamora: "By 9:30am", villa: "By 10am" },
-    heating: "Heating",
-    heatingValue: `€${VILLA_HEATING_EUR} per person per day, from 15 November to 15 March`,
-    heatingNote: "In the other months you pay only if you use it, at the same rate.",
+    checkOutValue: "By 9:30am",
     touristTax: "Tourist tax",
     minStay: "Minimum stay",
     nights: (n) => `${n} ${n === 1 ? "night" : "nights"}`,
@@ -138,10 +123,7 @@ const TEXT: Record<
     checkIn: "Arrivée",
     checkInValue: "De 16h à minuit",
     checkOut: "Départ",
-    checkOutValue: { lamora: "Au plus tard à 9h30", villa: "Au plus tard à 10h" },
-    heating: "Chauffage",
-    heatingValue: `${VILLA_HEATING_EUR} € par personne et par jour, du 15 novembre au 15 mars`,
-    heatingNote: "Les autres mois, il n'est facturé que si vous l'utilisez, au même tarif.",
+    checkOutValue: "Au plus tard à 9h30",
     touristTax: "Taxe de séjour",
     minStay: "Séjour minimum",
     nights: (n) => `${n} ${n === 1 ? "nuit" : "nuits"}`,
@@ -151,10 +133,7 @@ const TEXT: Record<
     checkIn: "Check-in",
     checkInValue: "Von 16 bis 24 Uhr",
     checkOut: "Check-out",
-    checkOutValue: { lamora: "Bis 9:30 Uhr", villa: "Bis 10 Uhr" },
-    heating: "Heizung",
-    heatingValue: `${VILLA_HEATING_EUR} € pro Person und Tag, vom 15. November bis 15. März`,
-    heatingNote: "In den übrigen Monaten zahlen Sie nur bei Nutzung, zum selben Preis.",
+    checkOutValue: "Bis 9:30 Uhr",
     touristTax: "Kurtaxe",
     minStay: "Mindestaufenthalt",
     nights: (n) => `${n} ${n === 1 ? "Nacht" : "Nächte"}`,
@@ -165,23 +144,16 @@ const TEXT: Record<
 export type StayRule = { id: string; label: string; value: string; note?: string };
 
 /* Le righe da mostrare: i dati ancora a null non producono nessuna riga. */
-export function getStayRules(locale: Locale, struttura: Struttura): StayRule[] {
+export function getStayRules(locale: Locale): StayRule[] {
   const text = TEXT[locale];
-  const tax = TOURIST_TAX[struttura];
-  const minStay = MIN_STAY[struttura];
+  const tax = TOURIST_TAX;
+  const minStay = MIN_STAY;
   const cancellation = getCancellation(locale);
   return [
     { id: "check-in", label: text.checkIn, value: text.checkInValue },
-    { id: "check-out", label: text.checkOut, value: text.checkOutValue[struttura] },
-    ...(struttura === "villa" ? [{ id: "heating", label: text.heating, value: text.heatingValue, note: text.heatingNote }] : []),
+    { id: "check-out", label: text.checkOut, value: text.checkOutValue },
     ...(minStay ?? []).map((rule, i) => ({ id: `min-stay-${i}`, label: text.minStay, value: text.nights(rule.nights), note: rule.period[locale] })),
     ...(tax ? [{ id: "tourist-tax", label: text.touristTax, value: tax[locale] }] : []),
     ...(cancellation ? [{ id: "cancellation", label: text.cancellation, value: cancellation.full }] : []),
   ];
-}
-
-/* Riscaldamento della Villa in una riga, per i dati strutturati. */
-export function getVillaHeating(locale: Locale): string {
-  const text = TEXT[locale];
-  return `${text.heating}${locale === "fr" ? " :" : ":"} ${text.heatingValue}. ${text.heatingNote}`;
 }

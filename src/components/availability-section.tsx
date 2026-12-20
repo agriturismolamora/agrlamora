@@ -40,7 +40,7 @@ export function AvailabilitySection({ locale }: { locale: Locale }) {
         <Reveal delay={80}>
           <div className="rounded-[6px] border border-ink/10 bg-cream-dim px-5 py-6 sm:px-8 sm:py-8">
             <AvailabilityForm locale={locale} />
-            <StayRules locale={locale} struttura="lamora" className="mt-6 grid grid-cols-2 gap-x-4 border-t border-ink/10 pt-5" />
+            <StayRules locale={locale} className="mt-6 grid grid-cols-2 gap-x-4 border-t border-ink/10 pt-5" />
           </div>
         </Reveal>
       </div>

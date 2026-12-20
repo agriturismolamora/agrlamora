@@ -60,7 +60,7 @@ export default function Home() {
       <Suspense><ApartmentsCarousel locale="en" /></Suspense>
       <Suspense><StructureHighlights locale="en" /></Suspense>
       <Suspense><AvailabilitySection locale="en" /></Suspense>
-      <Suspense><LastMinuteSection struttura="lamora" locale="en" fallbackToOffers /></Suspense>
+      <Suspense><LastMinuteSection locale="en" fallbackToOffers /></Suspense>
       <Suspense><RankingSection locale="en" /></Suspense>
       <Suspense><BlogSection locale="en" /></Suspense>
       <Suspense><OutdoorLife locale="en" /></Suspense>

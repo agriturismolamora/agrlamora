@@ -1,13 +1,10 @@
 import Image, { type ImageProps } from "next/image";
 import { LAMORA_LOGO_WHITE_SMALL } from "@/data/logos";
-import { VILLA_LOGO_WHITE } from "@/data/villa";
 
-/* Logo della filigrana: La Mora ovunque, Villa Relax (scritte bianche)
-   sulle foto delle pagine Villa (mark="villa"). width/height servono solo
-   per le proporzioni. */
+/* Logo della filigrana (La Mora). width/height servono solo per le
+   proporzioni. */
 const MARKS = {
   lamora: { src: LAMORA_LOGO_WHITE_SMALL, width: 1448, height: 1086 },
-  villa: VILLA_LOGO_WHITE,
 };
 /* "none": foto di terzi (es. il Ristorante Carfagna) mostrate con i
    componenti che normalmente aggiungono la filigrana: nessun logo sopra. */

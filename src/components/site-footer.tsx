@@ -172,9 +172,10 @@ export function SiteFooter({ locale, buildYear }: { locale: Locale; buildYear: n
                 </li>
               ))}
               {/* Sito ufficiale della villa, sotto "Villa Relax" (seconda
-                  colonna). Link esterno, senza nofollow: stessa proprietà. */}
+                  colonna). Link esterno nella stessa scheda, senza nofollow: stessa
+                  proprietà. */}
               <li className="col-start-2">
-                <a href={VILLA_SITE_URL} target="_blank" rel="noopener" className={`${NAV_LINK_BASE} tracking-[0.02em]`}>
+                <a href={VILLA_SITE_URL} className={`${NAV_LINK_BASE} tracking-[0.02em]`}>
                   {VILLA_SITE_LABEL}
                 </a>
               </li>
@@ -207,7 +208,7 @@ export function SiteFooter({ locale, buildYear }: { locale: Locale; buildYear: n
 
         {/* Badge recensioni di La Mora. */}
         <div className="mt-12 border-t border-cream/10 pt-8">
-          <RecensioniBadge struttura="lamora" locale={locale} />
+          <RecensioniBadge locale={locale} />
         </div>
 
         {/* Riga legale */}

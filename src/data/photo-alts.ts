@@ -255,35 +255,3 @@ export const ALT_SAINT_FRANCIS: LocalizedAlt = {
   fr: "Saint François d'Assise",
   de: "Der heilige Franziskus von Assisi",
 };
-
-/* Villa Relax */
-export const ALT_VILLA_COUNTRYSIDE: LocalizedAlt = {
-  it: "Villa Relax, villa indipendente nella campagna di Assisi",
-  en: "Villa Relax, an independent villa in the Assisi countryside",
-  fr: "Villa Relax, villa indépendante dans la campagne d'Assise",
-  de: "Villa Relax, eine unabhängige Villa in der Landschaft von Assisi",
-};
-export const ALT_VILLA_POOL_NEAR_ASSISI: LocalizedAlt = {
-  it: "Villa Relax, villa indipendente con piscina privata vicino ad Assisi",
-  en: "Villa Relax, an independent villa with private pool near Assisi",
-  fr: "Villa Relax, villa indépendante avec piscine privée près d'Assise",
-  de: "Villa Relax, eine unabhängige Villa mit privatem Pool nahe Assisi",
-};
-export const ALT_VILLA_EXTERIOR_CLASSIC: LocalizedAlt = {
-  it: "Esterno di Villa Relax, arredata in stile classico",
-  en: "Exterior of Villa Relax, furnished in a classic style",
-  fr: "Extérieur de Villa Relax, meublée dans un style classique",
-  de: "Außenansicht der Villa Relax, im klassischen Stil eingerichtet",
-};
-export const ALT_VILLA_DINING: LocalizedAlt = {
-  it: "Sala da pranzo interna di Villa Relax",
-  en: "Indoor dining room of Villa Relax",
-  fr: "Salle à manger intérieure de Villa Relax",
-  de: "Esszimmer im Innenbereich der Villa Relax",
-};
-export const ALT_VILLA_POOL: LocalizedAlt = {
-  it: "Piscina privata di Villa Relax",
-  en: "Private pool of Villa Relax",
-  fr: "Piscine privée de Villa Relax",
-  de: "Privater Pool der Villa Relax",
-};

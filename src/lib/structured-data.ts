@@ -155,7 +155,7 @@ function lamoraNode(locale: Locale): JsonLdNode {
     geo: { "@type": "GeoCoordinates", ...GEO },
     hasMap: GOOGLE_MAPS_URL,
     checkinTime: CHECK_IN_FROM,
-    checkoutTime: CHECK_OUT_BY.lamora,
+    checkoutTime: CHECK_OUT_BY,
     numberOfRooms: APARTMENTS.length,
     petsAllowed: text.petsAllowed,
     amenityFeature: text.amenities.map((name) => ({ "@type": "LocationFeatureSpecification", name, value: true })),

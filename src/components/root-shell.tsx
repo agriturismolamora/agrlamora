@@ -65,7 +65,7 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
         <ConciergeChat locale={locale} />
         <BackToTop locale={locale} />
         {/* Pulsante flottante "Richiesta" + modulo in finestra, su ogni
-            pagina (La Mora o Villa Relax in base alla route). */}
+            pagina tranne Villa Relax. */}
         <RichiesteModal locale={locale} />
         <CookieConsentManager locale={locale} />
         {/* Script Octorate/Trivago: invisibile, su ogni pagina (vedi
@@ -82,10 +82,7 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
             abbandonare l'idea di un booking engine proprietario: bed-and-
             breakfast.it è ora il motore di prenotazione reale del sito,
             mascherato dietro la grafica de La Mora (vedi gli override in
-            globals.css). RoomsWidgetScript sceglie lo script giusto — La
-            Mora o Villa Relax, i due account sono separati — in base alla
-            pagina corrente; leggi i commenti lì per il motivo per cui non
-            può essere un semplice script fisso. */}
+            globals.css). */}
         <RoomsWidgetScript locale={locale} />
       </body>
     </html>

@@ -64,17 +64,16 @@ const OFFERS_TEXT: Record<Locale, { label: string; heading: string; body: string
    - Con il consenso il widget si carica a sezione nascosta; appena risponde
      con un'offerta la sezione compare.
    - Se risponde "Non ci sono last minute in corso" (bbit_avviso): con
-     fallbackToOffers (home La Mora) si prova il widget Offerte della stessa
-     struttura, così un'offerta attiva (es. -10% da 7 notti, che sul pannello
-     bed-and-breakfast.it è un'"Offerta", non un "Last minute") resta
-     visibile; senza (Villa Relax, che ha già la sua sezione Offerte subito
-     dopo) la sezione resta nascosta. */
-export function LastMinuteSection(props: { struttura: "lamora" | "villa"; locale: Locale; fallbackToOffers?: boolean }) {
+     fallbackToOffers (home) si prova il widget Offerte, così un'offerta
+     attiva (es. -10% da 7 notti, che sul pannello bed-and-breakfast.it è
+     un'"Offerta", non un "Last minute") resta visibile; senza, la sezione
+     resta nascosta. */
+export function LastMinuteSection(props: { locale: Locale; fallbackToOffers?: boolean }) {
   const allowed = useConsent()?.categories.functional === true;
   return allowed ? <LastMinuteWidget {...props} /> : null;
 }
 
-function LastMinuteWidget({ struttura, locale, fallbackToOffers = false }: { struttura: "lamora" | "villa"; locale: Locale; fallbackToOffers?: boolean }) {
+function LastMinuteWidget({ locale, fallbackToOffers = false }: { locale: Locale; fallbackToOffers?: boolean }) {
   const [mode, setMode] = useState<"lastminute" | "offerte">("lastminute");
   const [shown, setShown] = useState<"lastminute" | "offerte" | null>(null);
   const text = mode === "offerte" ? OFFERS_TEXT[locale] : TEXT[locale];
@@ -102,7 +101,7 @@ function LastMinuteWidget({ struttura, locale, fallbackToOffers = false }: { str
           <div className="mt-5">
             <BbitInlineWidget
               key={mode}
-              scriptSrc={mode === "offerte" ? bbitOfferteUrl(struttura) : bbitLastMinuteUrl(struttura)}
+              scriptSrc={mode === "offerte" ? bbitOfferteUrl() : bbitLastMinuteUrl()}
               css={BBIT_OFFERS_FAMILY_CSS}
               minHeight={90}
               onContent={mode === "offerte" ? handleOffers : handleLastMinute}

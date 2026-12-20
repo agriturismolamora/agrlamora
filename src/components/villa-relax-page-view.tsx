@@ -1,18 +1,18 @@
 import Image from "next/image";
-import { WatermarkedImage } from "@/components/watermarked-image";
 import { Reveal } from "@/components/scroll-reveal";
 import { NewsletterSection } from "@/components/newsletter-section";
 import { CertificationsMarquee } from "@/components/certifications-marquee";
-import { VILLA_AVAILABILITY_URL, VILLA_LOGO_ALT, VILLA_LOGO_WHITE, VILLA_SITE_URL } from "@/data/villa";
+import { VILLA_AVAILABILITY_URL, VILLA_PHOTO_HERO, VILLA_PHOTOS, VILLA_SITE_URL } from "@/data/villa";
 import type { Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { StructuredData } from "@/components/structured-data";
 import { villaNode } from "@/lib/structured-data";
-import { ALT_VILLA_COUNTRYSIDE, ALT_VILLA_DINING, ALT_VILLA_EXTERIOR_CLASSIC, ALT_VILLA_POOL } from "@/data/photo-alts";
 
 /* Pagina vetrina: Villa Relax ha il suo sito ufficiale (villaassisi.it),
    dove stanno foto, camere, condizioni e disponibilità. Qui restano la
-   foto grande, un testo breve, tre fatti e i due pulsanti verso quel sito.
+   foto grande, un testo breve, tre fatti, tre foto e i due pulsanti verso
+   quel sito (stessa scheda). Foto senza filigrana: sono quelle del sito
+   della villa (src/data/villa.ts).
    Testi e traduzioni forniti dal titolare (dicembre 2026): non ampliarli e
    non aggiungere prezzi, indirizzo, recensioni o moduli. Il sito della
    villa è solo in italiano: i pulsanti puntano agli stessi indirizzi in
@@ -43,7 +43,7 @@ export function getVillaRelaxMetadata(locale: Locale) {
     path: "/villa-relax-assisi/",
     title: m.title,
     description: m.description,
-    image: { src: "/images/villa/villa esterna.webp", alt: m.title, width: 2000, height: 1500 },
+    image: { src: VILLA_PHOTO_HERO.src, alt: m.title, width: VILLA_PHOTO_HERO.width, height: VILLA_PHOTO_HERO.height },
   });
 }
 
@@ -78,13 +78,6 @@ const TEXT: Record<Locale, { title: string; body: string; facts: string[]; prima
   },
 };
 
-/* Le uniche tre foto oltre a quella grande: esterno, piscina, sala da pranzo. */
-const PHOTOS = [
-  { src: "/images/villa/villa esterno.webp", alt: ALT_VILLA_EXTERIOR_CLASSIC },
-  { src: "/images/villa/piscina esterna della villa.webp", alt: ALT_VILLA_POOL },
-  { src: "/images/villa/sala da pranzo villa interno.webp", alt: ALT_VILLA_DINING },
-];
-
 export function VillaRelaxPageView({ locale }: { locale: Locale }) {
   const text = TEXT[locale];
 
@@ -93,13 +86,12 @@ export function VillaRelaxPageView({ locale }: { locale: Locale }) {
       <StructuredData locale={locale} path="/villa-relax-assisi/" nodes={[villaNode()]} />
 
       {/* Altezza minima, non fissa, e spazio in alto per l'header: sugli
-          schermi bassi logo e titolo non finiscono sotto l'header, è la
-          hero ad allungarsi. */}
+          schermi bassi il titolo non finisce sotto l'header, è la hero ad
+          allungarsi. */}
       <section className="relative flex min-h-[max(72vh,520px)] items-end overflow-hidden">
-        <WatermarkedImage
-          mark="villa"
-          src="/images/villa/vista esterno della villa.webp"
-          alt={ALT_VILLA_COUNTRYSIDE[locale]}
+        <Image
+          src={VILLA_PHOTO_HERO.src}
+          alt={VILLA_PHOTO_HERO.alt}
           fill
           priority
           fetchPriority="high"
@@ -113,30 +105,12 @@ export function VillaRelaxPageView({ locale }: { locale: Locale }) {
         />
         <div className="relative z-[1] mx-auto w-full max-w-[960px] px-6 pb-14 pt-28 text-center sm:px-10 sm:pb-16 sm:pt-32">
           <Reveal>
-            {/* Logo Villa Relax (scritte bianche) sopra il titolo. Dietro,
-                una velatura radiale scura (non un filtro CSS): la scritta ad
-                arco resta leggibile anche sulla pietra chiara della facciata. */}
-            <span className="relative mx-auto mb-7 block w-[132px] sm:w-[168px]">
-              <span
-                aria-hidden="true"
-                className="absolute -inset-x-[40%] -inset-y-[28%] rounded-full bg-[radial-gradient(closest-side,rgba(20,14,7,0.5),rgba(20,14,7,0))]"
-              />
-              <Image
-                src={VILLA_LOGO_WHITE.src}
-                alt={VILLA_LOGO_ALT}
-                width={168}
-                height={138}
-                unoptimized
-                loading="eager"
-                className="relative h-auto w-full"
-              />
-            </span>
             <h1 className="font-display text-[clamp(34px,6vw,60px)] font-normal leading-[1.1] text-cream [text-wrap:balance]">{text.title}</h1>
           </Reveal>
         </div>
       </section>
 
-      <section className="bg-cream py-16 sm:py-24">
+      <section className="bg-cream pt-16 sm:pt-24">
         <div className="mx-auto max-w-[1140px] px-6 sm:px-10">
           <Reveal>
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
@@ -161,8 +135,6 @@ export function VillaRelaxPageView({ locale }: { locale: Locale }) {
             <div className="mt-10 flex flex-col gap-3 sm:mt-12 sm:flex-row sm:flex-wrap sm:items-center">
               <a
                 href={VILLA_SITE_URL}
-                target="_blank"
-                rel="noopener"
                 className="group inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-lg bg-raspberry px-7 text-center font-sans text-[13px] font-semibold text-cream transition-[background-color,transform] duration-150 ease-out hover:bg-[#8a3844] active:scale-[0.98] motion-reduce:active:scale-100"
               >
                 {text.primaryCta}
@@ -172,8 +144,6 @@ export function VillaRelaxPageView({ locale }: { locale: Locale }) {
               </a>
               <a
                 href={VILLA_AVAILABILITY_URL}
-                target="_blank"
-                rel="noopener"
                 className="inline-flex min-h-[52px] items-center justify-center rounded-lg border border-ink/25 px-7 text-center font-sans text-[13px] font-semibold text-ink transition-colors duration-150 hover:border-raspberry hover:text-raspberry"
               >
                 {text.secondaryCta}
@@ -183,12 +153,11 @@ export function VillaRelaxPageView({ locale }: { locale: Locale }) {
 
           <Reveal delay={120}>
             <div className="mt-14 grid grid-cols-1 gap-4 sm:mt-20 sm:grid-cols-3 sm:gap-5">
-              {PHOTOS.map((photo) => (
+              {VILLA_PHOTOS.map((photo) => (
                 <div key={photo.src} className="relative aspect-[4/3] overflow-hidden rounded-[3px] sm:aspect-[4/5] lg:aspect-[4/3]">
-                  <WatermarkedImage
-                    mark="villa"
+                  <Image
                     src={photo.src}
-                    alt={photo.alt[locale]}
+                    alt={photo.alt}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1200px) 33vw, 350px"
                     className="object-cover"

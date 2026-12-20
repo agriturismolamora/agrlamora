@@ -605,7 +605,7 @@ export function OffertePageView({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <BbitOffersSection struttura="lamora" label={OFFERS_WIDGET_TEXT[locale].label} heading={OFFERS_WIDGET_TEXT[locale].heading} />
+      <BbitOffersSection label={OFFERS_WIDGET_TEXT[locale].label} heading={OFFERS_WIDGET_TEXT[locale].heading} />
 
       <LocationMap locale={locale} />
       <NewsletterSection locale={locale} />
