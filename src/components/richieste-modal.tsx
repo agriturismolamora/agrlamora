@@ -1063,13 +1063,15 @@ function RequestForm({ struttura, locale, titleId }: { struttura: "lamora" | "vi
 /* Pulsante flottante "Richiesta" in basso a sinistra, su ogni pagina, che
    apre il modulo di richiesta in una finestra centrata (al posto della
    sezione con il modulo aperto in pagina — richiesta esplicita del
-   titolare). Sulle pagine Villa Relax il modulo è quello della Villa,
-   altrove quello di Agriturismo La Mora. Come la booking bar, si dissolve
+   titolare). Non compare sulla pagina Villa Relax, che rimanda al sito
+   della villa. Come la booking bar, si dissolve
    vicino al footer per non coprirne i contenuti. Il modulo resta montato
    quando la finestra si chiude, così i dati già inseriti non si perdono. */
 export function RichiesteModal({ locale }: { locale: Locale }) {
   const pathname = usePathname();
-  const struttura = splitLocaleFromPath(pathname ?? "/").path.startsWith("/villa-relax-assisi") ? "villa" : "lamora";
+  // La pagina Villa Relax rimanda al sito della villa: lì niente modulo.
+  const onVillaPage = splitLocaleFromPath(pathname ?? "/").path.startsWith("/villa-relax-assisi");
+  const struttura = "lamora" as "lamora" | "villa";
   const text = TEXT[locale];
   const titleId = useId();
   const [open, setOpen] = useState(false);
@@ -1102,6 +1104,8 @@ export function RichiesteModal({ locale }: { locale: Locale }) {
   }, [open]);
 
   const fabHidden = open || nearFooter;
+
+  if (onVillaPage) return null;
 
   return (
     <>

@@ -7,9 +7,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { withLocale, splitLocaleFromPath } from "@/lib/i18n";
 import { t } from "@/lib/dictionary";
-import { VillaLogoLink } from "@/components/villa-logo-link";
 import { BookingModalButton } from "@/components/booking-modal-button";
-import { VILLA_ADDRESS } from "@/data/villa";
 import { NO_DIRECT_BOOKING_PATHS } from "@/components/booking-bar";
 import { getActivePromos } from "@/data/promo";
 import { useNow } from "@/hooks/use-now";
@@ -255,27 +253,15 @@ const DROPDOWN_ALIGN_CLASS: Record<DropdownAlign, string> = {
   right: "left-auto right-0 translate-x-0",
 };
 
-function DesktopDropdown({ item, align, onVillaPage }: { item: NavItem; align: DropdownAlign; onVillaPage: boolean }) {
-  // Confine La Mora <-> Villa Relax: due account bed-and-breakfast.it
-  // separati, due script del widget camere (rooms-widget-script.tsx) — un
-  // link che lo attraversa deve forzare una navigazione piena, vedi
-  // rooms-widget-script.tsx per il motivo (document.write dopo il load).
-  const crossesBoundary = item.href.includes("/villa-relax-assisi") !== onVillaPage;
+function DesktopDropdown({ item, align }: { item: NavItem; align: DropdownAlign }) {
   const hasChildren = item.children.length > 0;
   const itemLinkClassName = "flex items-center gap-1.5 whitespace-nowrap py-2 font-display text-[15px] tracking-[0.01em] transition-colors hover:text-gold 2xl:text-[16px]";
   return (
     <li className="group relative">
-      {crossesBoundary ? (
-        <a href={item.href} className={itemLinkClassName}>
-          {item.label}
-          {hasChildren && <ChevronIcon open={false} />}
-        </a>
-      ) : (
-        <Link href={item.href} className={itemLinkClassName}>
-          {item.label}
-          {hasChildren && <ChevronIcon open={false} />}
-        </Link>
-      )}
+      <Link href={item.href} className={itemLinkClassName}>
+        {item.label}
+        {hasChildren && <ChevronIcon open={false} />}
+      </Link>
       {hasChildren && (
         <div
           className={`invisible absolute top-full z-[200] min-w-[250px] max-w-[calc(100vw-32px)] translate-y-1.5 rounded-[3px] border border-cream/10 bg-olive-950/95 p-2 opacity-0 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.55)] backdrop-blur-md transition-all duration-200 ease-out group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 ${DROPDOWN_ALIGN_CLASS[align]}`}
@@ -299,27 +285,9 @@ function DesktopDropdown({ item, align, onVillaPage }: { item: NavItem; align: D
   );
 }
 
-/* Link del pannello MENU: <a> pieno se attraversa il confine La Mora <->
-   Villa Relax (vedi DesktopDropdown), altrimenti <Link>. */
-function PanelLink({
-  href,
-  onVillaPage,
-  onNavigate,
-  className,
-  children,
-}: {
-  href: string;
-  onVillaPage: boolean;
-  onNavigate: () => void;
-  className: string;
-  children: React.ReactNode;
-}) {
-  const crossesBoundary = href.includes("/villa-relax-assisi") !== onVillaPage;
-  return crossesBoundary ? (
-    <a href={href} onClick={onNavigate} className={className}>
-      {children}
-    </a>
-  ) : (
+/* Link del pannello MENU: chiude il pannello al clic. */
+function PanelLink({ href, onNavigate, className, children }: { href: string; onNavigate: () => void; className: string; children: React.ReactNode }) {
+  return (
     <Link href={href} onClick={onNavigate} className={className}>
       {children}
     </Link>
@@ -336,19 +304,17 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const nav = getNav(locale);
   const pathname = usePathname();
   const { path: bareItalianPath } = splitLocaleFromPath(pathname ?? "/");
-  const onVillaPage = bareItalianPath.startsWith("/villa-relax-assisi");
   /* "Prenota" compatto nell'header: stessa modale di tutti gli altri CTA di
-     prenotazione (sulle pagine Villa apre quella di Villa Relax, vedi
-     rooms-widget-script.tsx). Assente dove la barra di prenotazione è
-     nascosta perché non si prenota un soggiorno diretto (cofanetti, Smartbox). */
+     prenotazione. Assente dove la barra di prenotazione è nascosta perché
+     non si prenota un soggiorno diretto (cofanetti, Smartbox, e la pagina
+     Villa Relax, che rimanda al sito della villa). */
   const showBookCta = !NO_DIRECT_BOOKING_PATHS.some((p) => bareItalianPath.startsWith(p));
   /* Etichetta "Offerte in corso!" sopra "Prenota": solo mentre c'è almeno
      una promo a tempo attiva (src/data/promo.ts), quindi sparisce da sola a
      promo scaduta. Calcolata dopo il mount (useNow è null sul server): è in
-     posizione assoluta, comparire non sposta nulla. Non sulle pagine Villa:
-     le promo sono di La Mora. */
+     posizione assoluta, comparire non sposta nulla. */
   const now = useNow();
-  const showOffersBadge = showBookCta && !onVillaPage && now !== null && getActivePromos(now).length > 0;
+  const showOffersBadge = showBookCta && now !== null && getActivePromos(now).length > 0;
   /* Blog (indice e articoli): logo e "Agriturismo La Mora" sempre visibili,
      anche scorrendo; l'header non si nasconde (richiesta del titolare). */
   const onBlog = bareItalianPath.startsWith("/blog/");
@@ -460,41 +426,29 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                 superare i 90px di altezza e sforare l'header. */}
             {showLogo && (
               <>
-                {/* Pagine Villa: logo Villa Relax, un po' più alto di quello
-                    di La Mora perché è più stretto (stessa area visiva). */}
-                {onVillaPage ? (
-                  <VillaLogoLink
-                    href={withLocale(locale, "/villa-relax-assisi/")}
-                    width={70}
-                    height={58}
-                    className="flex shrink-0 items-center"
-                    imgClassName="h-[52px] w-auto sm:h-[58px]"
+                <Link
+                  href={withLocale(locale, "/")}
+                  aria-label={`Agriturismo La Mora — ${t("nav", "torna", locale)}`}
+                  className="flex shrink-0 items-center gap-3"
+                >
+                  <Image
+                    src={LAMORA_LOGO_WHITE_SMALL}
+                    alt="Agriturismo La Mora, Assisi - Perugia (Umbria)"
+                    width={140}
+                    height={105}
+                    unoptimized
+                    className="h-12 w-auto sm:h-[52px]"
                   />
-                ) : (
-                  <Link
-                    href={withLocale(locale, "/")}
-                    aria-label={`Agriturismo La Mora — ${t("nav", "torna", locale)}`}
-                    className="flex shrink-0 items-center gap-3"
-                  >
-                    <Image
-                      src={LAMORA_LOGO_WHITE_SMALL}
-                      alt="Agriturismo La Mora, Assisi - Perugia (Umbria)"
-                      width={140}
-                      height={105}
-                      unoptimized
-                      className="h-12 w-auto sm:h-[52px]"
-                    />
-                    {/* Su telefono va su due righe larghe quanto la parola
-                        più lunga (w-min), per lasciare spazio a "Prenota";
-                        sotto i 360px resta il solo logo, che contiene già
-                        il nome. */}
-                    {onBlog && (
-                      <span className="hidden w-min font-display text-[16px] leading-[1.1] text-cream min-[360px]:block sm:w-auto sm:text-[19px]">
-                        Agriturismo La&nbsp;Mora
-                      </span>
-                    )}
-                  </Link>
-                )}
+                  {/* Su telefono va su due righe larghe quanto la parola
+                      più lunga (w-min), per lasciare spazio a "Prenota";
+                      sotto i 360px resta il solo logo, che contiene già
+                      il nome. */}
+                  {onBlog && (
+                    <span className="hidden w-min font-display text-[16px] leading-[1.1] text-cream min-[360px]:block sm:w-auto sm:text-[19px]">
+                      Agriturismo La&nbsp;Mora
+                    </span>
+                  )}
+                </Link>
                 <span
                   aria-hidden="true"
                   className={`ml-5 mr-6 hidden h-11 w-px bg-[#f1f1f1]/35 2xl:mr-8 ${navBreakpoints.divider}`}
@@ -505,7 +459,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             <nav aria-label={t("nav", "navigazionePrincipale", locale)} className={navBreakpoints.full}>
               <ul className="flex items-center gap-5 2xl:gap-7">
                 {nav.map((item, i) => (
-                  <DesktopDropdown key={item.id} item={item} align={getDropdownAlign(i, nav.length)} onVillaPage={onVillaPage} />
+                  <DesktopDropdown key={item.id} item={item} align={getDropdownAlign(i, nav.length)} />
                 ))}
               </ul>
             </nav>
@@ -516,7 +470,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             <nav aria-label={t("nav", "navigazionePrincipale", locale)} className={navBreakpoints.compact}>
               <ul className="flex items-center gap-6">
                 {nav.filter((item) => NAV_TABLET.has(item.id)).map((item, i, arr) => (
-                  <DesktopDropdown key={item.id} item={item} align={getDropdownAlign(i, arr.length)} onVillaPage={onVillaPage} />
+                  <DesktopDropdown key={item.id} item={item} align={getDropdownAlign(i, arr.length)} />
                 ))}
               </ul>
             </nav>
@@ -540,7 +494,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                   </Link>
                 )}
                 <BookingModalButton className="whitespace-nowrap rounded-[3px] bg-raspberry px-3.5 py-2 text-[10.5px] uppercase tracking-[0.05em] text-cream transition-colors duration-300 hover:bg-[#8a3844] sm:px-4 sm:py-2.5">
-                  {onVillaPage ? t("booking", "prenotaVilla", locale) : t("booking", "prenotaOra", locale)}
+                  {t("booking", "prenotaOra", locale)}
                 </BookingModalButton>
               </div>
             )}
@@ -611,32 +565,21 @@ export function SiteHeader({ locale }: { locale: Locale }) {
       >
         <div className="mx-auto flex min-h-full w-full max-w-[1600px] flex-col px-6 pb-10 pt-6 sm:px-10">
           <div className="flex items-center justify-between pb-6">
-            {onVillaPage ? (
-              <VillaLogoLink
-                href={withLocale(locale, "/villa-relax-assisi/")}
-                onNavigate={() => setMenuOpen(false)}
-                width={92}
-                height={76}
-                className="flex items-center"
-                imgClassName="h-16 w-auto sm:h-[76px]"
+            <Link
+              href={withLocale(locale, "/")}
+              onClick={() => setMenuOpen(false)}
+              aria-label={`Agriturismo La Mora — ${t("nav", "torna", locale)}`}
+              className="flex items-center"
+            >
+              <Image
+                src={LAMORA_LOGO_WHITE_SMALL}
+                alt="Agriturismo La Mora, Assisi - Perugia (Umbria)"
+                width={148}
+                height={111}
+                unoptimized
+                className="h-14 w-auto sm:h-16"
               />
-            ) : (
-              <Link
-                href={withLocale(locale, "/")}
-                onClick={() => setMenuOpen(false)}
-                aria-label={`Agriturismo La Mora — ${t("nav", "torna", locale)}`}
-                className="flex items-center"
-              >
-                <Image
-                  src={LAMORA_LOGO_WHITE_SMALL}
-                  alt="Agriturismo La Mora, Assisi - Perugia (Umbria)"
-                  width={148}
-                  height={111}
-                  unoptimized
-                  className="h-14 w-auto sm:h-16"
-                />
-              </Link>
-            )}
+            </Link>
             <button
               type="button"
               onClick={() => setMenuOpen(false)}
@@ -663,7 +606,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                 return (
                   <li key={item.label}>
                     <span className="relative inline-block">
-                      <PanelLink href={item.href} onVillaPage={onVillaPage} onNavigate={() => setMenuOpen(false)} className={itemClassName}>
+                      <PanelLink href={item.href} onNavigate={() => setMenuOpen(false)} className={itemClassName}>
                         {item.label}
                       </PanelLink>
                       {item.children.length > 0 && (
@@ -685,7 +628,6 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                           <li key={child.label} className={child.dividerBefore ? "mt-2 border-t border-cream/15 pt-2" : undefined}>
                             <PanelLink
                               href={child.href}
-                              onVillaPage={onVillaPage}
                               onNavigate={() => setMenuOpen(false)}
                               className="inline-block py-1.5 font-display text-[19px] leading-tight text-cream/80 transition-colors duration-200 hover:text-gold sm:text-[22px]"
                             >
@@ -718,7 +660,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
 
             <div className="mt-10 flex flex-col items-center gap-6 border-t border-cream/10 pt-10 sm:mt-12 sm:pt-12">
               <address className="text-center text-[14px] not-italic leading-[1.8] text-gold/90">
-                <p>{onVillaPage ? VILLA_ADDRESS : "Via Fonte Citerna, 7 — 06081 Assisi (PG)"}</p>
+                <p>Via Fonte Citerna, 7 — 06081 Assisi (PG)</p>
                 <p>
                   <a href={PHONE_TEL} className="transition-colors hover:text-cream">
                     {PHONE_DISPLAY}

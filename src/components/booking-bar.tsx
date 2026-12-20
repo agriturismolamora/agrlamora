@@ -16,8 +16,9 @@ import { openRoomsWidget } from "@/lib/rrp-widget";
    modale di bed-and-breakfast.it, il motore di prenotazione reale del
    sito, dove date e ospiti si scelgono direttamente. */
 /* Pagine senza prenotazione diretta di un soggiorno (voucher regalo /
-   redirect esterno): niente barra qui sotto né "Prenota" nell'header. */
-export const NO_DIRECT_BOOKING_PATHS = ["/offerte/cofanetti-regalo", "/offerte/smartbox"];
+   redirect esterno; Villa Relax si prenota sul suo sito, villaassisi.it):
+   niente barra qui sotto né "Prenota" nell'header. */
+export const NO_DIRECT_BOOKING_PATHS = ["/offerte/cofanetti-regalo", "/offerte/smartbox", "/villa-relax-assisi"];
 
 export function BookingBar({ locale }: { locale: Locale }) {
   const pathname = usePathname();
@@ -33,14 +34,9 @@ export function BookingBar({ locale }: { locale: Locale }) {
     return () => window.removeEventListener("la-mora:open-booking", onOpenRequest);
   }, []);
 
-  // Villa Relax ha una propria booking bar dedicata (villa-booking-bar.tsx):
-  // richiesta esplicita del titolare di non mischiare mai disponibilità o
-  // prenotazioni tra Villa Relax e gli appartamenti di Agriturismo La Mora.
-  // Cofanetti regalo e Smartbox restano esclusi anche loro: non si prenota
-  // un soggiorno diretto in quelle pagine (voucher regalo / redirect esterno).
-  const HIDDEN_ON = ["/villa-relax-assisi", ...NO_DIRECT_BOOKING_PATHS];
+  // Niente barra dove non si prenota un soggiorno diretto di La Mora.
   const { path: barePath } = splitLocaleFromPath(pathname ?? "/");
-  if (HIDDEN_ON.some((p) => barePath.startsWith(p))) return null;
+  if (NO_DIRECT_BOOKING_PATHS.some((p) => barePath.startsWith(p))) return null;
 
   return (
     <StickyBookingCta
