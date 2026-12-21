@@ -1,6 +1,7 @@
 "use client";
 
 import { getDeposit } from "@/data/stay-info";
+import { useCoversContent } from "@/hooks/use-covers-content";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useApartmentsSectionActive } from "@/hooks/use-apartments-active";
@@ -391,7 +392,8 @@ const HOST_ALT: Record<Locale, string> = {
 
 /* Widget concierge fisso in basso a destra, sempre sopra la barra di
    prenotazione (--float-bottom in globals.css). Si dissolve vicino al
-   footer. */
+   footer e, su telefono (dove è l'unico pulsante fisso oltre alla barra),
+   quando starebbe sopra testo o pulsanti della pagina. */
 export function ConciergeChat({ locale }: { locale: Locale }) {
   const [open, setOpen] = useState(false);
   const [greeted, setGreeted] = useState(false);
@@ -400,6 +402,8 @@ export function ConciergeChat({ locale }: { locale: Locale }) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const listRef = useRef<HTMLDivElement>(null);
+  const fabRef = useRef<HTMLButtonElement>(null);
+  const coversContent = useCoversContent(fabRef) && !open;
   const rules = getRules(locale);
 
   useEffect(() => {
@@ -445,8 +449,9 @@ export function ConciergeChat({ locale }: { locale: Locale }) {
 
   return (
     <div
-      className="fixed bottom-[var(--float-bottom)] right-5 z-[75] transition-[opacity,bottom] duration-300 motion-reduce:transition-none sm:right-6"
-      style={nearFooter ? { opacity: 0, pointerEvents: "none" } : undefined}
+      className={`fixed bottom-[var(--float-bottom)] right-3 z-[75] transition-[opacity,bottom] duration-300 focus-within:pointer-events-auto focus-within:opacity-100 motion-reduce:transition-none md:right-6 ${
+        nearFooter || coversContent ? "pointer-events-none opacity-0" : ""
+      }`}
     >
       {open && (
         <div
@@ -560,12 +565,13 @@ export function ConciergeChat({ locale }: { locale: Locale }) {
           aperto, sullo stesso pallino colorato — pallino verde "online"
           separato, sempre visibile, a rinforzare la fiducia. */}
       <button
+        ref={fabRef}
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label={open ? CLOSE_LABEL[locale] : OPEN_LABEL[locale]}
         title={!open ? ONLINE_TITLE[locale] : undefined}
-        className="relative flex h-14 w-14 items-center justify-center rounded-full shadow-[0_18px_36px_-16px_rgba(28,33,23,0.6)] transition-transform duration-200 hover:scale-105"
+        className="relative flex h-12 w-12 items-center md:h-14 md:w-14 justify-center rounded-full shadow-[0_18px_36px_-16px_rgba(28,33,23,0.6)] transition-transform duration-200 hover:scale-105"
       >
         <span className="relative block h-full w-full overflow-hidden rounded-full border-2 border-cream">
           <Image src={HOST_PHOTO} alt={HOST_ALT[locale]} fill unoptimized className="object-cover" />

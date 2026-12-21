@@ -37,7 +37,7 @@ const UI: Record<Locale, { guests: (n: number) => string; readMore: string; open
 };
 
 /* Icone con lo stesso tratto (1.5) del resto del sito. */
-function Icon({ name }: { name: HubIcon }) {
+export function HubGlyph({ name }: { name: HubIcon }) {
   const p = { stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, fill: "none" };
   const paths: Record<HubIcon, React.JSX.Element> = {
     paw: (
@@ -225,7 +225,7 @@ export function HubPageView({ id, locale }: { id: HubId; locale: Locale }) {
             {text.offers.map((o) => (
               <li key={o.title} className="flex gap-4 rounded-[6px] border border-ink/10 bg-cream px-5 py-5">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-cream-dim text-olive-700">
-                  <Icon name={o.icon} />
+                  <HubGlyph name={o.icon} />
                 </span>
                 <span>
                   <span className="block font-display text-[20px] leading-tight text-ink">{o.title}</span>

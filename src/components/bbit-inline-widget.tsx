@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { openCalendar } from "@/lib/stay-store";
 
 /* Sezione di un widget che non ha (ancora) nulla da mostrare: alta zero e
    invisibile anche agli screen reader, ma larga quanto la pagina, così
@@ -70,6 +71,15 @@ ${css ?? ""}
     let ro: ResizeObserver | null = null;
     let cancelled = false;
 
+    /* I link dentro il widget ("Valida dal…", "visualizza offerte") portano
+       al calendario di bed-and-breakfast.it: passano dallo stesso avviso sui
+       cookie dei pulsanti di prenotazione. */
+    function onLinkClick(e: Event) {
+      if (!(e.target as Element).closest?.("a[href]")) return;
+      e.preventDefault();
+      openCalendar();
+    }
+
     function attach() {
       const doc = iframe?.contentDocument;
       const body = doc?.body;
@@ -82,6 +92,7 @@ ${css ?? ""}
         onContent?.(body);
       };
       update();
+      doc.addEventListener("click", onLinkClick);
       ro = new ResizeObserver(update);
       ro.observe(body);
     }

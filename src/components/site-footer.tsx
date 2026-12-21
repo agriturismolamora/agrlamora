@@ -183,6 +183,14 @@ export function SiteFooter({ locale, buildYear }: { locale: Locale; buildYear: n
                   </Link>
                 </li>
               ))}
+              {/* Solo in italiano: /in-breve/ non esiste nelle altre lingue. */}
+              {locale === "it" && (
+                <li className="col-start-1">
+                  <Link href="/in-breve/" className={NAV_LINK}>
+                    La Mora in breve
+                  </Link>
+                </li>
+              )}
               {/* Sito ufficiale della villa, sotto "Villa Relax" (seconda
                   colonna). Link esterno nella stessa scheda, senza nofollow: stessa
                   proprietà. */}

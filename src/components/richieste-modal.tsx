@@ -1055,7 +1055,8 @@ function RequestForm({ locale, titleId }: { locale: Locale; titleId: string }) {
    sezione con il modulo aperto in pagina — richiesta esplicita del
    titolare). Non compare sulla pagina Villa Relax, che rimanda al sito
    della villa. Si apre anche da "Richiedi senza impegno" nella barra di
-   prenotazione, con date e ospiti già scelti. Il pulsante si dissolve
+   prenotazione e nel menu, con date e ospiti già scelti: su telefono solo da
+   lì, il pulsante fisso c'è da md in su. Il pulsante si dissolve
    vicino al footer per non coprirne i contenuti. Il modulo resta montato
    quando la finestra si chiude, così i dati già inseriti non si perdono. */
 export function RichiesteModal({ locale }: { locale: Locale }) {
@@ -1117,7 +1118,7 @@ export function RichiesteModal({ locale }: { locale: Locale }) {
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-label={text.title}
-        className={`fixed bottom-[var(--float-bottom)] left-5 z-[65] flex h-11 items-center gap-2 rounded-full border border-cream/25 bg-olive-950/90 pl-3.5 pr-4 font-sans text-[11px] font-semibold uppercase tracking-[0.06em] text-cream shadow-[0_10px_25px_-10px_rgba(0,0,0,0.5)] transition-[opacity,transform,bottom,border-color,color] duration-300 hover:border-raspberry-light hover:text-raspberry-light sm:left-6 ${
+        className={`fixed bottom-[var(--float-bottom)] left-5 z-[65] hidden h-11 items-center gap-2 rounded-full border border-cream/25 bg-olive-950/90 pl-3.5 pr-4 font-sans text-[11px] font-semibold uppercase tracking-[0.06em] text-cream shadow-[0_10px_25px_-10px_rgba(0,0,0,0.5)] transition-[opacity,transform,bottom,border-color,color] duration-300 hover:border-raspberry-light hover:text-raspberry-light sm:left-6 md:flex ${
           fabHidden ? "pointer-events-none translate-y-3 opacity-0" : "translate-y-0 opacity-100"
         }`}
       >

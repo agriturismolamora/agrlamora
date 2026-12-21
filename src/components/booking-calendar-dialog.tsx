@@ -18,8 +18,8 @@ export function CloseGlyph() {
   );
 }
 
-/* Passo intermedio fra la barra (o la chat) e il motore di prenotazione:
-   l'avviso sui cookie e un pulsante. La pagina di bed-and-breakfast.it si
+/* Passo intermedio fra ogni pulsante di prenotazione del sito (barra, schede,
+   offerte, blog, chat…) e il motore: l'avviso sui cookie e un pulsante. La pagina di bed-and-breakfast.it si
    carica solo dopo quel clic, nella modale di sempre (lib/rrp-widget.ts).
    Dove l'avviso è già scritto accanto al pulsante (pannello del telefono,
    riquadro della home) questo passo non serve. */
@@ -56,7 +56,7 @@ export function BookingCalendarDialog({ locale }: { locale: Locale }) {
       <div className={s.body}>
         <BookingNotice locale={locale} onLeave={close} className={s.notice} />
         {stay.ages.length > 0 && <p className={s.note}>{text.childrenNote}</p>}
-        <BookingModalButton params={engineParams(stay)} onClick={close} className={s.primary}>
+        <BookingModalButton direct params={engineParams(stay)} onClick={close} className={s.primary}>
           {text.openEngine}
         </BookingModalButton>
         <CancellationLine locale={locale} onNavigate={close} className={s.cancellation} />

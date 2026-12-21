@@ -13,8 +13,7 @@ export type BookingText = {
   terms: string;
   /* Pulsante che apre il motore dopo l'avviso (anche nel riquadro della home). */
   openEngine: string;
-  /* Avviso prima di aprire bed-and-breakfast.it: è un altro sito, quindi le
-     scelte del banner di La Mora lì non valgono, e va detto. */
+  /* Avviso prima di aprire bed-and-breakfast.it (testi del titolare). */
   notice: string;
   /* Il motore riceve date e adulti ma ignora bambini ed età (provato il
      21/12/2026 sull'account di La Mora). */
@@ -33,7 +32,7 @@ export const BOOKING_TEXT: Record<Locale, BookingText> = {
     terms: "condizioni",
     openEngine: "Vedi prezzi e disponibilità",
     notice:
-      "Il calendario è di bed-and-breakfast.it. Quando lo apri, il loro sito può usare cookie propri e di terzi: la scelta che fai nel banner di questo sito lì non vale.",
+      "Il calendario è gestito da bed-and-breakfast.it: quando lo apri, il loro sito può usare cookie propri e di terzi, secondo la sua informativa.",
     childrenNote: "Nel calendario trovi già gli adulti: aggiungi lì i bambini e la loro età.",
   },
   en: {
@@ -44,7 +43,7 @@ export const BOOKING_TEXT: Record<Locale, BookingText> = {
     terms: "terms",
     openEngine: "See prices and availability",
     notice:
-      "The calendar belongs to bed-and-breakfast.it. When you open it, their site may use its own and third-party cookies: the choice you make in this site's banner does not apply there.",
+      "The calendar is run by bed-and-breakfast.it: when you open it, their site may use its own and third-party cookies, under its privacy policy.",
     childrenNote: "The number of adults is already in the calendar: add the children and their ages there.",
   },
   fr: {
@@ -55,7 +54,7 @@ export const BOOKING_TEXT: Record<Locale, BookingText> = {
     terms: "conditions",
     openEngine: "Voir prix et disponibilités",
     notice:
-      "Le calendrier est celui de bed-and-breakfast.it. Quand vous l'ouvrez, leur site peut utiliser ses propres cookies et ceux de tiers : le choix fait dans le bandeau de ce site ne s'y applique pas.",
+      "Le calendrier est géré par bed-and-breakfast.it : quand vous l'ouvrez, leur site peut utiliser ses propres cookies et ceux de tiers, selon sa politique de confidentialité.",
     childrenNote: "Le nombre d'adultes est déjà dans le calendrier : ajoutez-y les enfants et leur âge.",
   },
   de: {
@@ -66,7 +65,7 @@ export const BOOKING_TEXT: Record<Locale, BookingText> = {
     terms: "Bedingungen",
     openEngine: "Preise und Termine ansehen",
     notice:
-      "Der Kalender gehört zu bed-and-breakfast.it. Wenn Sie ihn öffnen, kann deren Website eigene Cookies und Cookies Dritter verwenden: Ihre Auswahl im Banner dieser Website gilt dort nicht.",
+      "Der Kalender wird von bed-and-breakfast.it betrieben: Wenn Sie ihn öffnen, kann die Website eigene Cookies und Cookies von Drittanbietern gemäß ihrer Datenschutzerklärung verwenden.",
     childrenNote: "Die Zahl der Erwachsenen steht schon im Kalender: Bitte ergänzen Sie dort die Kinder und ihr Alter.",
   },
 };

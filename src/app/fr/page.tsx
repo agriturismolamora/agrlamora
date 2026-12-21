@@ -35,6 +35,9 @@ import { HOME_FAQ } from "@/data/home-faq";
    qui e non nel layout, che li farebbe ereditare a tutte le pagine. */
 export const metadata: Metadata = getHomeMetadata("fr");
 
+/* Il link "Offerte in corso!" della hero dipende dalla data. */
+export const revalidate = 3600;
+
 /* Header/footer/booking bar/chatbot/back-to-top vivono in layout.tsx (globali su
    tutte le pagine). Il JSON-LD è qui (StructuredData): appartamenti e FAQ
    della home, oltre a sito e struttura presenti su ogni pagina.

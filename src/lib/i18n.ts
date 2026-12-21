@@ -12,6 +12,10 @@ export const LOCALES = ["it", "en", "fr", "de"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "it";
 
+/* Pagine che esistono solo in italiano: il selettore lingua, lì, porta alla
+   home dell'altra lingua (site-header.tsx) invece che a un 404. */
+export const ITALIAN_ONLY_PATHS: ReadonlySet<string> = new Set(["/in-breve/"]);
+
 export const LOCALE_LABEL: Record<Locale, string> = { it: "IT", en: "EN", fr: "FR", de: "DE" };
 
 /* Prefisso di root per una data lingua: "" per l'italiano (URL invariati),

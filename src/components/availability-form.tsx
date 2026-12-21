@@ -45,6 +45,7 @@ export function AvailabilityForm({ locale }: { locale: Locale }) {
         </label>
       </div>
       <BookingModalButton
+        direct
         params={engineParams(stay)}
         className="mt-3 inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-lg bg-raspberry px-6 font-sans text-[13px] font-semibold text-cream transition-[background-color,transform] duration-150 ease-out hover:bg-[#8a3844] active:scale-[0.98] motion-reduce:active:scale-100"
       >

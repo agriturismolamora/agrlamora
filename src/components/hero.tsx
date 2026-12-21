@@ -6,6 +6,8 @@ import { useEffect, useRef } from "react";
 import type { Locale } from "@/lib/i18n";
 import { withLocale } from "@/lib/i18n";
 import { t } from "@/lib/dictionary";
+import { getActivePromos } from "@/data/promo";
+import { usePromoNow } from "@/hooks/use-promo-now";
 
 const HERO_H1: Record<Locale, string> = {
   it: "Agriturismo La Mora — Appartamenti indipendenti ad Assisi, Umbria",
@@ -16,6 +18,7 @@ const HERO_H1: Record<Locale, string> = {
 
 export function Hero({ locale }: { locale: Locale }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const hasOffers = getActivePromos(usePromoNow()).length > 0;
 
   /* Il video va in loop per tutti, anche con "Riduci movimento" attivo sul
      telefono (richiesta esplicita del titolare: prima veniva messo in pausa
@@ -58,15 +61,11 @@ export function Hero({ locale }: { locale: Locale }) {
         }}
       />
 
-      {/* Livello 2: contenuto. Centrato in modo assoluto sull'intero viewport
-          della hero (non sul container della navbar). */}
-      {/* w-full sotto md: senza una larghezza esplicita, un blocco absolute
-          con left:50% si restringe a METÀ viewport (spazio residuo a destra
-          del left) — su mobile ~147px utili, e il max-width:100% delle
-          immagini schiacciava il logo ben sotto la larghezza voluta. Da md
-          in su resta com'era (w-auto): lì metà viewport basta e avanza. */}
+      {/* Livello 2: contenuto. Da md in su centrato sull'intera hero; su
+          telefono centrato nello spazio che resta fra l'header (64px) e la
+          barra di prenotazione (la sua altezza vera in --booking-bar-h). */}
       <div
-        className="absolute left-1/2 top-1/2 z-[2] flex w-full -translate-x-1/2 -translate-y-1/2 flex-col items-center px-6 text-center text-cream md:w-auto"
+        className="absolute inset-x-0 bottom-[var(--booking-bar-h,4.75rem)] top-16 z-[2] flex flex-col items-center justify-center px-6 text-center text-cream md:inset-x-auto md:bottom-auto md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2"
       >
         <h1 className="sr-only">{HERO_H1[locale]}</h1>
         {/* Tracking ridotto sotto sm: a 0.4em su viewport stretti "ASSISI ·
@@ -95,6 +94,17 @@ export function Hero({ locale }: { locale: Locale }) {
             className="h-auto w-[min(290px,76vw)] md:w-[clamp(260px,26vw,370px)]"
           />
         </Link>
+        {/* Solo su telefono: da md in su è un'etichetta nell'header. Sparisce
+            da solo a fine promo (src/data/promo.ts). */}
+        {hasOffers && (
+          <Link
+            href={withLocale(locale, "/offerte/offerte-in-corso/")}
+            aria-label={t("nav", "offerteInCorsoAria", locale)}
+            className="mt-0.5 inline-flex min-h-11 items-center text-[11px] font-medium uppercase tracking-[0.26em] text-cream/90 underline decoration-cream/40 decoration-1 underline-offset-[7px] sm:text-[13px] md:hidden"
+          >
+            {t("nav", "offerteInCorsoBadge", locale)}
+          </Link>
+        )}
       </div>
     </section>
   );

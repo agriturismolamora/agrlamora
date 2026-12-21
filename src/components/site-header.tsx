@@ -12,6 +12,9 @@ import { getActivePromos } from "@/data/promo";
 import { useNow } from "@/hooks/use-now";
 import { LAMORA_LOGO_WHITE_SMALL } from "@/data/logos";
 import { INSTAGRAM_URL } from "@/data/social";
+import { BOOKING_TEXT } from "@/data/booking-text";
+import { ITALIAN_ONLY_PATHS } from "@/lib/i18n";
+import { openRequest } from "@/lib/stay-store";
 
 type NavChild = {
   label: string;
@@ -309,21 +312,28 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   /* Pannello MENU: id della voce con il sottomenu aperto (uno alla volta). */
   const [openSub, setOpenSub] = useState<string | null>(null);
   const langRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const mode = useHeaderScrollMode(menuOpen);
   const nav = getNav(locale);
   const pathname = usePathname();
   const { path: bareItalianPath } = splitLocaleFromPath(pathname ?? "/");
   /* Nell'header non c'è un pulsante di prenotazione: lo sostituisce la barra
-     in basso (booking-bar.tsx, dicembre 2026). Al suo posto resta l'etichetta
-     "Offerte in corso!", solo mentre c'è almeno una promo a tempo attiva
-     (src/data/promo.ts) e dove si prenota un soggiorno di La Mora. Calcolata
-     dopo il mount (useNow è null sul server): è la prima del gruppo a destra,
-     comparire non sposta lingua e menu. */
+     in basso (booking-bar.tsx, dicembre 2026). "Offerte in corso!" c'è solo
+     mentre almeno una promo a tempo è attiva (src/data/promo.ts): da md in su
+     come etichetta qui, dove si prenota un soggiorno di La Mora; su telefono,
+     dove l'header ha solo logo e Menu, è la prima voce del menu e un link
+     nell'apertura della home (hero.tsx). Calcolata dopo il mount (useNow è
+     null sul server): comparire non sposta lingua e menu. */
   const canBook = !NO_DIRECT_BOOKING_PATHS.some((p) => bareItalianPath.startsWith(p));
   const now = useNow();
-  const showOffersBadge = canBook && now !== null && getActivePromos(now).length > 0;
-  /* Blog (indice e articoli): logo e "Agriturismo La Mora" sempre visibili,
-     anche scorrendo; l'header non si nasconde (richiesta del titolare). */
+  const hasOffers = now !== null && getActivePromos(now).length > 0;
+  /* Pagine solo in italiano: le altre lingue portano alla loro home. */
+  const langPath = ITALIAN_ONLY_PATHS.has(bareItalianPath) ? "/" : bareItalianPath;
+  /* Il modulo richieste non c'è sulla pagina della villa (richieste-modal.tsx). */
+  const canRequest = !bareItalianPath.startsWith("/villa-relax-assisi");
+  /* Blog (indice e articoli): logo sempre visibile (da md in su con accanto
+     "Agriturismo La Mora"), anche scorrendo; l'header non si nasconde
+     (richiesta del titolare). */
   const onBlog = bareItalianPath.startsWith("/blog/");
   const lightTop = LIGHT_TOP_PATHS.has(bareItalianPath);
   const navBreakpoints = onBlog ? NAV_BREAKPOINTS.blog : NAV_BREAKPOINTS.default;
@@ -370,17 +380,15 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         hidden ? "-translate-y-full" : "translate-y-0"
       }`}
     >
-      {/* Top utility bar: sempre scura, presente sia in Stato A che B. */}
-      <div className="bg-olive-950">
-        {/* Su una sola riga anche su mobile (richiesta esplicita): social a
-            sinistra, WhatsApp a destra. whitespace-nowrap + gap ridotti sotto
-            sm: verificato senza overflow da 320px in su in tutte e 4 le
-            lingue (la più lunga è il francese "Écrire sur WhatsApp"). */}
+      {/* Fascia nera con social e WhatsApp, solo da md in su (richiesta
+          esplicita, dicembre 2026): su telefono WhatsApp è nella barra di
+          prenotazione, i social nel menu e nel footer. */}
+      <div className="hidden bg-olive-950 md:block">
         <div
           className="mx-auto flex max-w-[1600px] items-center justify-between gap-3 whitespace-nowrap text-[10px]"
           style={{ paddingInline: "clamp(16px, 4vw, 56px)", paddingBlock: "7px" }}
         >
-          <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-3">
             <a
               href={FACEBOOK_URL}
               target="_blank"
@@ -390,19 +398,18 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             >
               <FacebookIcon />
             </a>
-            {/* Da md in su ("computer", richiesta esplicita): su telefono è nel footer. */}
             <a
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noopener"
               aria-label="Instagram Agriturismo La Mora"
-              className="hidden opacity-75 transition-opacity hover:opacity-100 md:block"
+              className="opacity-75 transition-opacity hover:opacity-100"
             >
               <InstagramIcon />
             </a>
           </div>
-          <div className="flex min-w-0 items-center justify-end gap-4 font-medium uppercase tracking-[0.02em] sm:tracking-[0.04em]">
-            <span className="hidden text-cream/60 md:inline">{t("nav", "domande", locale)}</span>
+          <div className="flex min-w-0 items-center justify-end gap-4 font-medium uppercase tracking-[0.04em]">
+            <span className="text-cream/60">{t("nav", "domande", locale)}</span>
             {/* Un solo contatto qui, WhatsApp (richiesta esplicita). Il
                 vecchio numero fisso è dismesso: l'unico numero della
                 struttura è il cellulare 393 4363917 (chiamate e WhatsApp). */}
@@ -420,33 +427,33 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      {/* Barra principale — Stato A: trasparente, senza logo, sulla hero.
-          Stato B: piena, verde scurissimo, compatta, con logo piccolo. */}
+      {/* Barra principale — Stato A: trasparente, sulla hero (da md in su
+          senza logo). Stato B: piena, verde scurissimo, compatta, con logo.
+          Su telefono sempre e solo logo e Menu, in una riga alta 64px. */}
       <div
         className={`transition-[background-color,backdrop-filter] duration-300 ease-out ${
           solid ? "bg-[#1a2922]/97 shadow-[0_6px_24px_-12px_rgba(0,0,0,0.5)] backdrop-blur-md" : "bg-transparent"
         }`}
       >
         <div
-          className={`mx-auto flex max-w-[1600px] items-center justify-between transition-[padding] duration-300 ease-out ${
-            solid ? "py-3" : "py-5"
+          className={`mx-auto flex max-w-[1600px] items-center justify-between transition-[padding] duration-300 ease-out max-md:h-16 ${
+            solid ? "md:py-3" : "md:py-5"
           }`}
           style={{ paddingInline: "clamp(20px, 4vw, 56px)" }}
         >
           <div className="flex min-w-0 items-center">
-            {/* Logo piccolo: SOLO nello stato sticky. Sulla hero il brand è
-                rappresentato esclusivamente dal grande logo centrale.
+            {/* Logo piccolo: su telefono sempre; da md in su solo nello stato
+                sticky, perché sulla hero c'è il grande logo centrale.
                 Il file reale è uno stemma circolare ~4:3 (testo ad arco +
                 illustrazione + wordmark), non un logotipo orizzontale: va
                 dimensionato sull'altezza per restare leggibile (max-height
                 52px) e non sulla larghezza, altrimenti l'immagine dovrebbe
                 superare i 90px di altezza e sforare l'header. */}
-            {showLogo && (
-              <>
+            <>
                 <Link
                   href={withLocale(locale, "/")}
                   aria-label={`Agriturismo La Mora — ${t("nav", "torna", locale)}`}
-                  className="flex shrink-0 items-center gap-3"
+                  className={`flex shrink-0 items-center gap-3 ${showLogo ? "" : "md:hidden"}`}
                 >
                   <Image
                     src={LAMORA_LOGO_WHITE_SMALL}
@@ -454,24 +461,21 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                     width={140}
                     height={105}
                     unoptimized
-                    className="h-12 w-auto sm:h-[52px]"
+                    className="h-12 w-auto md:h-[52px]"
                   />
-                  {/* Su telefono va su due righe larghe quanto la parola
-                      più lunga (w-min), per lasciare spazio al menu;
-                      sotto i 360px resta il solo logo, che contiene già
-                      il nome. */}
                   {onBlog && (
-                    <span className="hidden w-min font-display text-[16px] leading-[1.1] text-cream min-[360px]:block sm:w-auto sm:text-[19px]">
+                    <span className="hidden font-display text-[19px] leading-[1.1] text-cream md:block">
                       Agriturismo La&nbsp;Mora
                     </span>
                   )}
                 </Link>
-                <span
-                  aria-hidden="true"
-                  className={`ml-5 mr-6 hidden h-11 w-px bg-[#f1f1f1]/35 2xl:mr-8 ${navBreakpoints.divider}`}
-                />
-              </>
-            )}
+                {showLogo && (
+                  <span
+                    aria-hidden="true"
+                    className={`ml-5 mr-6 hidden h-11 w-px bg-[#f1f1f1]/35 2xl:mr-8 ${navBreakpoints.divider}`}
+                  />
+                )}
+            </>
 
             <nav aria-label={t("nav", "navigazionePrincipale", locale)} className={navBreakpoints.full}>
               <ul className="flex items-center gap-5 2xl:gap-7">
@@ -496,11 +500,11 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           <div className="flex shrink-0 items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.04em] sm:gap-5">
             {/* Più stretta fra 1280 e 1439px: la nav intera in tedesco lascia
                 poco spazio (misurato). */}
-            {showOffersBadge && (
+            {canBook && hasOffers && (
               <Link
                 href={withLocale(locale, "/offerte/offerte-in-corso/")}
                 aria-label={t("nav", "offerteInCorsoAria", locale)}
-                className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full bg-olive-950/90 px-3 text-[10px] leading-none text-cream ring-1 min-[1280px]:max-[1439px]:gap-1 min-[1280px]:max-[1439px]:px-2 min-[1280px]:max-[1439px]:text-[9px] min-[1280px]:max-[1439px]:tracking-normal ring-cream/20 transition-colors hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                className="hidden h-7 items-center gap-1.5 md:inline-flex whitespace-nowrap rounded-full bg-olive-950/90 px-3 text-[10px] leading-none text-cream ring-1 min-[1280px]:max-[1439px]:gap-1 min-[1280px]:max-[1439px]:px-2 min-[1280px]:max-[1439px]:text-[9px] min-[1280px]:max-[1439px]:tracking-normal ring-cream/20 transition-colors hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
               >
                 <span aria-hidden="true" className="live-dot h-1.5 w-1.5 bg-gold" />
                 {t("nav", "offerteInCorsoBadge", locale)}
@@ -526,7 +530,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                   {LANGUAGES.map((lang) => (
                     <li key={lang.code}>
                       <Link
-                        href={withLocale(lang.code, bareItalianPath)}
+                        href={withLocale(lang.code, langPath)}
                         onClick={() => setLangOpen(false)}
                         aria-current={lang.code === locale ? "true" : undefined}
                         className={`block w-full px-3 py-2 text-left font-normal normal-case tracking-normal transition-colors hover:bg-cream/5 hover:text-gold ${
@@ -542,17 +546,14 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             </div>
 
             <button
+              ref={menuButtonRef}
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
               aria-expanded={menuOpen}
               aria-controls="site-menu-panel"
-              className="-my-3 flex items-center gap-2 py-3 transition-colors hover:text-gold"
+              className="flex min-h-11 items-center gap-2 transition-colors hover:text-gold max-md:h-16 max-md:text-[12px] md:-my-3"
             >
-              {/* Telefoni stretti: solo l'icona, accanto a logo ed etichetta
-                  non c'è spazio per la parola (che resta per gli screen
-                  reader). Sul blog, dove il logo ha accanto il nome, già
-                  sotto i 400px. */}
-              <span className={onBlog ? "max-[399px]:sr-only" : "max-[359px]:sr-only"}>{t("nav", "menu", locale)}</span>
+              <span>{t("nav", "menu", locale)}</span>
               <MenuGlyph open={menuOpen} />
             </button>
           </div>
@@ -571,8 +572,8 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           menuOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-3 opacity-0"
         }`}
       >
-        <div className="mx-auto flex min-h-full w-full max-w-[1600px] flex-col px-6 pb-10 pt-6 sm:px-10">
-          <div className="flex items-center justify-between pb-6">
+        <div className="mx-auto flex min-h-full w-full max-w-[1600px] flex-col px-5 pb-10 sm:px-10 md:pt-6">
+          <div className="flex h-16 shrink-0 items-center justify-between md:h-auto md:pb-6">
             <Link
               href={withLocale(locale, "/")}
               onClick={() => setMenuOpen(false)}
@@ -585,14 +586,14 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                 width={148}
                 height={111}
                 unoptimized
-                className="h-14 w-auto sm:h-16"
+                className="h-12 w-auto md:h-16"
               />
             </Link>
             <button
               type="button"
               onClick={() => setMenuOpen(false)}
               aria-label={t("nav", "chiudi", locale)}
-              className="-my-3 flex items-center gap-2 py-3 text-[11px] font-semibold uppercase tracking-[0.04em] transition-colors hover:text-gold"
+              className="flex min-h-11 items-center gap-2 text-[12px] font-semibold md:-my-3 md:text-[11px] uppercase tracking-[0.04em] transition-colors hover:text-gold"
             >
               {t("nav", "chiudi", locale)}
               <MenuGlyph open={true} />
@@ -601,9 +602,22 @@ export function SiteHeader({ locale }: { locale: Locale }) {
 
           <nav
             aria-label={t("nav", "navigazioneCompleta", locale)}
-            className="flex flex-1 flex-col items-center justify-center py-8 text-center"
+            className="flex flex-1 flex-col items-center justify-center py-6 text-center md:py-8"
           >
             <ul className="flex flex-col items-center gap-1 sm:gap-2">
+              {/* Solo su telefono: da md in su è un'etichetta nell'header. */}
+              {hasOffers && (
+                <li className="md:hidden">
+                  <PanelLink
+                    href={withLocale(locale, "/offerte/offerte-in-corso/")}
+                    onNavigate={() => setMenuOpen(false)}
+                    className="inline-flex items-center gap-3 py-1.5 font-display text-[27px] font-normal leading-tight text-gold"
+                  >
+                    <span aria-hidden="true" className="live-dot h-2 w-2 bg-gold" />
+                    {t("nav", "offerteInCorsoBadge", locale)}
+                  </PanelLink>
+                </li>
+              )}
               {/* Le voci con sottopagine hanno una freccia che apre il loro
                   sottomenu (uno alla volta), come i dropdown su desktop. La
                   freccia è fuori dal flusso: le voci restano centrate. */}
@@ -650,11 +664,41 @@ export function SiteHeader({ locale }: { locale: Locale }) {
               })}
             </ul>
 
-            <div className="mt-9 flex items-center gap-2 sm:mt-11">
+            {/* Voci piccole: la pagina da girare al gruppo (solo in italiano)
+                e il modulo richieste, che su telefono non ha più il suo
+                pulsante fisso. */}
+            <ul className="mt-6 flex flex-col items-center font-display text-[19px] leading-tight text-cream/80 sm:text-[22px]">
+              {locale === "it" && (
+                <li>
+                  <PanelLink href="/in-breve/" onNavigate={() => setMenuOpen(false)} className="inline-flex min-h-11 items-center transition-colors duration-200 hover:text-gold">
+                    La Mora in breve
+                  </PanelLink>
+                </li>
+              )}
+              {canRequest && (
+                <li>
+                  <button
+                    type="button"
+                    aria-haspopup="dialog"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      // Il focus, chiusa la finestra, torna qui e non dentro il menu chiuso.
+                      menuButtonRef.current?.focus();
+                      openRequest();
+                    }}
+                    className="inline-flex min-h-11 items-center transition-colors duration-200 hover:text-gold"
+                  >
+                    {BOOKING_TEXT[locale].request}
+                  </button>
+                </li>
+              )}
+            </ul>
+
+            <div className="mt-6 flex items-center gap-2 sm:mt-8">
               {LANGUAGES.map((lang) => (
                 <Link
                   key={lang.code}
-                  href={withLocale(lang.code, bareItalianPath)}
+                  href={withLocale(lang.code, langPath)}
                   onClick={() => setMenuOpen(false)}
                   aria-current={lang.code === locale ? "true" : undefined}
                   className={`rounded-[3px] border px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.04em] transition-colors hover:border-gold hover:text-gold ${
@@ -701,6 +745,15 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                     className="flex h-9 w-9 items-center justify-center rounded-full border border-cream/25 text-cream/85 transition-colors hover:border-gold hover:text-gold"
                   >
                     <FacebookIcon />
+                  </a>
+                  <a
+                    href={INSTAGRAM_URL}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Instagram Agriturismo La Mora"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-cream/25 text-cream/85 transition-colors hover:border-gold hover:text-gold"
+                  >
+                    <InstagramIcon />
                   </a>
                 </div>
               </div>

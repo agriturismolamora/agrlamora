@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { t } from "@/lib/dictionary";
 
-/* Impilato SOPRA il pulsante flottante "Richiesta" (richieste-modal.tsx),
+/* Solo da md in su: su telefono di fisso ci sono solo barra e chat.
+   Impilato SOPRA il pulsante flottante "Richiesta" (richieste-modal.tsx),
    tutti e due sopra la barra di prenotazione (--float-bottom in
    globals.css). Vicino al footer si dissolve come concierge e "Richiesta":
    lì il "torna su" è un link dentro il footer stesso (site-footer.tsx), così
@@ -66,7 +67,7 @@ export function BackToTop({ locale }: { locale: Locale }) {
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" })}
       aria-label={t("common", "backToTop", locale)}
-      className={`group fixed bottom-[calc(var(--float-bottom)+3.5rem)] left-5 z-[65] flex h-11 w-11 items-center justify-center rounded-full border border-cream/25 bg-olive-950/90 text-cream shadow-[0_10px_25px_-10px_rgba(0,0,0,0.5)] transition-all duration-300 hover:border-raspberry-light hover:text-raspberry-light sm:left-6 ${
+      className={`group fixed bottom-[calc(var(--float-bottom)+3.5rem)] left-5 z-[65] hidden h-11 w-11 md:flex items-center justify-center rounded-full border border-cream/25 bg-olive-950/90 text-cream shadow-[0_10px_25px_-10px_rgba(0,0,0,0.5)] transition-all duration-300 hover:border-raspberry-light hover:text-raspberry-light sm:left-6 ${
         visible && !nearFooter ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
       }`}
     >
