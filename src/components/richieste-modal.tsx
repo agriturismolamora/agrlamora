@@ -11,6 +11,7 @@ import type { Locale } from "@/lib/i18n";
 import { splitLocaleFromPath, withLocale } from "@/lib/i18n";
 import { nextDayInputValue, parseInputDate, useToday } from "@/lib/date-input";
 import { t } from "@/lib/dictionary";
+import { CHILD_MAX_AGE, MAX_GUESTS, OPEN_REQUEST_EVENT, getStay } from "@/lib/stay-store";
 import {
   WEBMAIL_NAMES,
   detectEmailProvider,
@@ -98,8 +99,6 @@ async function copyText(value: string): Promise<boolean> {
 }
 const INTL_TAG: Record<Locale, string> = { it: "it-IT", en: "en-GB", fr: "fr-FR", de: "de-DE" };
 /* Capienza massima di una richiesta: somma reale dei 5 appartamenti. */
-const LAMORA_MAX_GUESTS = APARTMENTS.reduce((sum, apt) => sum + apt.maxGuests, 0);
-const CHILD_MAX_AGE = 17;
 /* Ordine del selettore appartamento richiesto dal titolare (non quello del
    carousel in APARTMENTS); i nomi vengono comunque da APARTMENTS. */
 const APARTMENT_ORDER = ["pesci", "gemelli", "sagittario", "acquario", "bilancia"];
@@ -483,7 +482,7 @@ function CloseIcon() {
 function RequestForm({ locale, titleId }: { locale: Locale; titleId: string }) {
   const cancellation = getCancellation(locale);
   const text = TEXT[locale];
-  const maxGuests = LAMORA_MAX_GUESTS;
+  const maxGuests = MAX_GUESTS;
   const preferenceOptions = APARTMENT_NAMES;
 
   const [firstName, setFirstName] = useState("");
@@ -525,6 +524,23 @@ function RequestForm({ locale, titleId }: { locale: Locale; titleId: string }) {
       formHeadingRef.current?.focus();
     }
   }, [review]);
+
+  // Aperto dalla barra di prenotazione: date e ospiti scelti lì passano qui.
+  // Quello che nella barra non è stato toccato non cancella il modulo.
+  useEffect(() => {
+    function onOpenRequest() {
+      const stay = getStay();
+      if (stay.checkIn) setCheckIn(stay.checkIn);
+      if (stay.checkOut) setCheckOut(stay.checkOut);
+      if (stay.adults !== 2 || stay.ages.length > 0) {
+        setAdults(stay.adults);
+        setChildAges(stay.ages.map((age) => (age === null ? "" : String(age))));
+      }
+      setReview(null);
+    }
+    window.addEventListener(OPEN_REQUEST_EVENT, onOpenRequest);
+    return () => window.removeEventListener(OPEN_REQUEST_EVENT, onOpenRequest);
+  }, []);
 
   function updateAdults(value: number) {
     setAdults(value);
@@ -1038,7 +1054,8 @@ function RequestForm({ locale, titleId }: { locale: Locale; titleId: string }) {
    apre il modulo di richiesta in una finestra centrata (al posto della
    sezione con il modulo aperto in pagina — richiesta esplicita del
    titolare). Non compare sulla pagina Villa Relax, che rimanda al sito
-   della villa. Come la booking bar, si dissolve
+   della villa. Si apre anche da "Richiedi senza impegno" nella barra di
+   prenotazione, con date e ospiti già scelti. Il pulsante si dissolve
    vicino al footer per non coprirne i contenuti. Il modulo resta montato
    quando la finestra si chiude, così i dati già inseriti non si perdono. */
 export function RichiesteModal({ locale }: { locale: Locale }) {
@@ -1051,6 +1068,17 @@ export function RichiesteModal({ locale }: { locale: Locale }) {
   const [nearFooter, setNearFooter] = useState(false);
   const fabRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  /* Chi ha aperto la finestra dalla barra: lì torna il focus alla chiusura. */
+  const openerRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    function onOpenRequest() {
+      openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      setOpen(true);
+    }
+    window.addEventListener(OPEN_REQUEST_EVENT, onOpenRequest);
+    return () => window.removeEventListener(OPEN_REQUEST_EVENT, onOpenRequest);
+  }, []);
 
   useEffect(() => {
     const footer = document.getElementById("site-footer");
@@ -1072,7 +1100,8 @@ export function RichiesteModal({ locale }: { locale: Locale }) {
     return () => {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
-      fab?.focus();
+      (openerRef.current ?? fab)?.focus();
+      openerRef.current = null;
     };
   }, [open]);
 
@@ -1088,7 +1117,7 @@ export function RichiesteModal({ locale }: { locale: Locale }) {
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-label={text.title}
-        className={`fixed bottom-[calc(6rem+env(safe-area-inset-bottom))] left-5 z-[65] flex h-11 items-center gap-2 rounded-full border border-cream/25 bg-olive-950/90 pl-3.5 pr-4 font-sans text-[11px] font-semibold uppercase tracking-[0.06em] text-cream shadow-[0_10px_25px_-10px_rgba(0,0,0,0.5)] transition-[opacity,transform,border-color,color] duration-300 hover:border-raspberry-light hover:text-raspberry-light sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] sm:left-6 ${
+        className={`fixed bottom-[var(--float-bottom)] left-5 z-[65] flex h-11 items-center gap-2 rounded-full border border-cream/25 bg-olive-950/90 pl-3.5 pr-4 font-sans text-[11px] font-semibold uppercase tracking-[0.06em] text-cream shadow-[0_10px_25px_-10px_rgba(0,0,0,0.5)] transition-[opacity,transform,bottom,border-color,color] duration-300 hover:border-raspberry-light hover:text-raspberry-light sm:left-6 ${
           fabHidden ? "pointer-events-none translate-y-3 opacity-0" : "translate-y-0 opacity-100"
         }`}
       >

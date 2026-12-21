@@ -12,6 +12,7 @@ import { RecensioniBadge } from "@/components/recensioni-badge";
 import { useNow } from "@/hooks/use-now";
 import { VILLA_SITE_LABEL, VILLA_SITE_URL } from "@/data/villa";
 import { LAMORA_LOGO_WHITE_SMALL } from "@/data/logos";
+import { INSTAGRAM_URL } from "@/data/social";
 
 const ADDRESS = "Via Fonte Citerna, 7 — 06081 Assisi (PG)";
 const MAPS_URL =
@@ -99,6 +100,13 @@ const FacebookIcon = () => (
     <path d="M14 9.5V7.8c0-.8.5-1 .9-1H16V4h-2.2C11.6 4 11 5.8 11 7.3v2.2H9v3h2v8h3v-8h2.2l.3-3H14Z" />
   </Icon>
 );
+const InstagramIcon = () => (
+  <Icon>
+    <rect x="4" y="4" width="16" height="16" rx="4.5" />
+    <circle cx="12" cy="12" r="3.7" />
+    <circle cx="16.6" cy="7.4" r="0.6" fill="currentColor" />
+  </Icon>
+);
 const ArrowUpIcon = () => (
   <Icon>
     <path d="M12 19V5M6 11l6-6 6 6" />
@@ -117,8 +125,9 @@ const CONTACT = "flex items-start gap-3 text-cream/80 transition-colors hover:te
    icone — poi le recensioni e la riga legale. Allineato a sinistra su
    telefono (prima era tutto centrato e impilato), tre colonne da lg in su.
    In fondo il credito del sito (Agria System), voluto dal titolare: 12px,
-   contrasto AA sul fondo scuro; gli elementi fissi (barra Prenota,
-   Richiesta, chat) si dissolvono vicino al footer e non lo coprono.
+   contrasto AA sul fondo scuro. Richiesta e chat si dissolvono vicino al
+   footer; la barra di prenotazione resta, e il footer le lascia sotto lo
+   spazio della sua altezza (--booking-bar-h).
    "Preferenze cookie": presente in TUTTE le pagine, apre lo stesso
    pannello del banner (vedi cookie-consent-manager.tsx) tramite un evento
    globale. "Torna su": qui dentro perché il pulsante fisso si dissolve
@@ -144,7 +153,7 @@ export function SiteFooter({ locale, buildYear }: { locale: Locale; buildYear: n
   const logoLabel = `Agriturismo La Mora — ${t("nav", "torna", locale)}`;
 
   return (
-    <footer id="site-footer" className="bg-olive-950 pb-8 pt-14 text-cream sm:pt-16 lg:pt-20">
+    <footer id="site-footer" className="bg-olive-950 pb-[calc(2rem+var(--booking-bar-h,0px))] pt-14 text-cream sm:pt-16 lg:pt-20">
       <div className="mx-auto max-w-[1300px] px-6 sm:px-10">
         <div className="grid gap-x-12 gap-y-11 sm:grid-cols-2 lg:grid-cols-[1.1fr_1fr_1.1fr]">
           {/* Marchio + social */}
@@ -156,6 +165,9 @@ export function SiteFooter({ locale, buildYear }: { locale: Locale; buildYear: n
             <div className="mt-3 flex gap-3">
               <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" aria-label="Facebook Agriturismo La Mora" className={SOCIAL}>
                 <FacebookIcon />
+              </a>
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener" aria-label="Instagram Agriturismo La Mora" className={SOCIAL}>
+                <InstagramIcon />
               </a>
             </div>
           </div>

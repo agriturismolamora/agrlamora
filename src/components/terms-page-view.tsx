@@ -1,5 +1,6 @@
 import { getCancellation, getDeposit } from "@/data/stay-info";
 import { LegalPageLayout, type LegalSection } from "@/components/legal-page-layout";
+import { TERMS_BOOKING_ANCHOR } from "@/data/booking-text";
 import type { Locale } from "@/lib/i18n";
 import { withLocale } from "@/lib/i18n";
 
@@ -44,6 +45,7 @@ function buildSections(locale: Locale): LegalSection[] {
         ),
       },
       {
+        id: TERMS_BOOKING_ANCHOR,
         heading: "3. Prenotazione, caparra e cancellazione",
         body: (
           <>
@@ -138,6 +140,7 @@ function buildSections(locale: Locale): LegalSection[] {
         ),
       },
       {
+        id: TERMS_BOOKING_ANCHOR,
         heading: "3. Booking, deposit, and cancellation",
         body: (
           <>
@@ -233,6 +236,7 @@ function buildSections(locale: Locale): LegalSection[] {
         ),
       },
       {
+        id: TERMS_BOOKING_ANCHOR,
         heading: "3. Réservation, acompte et annulation",
         body: (
           <>
@@ -327,6 +331,7 @@ function buildSections(locale: Locale): LegalSection[] {
         ),
       },
       {
+        id: TERMS_BOOKING_ANCHOR,
         heading: "3. Buchung, Anzahlung und Stornierung",
         body: (
           <>

@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { Reveal } from "@/components/scroll-reveal";
 
-export type LegalSection = { heading: string; body: ReactNode };
+/* `id`: ancora per i link diretti al punto. */
+export type LegalSection = { heading: string; body: ReactNode; id?: string };
 
 /* Layout condiviso dalle 3 pagine legali (Privacy, Cookie Policy, Termini):
    tipografia semplice e leggibile, nessun elemento decorativo che
@@ -41,7 +42,7 @@ export function LegalPageLayout({
           {sections.map((s, i) => (
             <Reveal key={s.heading} delay={100 + i * 20}>
               <section>
-                <h2 className="font-display text-[22px] font-normal leading-[1.3] text-ink">{s.heading}</h2>
+                <h2 id={s.id} className="scroll-mt-36 font-display text-[22px] font-normal leading-[1.3] text-ink">{s.heading}</h2>
                 <div className="mt-3 space-y-3 text-[14px] leading-[1.8] text-ink-soft [&_a]:text-raspberry [&_a]:underline [&_a]:underline-offset-2 [&_strong]:text-ink [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5">
                   {s.body}
                 </div>

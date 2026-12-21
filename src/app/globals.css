@@ -88,6 +88,16 @@ html {
   }
 }
 
+/* Distanza dal fondo dei pulsanti flottanti (Richiesta, torna su, chat):
+   sopra la barra di prenotazione quando c'è. L'altezza vera della barra la
+   scrive booking-bar.tsx in --booking-bar-h. */
+:root {
+  --float-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+}
+html[data-booking-bar] {
+  --float-bottom: calc(var(--booking-bar-h, 0px) + 12px);
+}
+
 body {
   background: var(--color-cream);
   color: var(--color-ink);

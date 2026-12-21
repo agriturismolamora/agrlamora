@@ -389,11 +389,9 @@ const HOST_ALT: Record<Locale, string> = {
   de: `${HOST_NAME}, Gastgeber von Agriturismo La Mora`,
 };
 
-/* Widget concierge fisso in basso a destra. bottom-24 su mobile per non
-   sovrapporsi al CTA "Prenota ora" della booking bar (centrato
-   ma largo su schermi stretti); bottom-6 da sm in su, dove la booking bar
-   compatta lascia ampio margine sul lato destro. Stessa logica di
-   dissolvenza vicino al footer già usata dalla booking bar. */
+/* Widget concierge fisso in basso a destra, sempre sopra la barra di
+   prenotazione (--float-bottom in globals.css). Si dissolve vicino al
+   footer. */
 export function ConciergeChat({ locale }: { locale: Locale }) {
   const [open, setOpen] = useState(false);
   const [greeted, setGreeted] = useState(false);
@@ -447,7 +445,7 @@ export function ConciergeChat({ locale }: { locale: Locale }) {
 
   return (
     <div
-      className="fixed bottom-[calc(6rem+env(safe-area-inset-bottom))] right-5 z-[75] transition-opacity duration-300 sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] sm:right-6"
+      className="fixed bottom-[var(--float-bottom)] right-5 z-[75] transition-[opacity,bottom] duration-300 motion-reduce:transition-none sm:right-6"
       style={nearFooter ? { opacity: 0, pointerEvents: "none" } : undefined}
     >
       {open && (

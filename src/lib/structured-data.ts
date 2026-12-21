@@ -5,6 +5,7 @@ import { SITE_URL, absoluteUrl } from "@/lib/seo";
 import { APARTMENTS, type Apartment } from "@/data/apartments";
 import { FENCED_GARDEN, getApartmentDetails } from "@/data/apartment-details";
 import { CHECK_IN_FROM, CHECK_OUT_BY } from "@/data/stay-info";
+import { INSTAGRAM_URL } from "@/data/social";
 import { VILLA_SITE_URL } from "@/data/villa";
 
 /* Dati strutturati (JSON-LD) in un unico @graph per pagina, stampato da
@@ -32,7 +33,7 @@ export const LD_ID = {
   apartment: (href: string) => `${SITE_URL}${href}#apartment`,
 };
 
-/* Profili ufficiali in sameAs: pagina Facebook e scheda Google Maps. Gli
+/* Profili ufficiali in sameAs: Facebook, Instagram, scheda Google Maps. Gli
    URL dei profili Booking, TripAdvisor e bed-and-breakfast.it non sono nel
    codice: si aggiungono qui quando il titolare li fornisce. */
 const FACEBOOK_URL = "https://www.facebook.com/p/Agriturismo-la-Mora-di-Assisi-100066662774182/";
@@ -160,7 +161,7 @@ function lamoraNode(locale: Locale): JsonLdNode {
     petsAllowed: text.petsAllowed,
     amenityFeature: text.amenities.map((name) => ({ "@type": "LocationFeatureSpecification", name, value: true })),
     containsPlace: APARTMENTS.map((apt) => ({ "@id": LD_ID.apartment(apt.href) })),
-    sameAs: [FACEBOOK_URL, GOOGLE_MAPS_URL],
+    sameAs: [FACEBOOK_URL, INSTAGRAM_URL, GOOGLE_MAPS_URL],
     parentOrganization: { "@id": LD_ID.azienda },
   };
 }

@@ -23,12 +23,43 @@ function formatDateParam(date: string): string {
    Date: così il giorno non slitta col fuso del visitatore. Un campo assente
    lascia l'URL com'è (chi ha già scelto le date le ritrova da qualunque
    pulsante), una stringa vuota toglie la data scelta prima. */
-export type RoomsWidgetParams = { checkIn?: string; checkOut?: string; guests?: number };
+/* `adults`: numero di adulti già selezionato in ogni camera. Bambini ed età
+   il motore non li legge dall'indirizzo (provato il 21/12/2026). */
+export type RoomsWidgetParams = { checkIn?: string; checkOut?: string; adults?: number };
 
 function setDateParam(url: URL, name: "checkin" | "checkout", value: string | undefined) {
   if (value === undefined) return;
   if (value) url.searchParams.set(name, formatDateParam(value));
   else url.searchParams.delete(name);
+}
+
+/* Tastiera nella modale del fornitore, che da sola non la gestisce: il focus
+   entra sulla X, Esc chiude e alla chiusura il focus torna al pulsante di
+   partenza. La X è un link "#": senza preventDefault la pagina saltava in
+   cima. */
+let managing = false;
+
+function manageFocus(modal: HTMLElement) {
+  if (managing) return;
+  managing = true;
+  const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  const closeLink = modal.querySelector<HTMLElement>(".rrp-widget-modal-close");
+  const stopJump = (e: Event) => e.preventDefault();
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === "Escape") modal.style.visibility = "hidden";
+  };
+  const observer = new MutationObserver(() => {
+    if (modal.style.visibility !== "hidden") return;
+    observer.disconnect();
+    managing = false;
+    window.removeEventListener("keydown", onKey);
+    closeLink?.removeEventListener("click", stopJump);
+    opener?.focus({ preventScroll: true });
+  });
+  observer.observe(modal, { attributes: true, attributeFilter: ["style"] });
+  window.addEventListener("keydown", onKey);
+  closeLink?.addEventListener("click", stopJump);
+  closeLink?.focus({ preventScroll: true });
 }
 
 export function openRoomsWidget(params?: RoomsWidgetParams) {
@@ -43,9 +74,9 @@ export function openRoomsWidget(params?: RoomsWidgetParams) {
       const url = new URL(current);
       setDateParam(url, "checkin", params?.checkIn);
       setDateParam(url, "checkout", params?.checkOut);
-      if (params?.guests) {
+      if (params?.adults) {
         url.searchParams.set("NumberRooms", "1");
-        url.searchParams.set("NumberPeople", String(params.guests));
+        url.searchParams.set("NumberPeople", String(params.adults));
       }
       const next = url.toString();
       if (next !== iframe.getAttribute("src")) {
@@ -66,4 +97,5 @@ export function openRoomsWidget(params?: RoomsWidgetParams) {
   } else if (modal) {
     modal.style.visibility = "visible";
   }
+  if (modal) manageFocus(modal);
 }

@@ -7,11 +7,11 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { withLocale, splitLocaleFromPath } from "@/lib/i18n";
 import { t } from "@/lib/dictionary";
-import { BookingModalButton } from "@/components/booking-modal-button";
 import { NO_DIRECT_BOOKING_PATHS } from "@/components/booking-bar";
 import { getActivePromos } from "@/data/promo";
 import { useNow } from "@/hooks/use-now";
 import { LAMORA_LOGO_WHITE_SMALL } from "@/data/logos";
+import { INSTAGRAM_URL } from "@/data/social";
 
 type NavChild = {
   label: string;
@@ -112,9 +112,9 @@ function getNav(locale: Locale): NavItem[] {
 const NAV_TABLET = new Set(["alloggi", "territorio", "offerte", "villa-relax"]);
 
 /* Larghezze da cui compare la nav inline, misurate in tutte e 4 le lingue
-   (il tedesco è il più lungo) con logo, 8 voci, "Prenota", lingua e MENU:
+   (il tedesco è il più lungo) con logo, 8 voci, etichetta offerte, lingua e MENU:
    la riga completa sta su una linea solo da 1280px, la compatta da 1024px
-   (sotto, solo logo, "Prenota" e MENU). Sul blog il logo è affiancato dal
+   (sotto, solo logo, etichetta e MENU). Sul blog il logo è affiancato dal
    nome della struttura (richiesta del titolare) e serve un gradino in più. */
 const NAV_BREAKPOINTS = {
   default: { full: "hidden min-[1280px]:block", compact: "hidden min-[1024px]:max-[1279px]:block", divider: "min-[1024px]:block" },
@@ -226,11 +226,20 @@ function MenuGlyph({ open }: { open: boolean }) {
   );
 }
 
-/* Unico social della struttura: la pagina Facebook. */
 function FacebookIcon() {
   return (
     <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
       <path d="M14 9.5V7.8c0-.8.5-1 .9-1H16V4h-2.2C11.6 4 11 5.8 11 7.3v2.2H9v3h2v8h3v-8h2.2l.3-3H14Z" />
+    </svg>
+  );
+}
+
+function InstagramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <rect x="4" y="4" width="16" height="16" rx="4.5" />
+      <circle cx="12" cy="12" r="3.7" />
+      <circle cx="16.6" cy="7.4" r="0.7" fill="currentColor" />
     </svg>
   );
 }
@@ -304,17 +313,15 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const nav = getNav(locale);
   const pathname = usePathname();
   const { path: bareItalianPath } = splitLocaleFromPath(pathname ?? "/");
-  /* "Prenota" compatto nell'header: stessa modale di tutti gli altri CTA di
-     prenotazione. Assente dove la barra di prenotazione è nascosta perché
-     non si prenota un soggiorno diretto (cofanetti, Smartbox, e la pagina
-     Villa Relax, che rimanda al sito della villa). */
-  const showBookCta = !NO_DIRECT_BOOKING_PATHS.some((p) => bareItalianPath.startsWith(p));
-  /* Etichetta "Offerte in corso!" sopra "Prenota": solo mentre c'è almeno
-     una promo a tempo attiva (src/data/promo.ts), quindi sparisce da sola a
-     promo scaduta. Calcolata dopo il mount (useNow è null sul server): è in
-     posizione assoluta, comparire non sposta nulla. */
+  /* Nell'header non c'è un pulsante di prenotazione: lo sostituisce la barra
+     in basso (booking-bar.tsx, dicembre 2026). Al suo posto resta l'etichetta
+     "Offerte in corso!", solo mentre c'è almeno una promo a tempo attiva
+     (src/data/promo.ts) e dove si prenota un soggiorno di La Mora. Calcolata
+     dopo il mount (useNow è null sul server): è la prima del gruppo a destra,
+     comparire non sposta lingua e menu. */
+  const canBook = !NO_DIRECT_BOOKING_PATHS.some((p) => bareItalianPath.startsWith(p));
   const now = useNow();
-  const showOffersBadge = showBookCta && now !== null && getActivePromos(now).length > 0;
+  const showOffersBadge = canBook && now !== null && getActivePromos(now).length > 0;
   /* Blog (indice e articoli): logo e "Agriturismo La Mora" sempre visibili,
      anche scorrendo; l'header non si nasconde (richiesta del titolare). */
   const onBlog = bareItalianPath.startsWith("/blog/");
@@ -383,6 +390,16 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             >
               <FacebookIcon />
             </a>
+            {/* Da md in su ("computer", richiesta esplicita): su telefono è nel footer. */}
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener"
+              aria-label="Instagram Agriturismo La Mora"
+              className="hidden opacity-75 transition-opacity hover:opacity-100 md:block"
+            >
+              <InstagramIcon />
+            </a>
           </div>
           <div className="flex min-w-0 items-center justify-end gap-4 font-medium uppercase tracking-[0.02em] sm:tracking-[0.04em]">
             <span className="hidden text-cream/60 md:inline">{t("nav", "domande", locale)}</span>
@@ -440,7 +457,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                     className="h-12 w-auto sm:h-[52px]"
                   />
                   {/* Su telefono va su due righe larghe quanto la parola
-                      più lunga (w-min), per lasciare spazio a "Prenota";
+                      più lunga (w-min), per lasciare spazio al menu;
                       sotto i 360px resta il solo logo, che contiene già
                       il nome. */}
                   {onBlog && (
@@ -477,26 +494,17 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           </div>
 
           <div className="flex shrink-0 items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.04em] sm:gap-5">
-            {showBookCta && (
-              <div className="relative">
-                {/* 16px di altezza a 4px dal pulsante (su telefono allineata al suo
-                    bordo destro, per non finire sopra "Menu"): sta nello spazio sopra
-                    "Prenota" in ogni stato dell'header (misurato), senza
-                    toccare la barra in alto né cambiare l'altezza. */}
-                {showOffersBadge && (
-                  <Link
-                    href={withLocale(locale, "/offerte/offerte-in-corso/")}
-                    aria-label={t("nav", "offerteInCorsoAria", locale)}
-                    className="absolute bottom-[calc(100%+4px)] right-0 inline-flex h-4 items-center gap-1.5 whitespace-nowrap rounded-full bg-olive-950/90 px-2 text-[8.5px] font-semibold uppercase leading-none tracking-[0.08em] max-[399px]:gap-1 max-[399px]:px-1.5 max-[399px]:tracking-[0.04em] md:left-1/2 md:right-auto md:-translate-x-1/2 text-cream ring-1 ring-cream/20 transition-colors hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-                  >
-                    <span aria-hidden="true" className="live-dot h-1.5 w-1.5 bg-gold" />
-                    {t("nav", "offerteInCorsoBadge", locale)}
-                  </Link>
-                )}
-                <BookingModalButton className="whitespace-nowrap rounded-[3px] bg-raspberry px-3.5 py-2 text-[10.5px] uppercase tracking-[0.05em] text-cream transition-colors duration-300 hover:bg-[#8a3844] sm:px-4 sm:py-2.5">
-                  {t("booking", "prenotaOra", locale)}
-                </BookingModalButton>
-              </div>
+            {/* Più stretta fra 1280 e 1439px: la nav intera in tedesco lascia
+                poco spazio (misurato). */}
+            {showOffersBadge && (
+              <Link
+                href={withLocale(locale, "/offerte/offerte-in-corso/")}
+                aria-label={t("nav", "offerteInCorsoAria", locale)}
+                className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full bg-olive-950/90 px-3 text-[10px] leading-none text-cream ring-1 min-[1280px]:max-[1439px]:gap-1 min-[1280px]:max-[1439px]:px-2 min-[1280px]:max-[1439px]:text-[9px] min-[1280px]:max-[1439px]:tracking-normal ring-cream/20 transition-colors hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              >
+                <span aria-hidden="true" className="live-dot h-1.5 w-1.5 bg-gold" />
+                {t("nav", "offerteInCorsoBadge", locale)}
+              </Link>
             )}
 
             <div ref={langRef} className="relative hidden md:block">
@@ -540,7 +548,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
               aria-controls="site-menu-panel"
               className="-my-3 flex items-center gap-2 py-3 transition-colors hover:text-gold"
             >
-              {/* Telefoni stretti: solo l'icona, accanto a logo e "Prenota"
+              {/* Telefoni stretti: solo l'icona, accanto a logo ed etichetta
                   non c'è spazio per la parola (che resta per gli screen
                   reader). Sul blog, dove il logo ha accanto il nome, già
                   sotto i 400px. */}

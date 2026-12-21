@@ -33,6 +33,8 @@ export function BookingModalButton({
   onClick,
   sheen = "soft",
   params,
+  submit = false,
+  onActivate,
 }: {
   className?: string;
   children: ReactNode;
@@ -40,16 +42,25 @@ export function BookingModalButton({
   sheen?: keyof typeof SHEEN_CLASS;
   /* Date già scelte in pagina, passate al motore. */
   params?: RoomsWidgetParams;
+  /* Barra di prenotazione: il pulsante non apre subito il motore. Con
+     `submit` decide l'onSubmit del modulo, con `onActivate` la funzione data
+     (il pannello del telefono): prima passa sempre l'avviso sui cookie. */
+  submit?: boolean;
+  onActivate?: () => void;
 }) {
   const id = useId();
+  function openEngine() {
+    onClick?.(); // es. chiudere il popup prima di aprire la prenotazione
+    openRoomsWidget(params);
+  }
+  // Lo script del fornitore apre la modale da ogni elemento con questa classe.
+  const opensEngine = !submit && !onActivate;
   return (
     <button
-      type="button"
-      onClick={() => {
-        onClick?.(); // es. chiudere il popup prima di aprire la prenotazione
-        openRoomsWidget(params);
-      }}
-      className={`rrp-widget-open-modal booking-sheen ${SHEEN_CLASS[sheen]} ${className}`}
+      type={submit ? "submit" : "button"}
+      aria-haspopup={opensEngine ? undefined : "dialog"}
+      onClick={submit ? undefined : (onActivate ?? openEngine)}
+      className={`${opensEngine ? "rrp-widget-open-modal " : ""}booking-sheen ${SHEEN_CLASS[sheen]} ${className}`}
       style={{ "--sheen-delay": sheenDelay(id) } as CSSProperties}
     >
       {children}

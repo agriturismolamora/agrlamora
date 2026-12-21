@@ -38,7 +38,9 @@ export function AvailabilitySection({ locale }: { locale: Locale }) {
           <p className="mt-5 max-w-[460px] text-[15px] leading-[1.8] text-ink-soft">{text.body}</p>
         </Reveal>
         <Reveal delay={80}>
-          <div className="rounded-[6px] border border-ink/10 bg-cream-dim px-5 py-6 sm:px-8 sm:py-8">
+          {/* data-booking-box: da computer la barra di prenotazione compare
+              quando questo riquadro esce dallo schermo, e viceversa. */}
+          <div data-booking-box className="rounded-[6px] border border-ink/10 bg-cream-dim px-5 py-6 data-[away]:opacity-0 sm:px-8 sm:py-8">
             <AvailabilityForm locale={locale} />
             <StayRules locale={locale} className="mt-6 grid grid-cols-2 gap-x-4 border-t border-ink/10 pt-5" />
           </div>
