@@ -134,7 +134,7 @@ export function NewsletterSection({ locale }: { locale: Locale }) {
               </button>
             </div>
 
-            <label className="mt-5 flex items-start justify-center gap-2.5 text-[13px] leading-[1.5] text-ink-soft">
+            <label className="mt-5 flex min-h-11 items-center justify-center gap-2.5 text-[13px] leading-[1.5] text-ink-soft">
               <input
                 type="checkbox"
                 checked={accepted}
@@ -142,7 +142,7 @@ export function NewsletterSection({ locale }: { locale: Locale }) {
                   setAccepted(e.target.checked);
                   if (status === "error") setStatus("idle");
                 }}
-                className="mt-0.5 h-4 w-4 shrink-0 accent-raspberry"
+                className="h-4 w-4 shrink-0 accent-raspberry"
               />
               <span>
                 {t("newsletter", "accetto", locale)}

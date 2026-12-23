@@ -894,7 +894,7 @@ export function TerritorioPageView({ locale }: { locale: Locale }) {
             </h2>
             <Link
               href={withLocale(locale, "/alloggi/")}
-              className="group relative mt-7 inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-gold px-7 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-[#1f180e]"
+              className="group relative mt-7 inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-gold px-7 min-h-11 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-[#1f180e]"
             >
               <HoverFill color="#8f7330" />
               <span className="relative z-10 inline-flex items-center gap-2.5">

@@ -9,7 +9,6 @@ import { BackToTop } from "@/components/back-to-top";
 import { RichiesteModal } from "@/components/richieste-modal";
 import { CookieConsentManager } from "@/components/cookie-consent-manager";
 import { RoomsWidgetScript } from "@/components/rooms-widget-script";
-import { OctorateWidgetScript } from "@/components/octorate-widget-script";
 import { PromoClockProvider } from "@/hooks/use-promo-now";
 import { serverNow } from "@/lib/server-now";
 import type { Locale } from "@/lib/i18n";
@@ -68,14 +67,8 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
             pagina tranne Villa Relax. */}
         <RichiesteModal locale={locale} />
         <CookieConsentManager locale={locale} />
-        {/* Script Octorate/Trivago: invisibile, su ogni pagina (vedi
-            octorate-widget-script.tsx). Indipendente dalla booking bar.
-            DEVE restare PRIMA di RoomsWidgetScript: quello script fa
-            document.write di div#rrpWidgetModal subito dopo di sé, e React
-            tollera nodi estranei solo in CODA al body — un elemento React
-            dopo di lui farebbe fallire l'hydration dell'intera pagina
-            (verificato: "Hydration failed", root ri-renderizzato). */}
-        <OctorateWidgetScript />
+        {/* Script Octorate/Trivago: non più qui, si carica solo all'apertura
+            del motore (lib/octorate.ts). */}
         {/* Widget camere di bed-and-breakfast.it: apre una modale di selezione
             stanze/richiesta disponibilità dai CTA di prenotazione del sito
             (BookingModalButton, vedi booking-modal-button.tsx). Deciso di

@@ -322,7 +322,7 @@ export function AttivitaPageView({ locale }: { locale: Locale }) {
               href="https://wa.me/393934363917?text=Ciao!%20Vorrei%20informazioni%20sul%20noleggio%20e-bike."
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative mt-8 inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-raspberry px-6 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-cream"
+              className="group relative mt-8 inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-raspberry px-6 min-h-11 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-cream"
             >
               <HoverFill color="#8a3844" />
               <span className="relative z-10 inline-flex items-center gap-2.5">
@@ -347,7 +347,7 @@ export function AttivitaPageView({ locale }: { locale: Locale }) {
             <p className="mt-3 text-[13px] uppercase tracking-[0.06em] text-ink-soft">{text.piscinaOrario}</p>
             <Link
               href={withLocale(locale, "/piscina/")}
-              className="group relative mt-8 inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-gold px-6 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-[#1f180e]"
+              className="group relative mt-8 inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-gold px-6 min-h-11 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-[#1f180e]"
             >
               <HoverFill color="#8f7330" />
               <span className="relative z-10 inline-flex items-center gap-2.5">
@@ -430,7 +430,7 @@ export function AttivitaPageView({ locale }: { locale: Locale }) {
             <p className="mt-5 max-w-[440px] text-[15px] leading-[1.85] text-ink-soft">{text.territorioBody}</p>
             <Link
               href={withLocale(locale, "/territorio/")}
-              className="group relative mt-8 inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-terracotta px-6 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-cream"
+              className="group relative mt-8 inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-terracotta px-6 min-h-11 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-cream"
             >
               <HoverFill color="#8f4324" />
               <span className="relative z-10 inline-flex items-center gap-2.5">

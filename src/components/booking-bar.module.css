@@ -229,7 +229,7 @@
   text-wrap: balance;
 }
 .compact .cancellation a {
-  min-height: 28px;
+  min-height: 44px;
 }
 @media (prefers-reduced-motion: reduce) {
   .compact,
@@ -316,16 +316,17 @@
   gap: 10px;
 }
 .body .field {
-  padding: 8px 12px;
+  padding: 8px 12px 0;
 }
 .body .field label {
   font-size: 12px;
   line-height: 16px;
 }
 /* 16px: sotto questa misura Safari su iPhone ingrandisce la pagina al tocco. */
+/* 44px: l'area da toccare sul telefono (era 28: si mancava il campo). */
 .body .field input,
 .body .field select {
-  min-height: 28px;
+  min-height: 44px;
   font-size: 16px;
 }
 .body .ages {

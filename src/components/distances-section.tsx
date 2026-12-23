@@ -60,7 +60,7 @@ export function DistancesSection({ locale }: { locale: Locale }) {
               <Reveal delay={(i % 2) * 60} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 py-5">
                 <div className="min-w-0">
                   <p className="font-display text-[20px] leading-tight text-ink">{place.name[locale]}</p>
-                  <p className="mt-1 text-[13px] tabular-nums text-ink-soft">
+                  <p className="mt-1 text-[13px] lining-nums tabular-nums text-ink-soft">
                     <strong className="font-semibold text-ink">{formatKm(place, locale)} km</strong>
                     {" · "}
                     {place.minutes} min {text.byCar}

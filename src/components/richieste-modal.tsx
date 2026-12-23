@@ -414,7 +414,7 @@ function Field({ label, children, className }: { label: string; children: ReactN
   );
 }
 
-const CONTROL_CLASS = "w-full bg-transparent text-[15px] text-ink outline-none [color-scheme:light]";
+const CONTROL_CLASS = "w-full bg-transparent text-[16px] text-ink outline-none [color-scheme:light]";
 
 /* Riga "stepper" in stile Booking.com: etichetta a sinistra, − valore +
    a destra. Il valore è anche annunciato dagli screen reader (aria-live). */
@@ -432,7 +432,7 @@ function Stepper({
   onChange: (v: number) => void;
 }) {
   const btn =
-    "flex h-9 w-9 items-center justify-center rounded-full border border-ink/25 text-[18px] leading-none text-ink transition-colors hover:border-raspberry hover:text-raspberry disabled:cursor-not-allowed disabled:opacity-30";
+    "flex h-11 w-11 items-center justify-center rounded-full border border-ink/25 text-[18px] leading-none text-ink transition-colors hover:border-raspberry hover:text-raspberry disabled:cursor-not-allowed disabled:opacity-30";
   return (
     <div className="flex items-center justify-between py-2.5">
       <span className="text-[14px] text-ink">{label}</span>
@@ -440,7 +440,7 @@ function Stepper({
         <button type="button" className={btn} aria-label={`− ${label}`} disabled={value <= min} onClick={() => onChange(value - 1)}>
           −
         </button>
-        <span className="w-5 text-center text-[15px] font-medium tabular-nums text-ink" aria-live="polite">
+        <span className="w-5 text-center text-[15px] font-medium lining-nums tabular-nums text-ink" aria-live="polite">
           {value}
         </span>
         <button type="button" className={btn} aria-label={`+ ${label}`} disabled={value >= max} onClick={() => onChange(value + 1)}>
@@ -922,7 +922,7 @@ function RequestForm({ locale, titleId }: { locale: Locale; titleId: string }) {
                   required
                   value={age}
                   onChange={(e) => setChildAges((ages) => ages.map((a, j) => (j === i ? e.target.value : a)))}
-                  className="w-full rounded-[3px] border border-ink/15 bg-white px-2 py-1.5 text-[15px] text-ink outline-none focus:border-ink/40"
+                  className="w-full rounded-[3px] border border-ink/15 bg-white px-2 py-1.5 text-[16px] text-ink outline-none focus:border-ink/40"
                 >
                   <option value="" disabled>
                     —
@@ -952,7 +952,7 @@ function RequestForm({ locale, titleId }: { locale: Locale; titleId: string }) {
       </label>
 
       <div className="rounded-[3px] border border-ink/10 bg-white px-4 py-3">
-        <label className="flex items-center gap-2.5 text-[14px] text-ink">
+        <label className="flex min-h-11 items-center gap-2.5 text-[14px] text-ink">
           <input type="checkbox" checked={pets} onChange={(e) => setPets(e.target.checked)} className="h-4 w-4 accent-raspberry" />
           {text.animali}
         </label>
@@ -965,7 +965,7 @@ function RequestForm({ locale, titleId }: { locale: Locale; titleId: string }) {
                 {text.taglia}
                 <span aria-hidden="true"> *</span>
               </span>
-              <select required value={petSize} onChange={(e) => setPetSize(e.target.value)} className="w-full rounded-[3px] border border-ink/15 bg-white px-2 py-1.5 text-[15px] text-ink outline-none focus:border-ink/40">
+              <select required value={petSize} onChange={(e) => setPetSize(e.target.value)} className="w-full rounded-[3px] border border-ink/15 bg-white px-2 py-1.5 text-[16px] text-ink outline-none focus:border-ink/40">
                 <option value="" disabled>
                   —
                 </option>
@@ -981,7 +981,7 @@ function RequestForm({ locale, titleId }: { locale: Locale; titleId: string }) {
                 {text.tipo}
                 <span aria-hidden="true"> *</span>
               </span>
-              <select required value={petType} onChange={(e) => setPetType(e.target.value)} className="w-full rounded-[3px] border border-ink/15 bg-white px-2 py-1.5 text-[15px] text-ink outline-none focus:border-ink/40">
+              <select required value={petType} onChange={(e) => setPetType(e.target.value)} className="w-full rounded-[3px] border border-ink/15 bg-white px-2 py-1.5 text-[16px] text-ink outline-none focus:border-ink/40">
                 <option value="" disabled>
                   —
                 </option>
@@ -1000,11 +1000,11 @@ function RequestForm({ locale, titleId }: { locale: Locale; titleId: string }) {
           subito: serve a Paolo per organizzarsi. Noleggio e-bike col listino
           ufficiale; la durata è obbligatoria solo se si sceglie l'e-bike. */}
       <div className="space-y-3 rounded-[3px] border border-ink/10 bg-white px-4 py-3">
-        <label className="flex items-center gap-2.5 text-[14px] text-ink">
+        <label className="flex min-h-11 items-center gap-2.5 text-[14px] text-ink">
           <input type="checkbox" checked={evCharger} onChange={(e) => setEvCharger(e.target.checked)} className="h-4 w-4 accent-raspberry" />
           {text.colonnina}
         </label>
-        <label className="flex items-center gap-2.5 text-[14px] text-ink">
+        <label className="flex min-h-11 items-center gap-2.5 text-[14px] text-ink">
           <input type="checkbox" checked={ebike} onChange={(e) => setEbike(e.target.checked)} className="h-4 w-4 accent-raspberry" />
           {text.ebike}
         </label>
@@ -1014,7 +1014,7 @@ function RequestForm({ locale, titleId }: { locale: Locale; titleId: string }) {
               {text.ebikeDurata}
               <span aria-hidden="true"> *</span>
             </span>
-            <select required value={ebikeOption} onChange={(e) => setEbikeOption(e.target.value)} className="w-full rounded-[3px] border border-ink/15 bg-white px-2 py-1.5 text-[15px] text-ink outline-none focus:border-ink/40">
+            <select required value={ebikeOption} onChange={(e) => setEbikeOption(e.target.value)} className="w-full rounded-[3px] border border-ink/15 bg-white px-2 py-1.5 text-[16px] text-ink outline-none focus:border-ink/40">
               <option value="" disabled>
                 —
               </option>
@@ -1139,7 +1139,7 @@ export function RichiesteModal({ locale }: { locale: Locale }) {
             type="button"
             onClick={() => setOpen(false)}
             aria-label={t("nav", "chiudi", locale)}
-            className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-ink transition-colors hover:bg-ink/5"
+            className="absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-ink/5"
           >
             <CloseIcon />
           </button>

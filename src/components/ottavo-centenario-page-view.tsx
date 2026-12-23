@@ -154,7 +154,7 @@ export function OttavoCentenarioPageView({ locale }: { locale: Locale }) {
               <p className="mx-auto mt-3 max-w-[420px] text-[13px] leading-[1.7] text-ink-soft">{text.promoBody}</p>
               {/* Apre il modale di prenotazione di bed-and-breakfast.it come
                   il resto del sito (BookingModalButton). */}
-              <BookingModalButton sheen="strong" className="group relative mt-6 inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-gold px-6 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-[#1f180e]">
+              <BookingModalButton sheen="strong" className="group relative mt-6 inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-gold px-6 min-h-11 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-[#1f180e]">
                 <HoverFill color="#8f7330" />
                 <span className="relative z-10 inline-flex items-center gap-2.5">
                   {text.promoCta}

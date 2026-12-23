@@ -132,7 +132,7 @@ export function SustainabilitySection({ locale }: { locale: Locale }) {
             <p className="mt-2.5 text-[14px] leading-[1.7] text-ink-soft">{text.ebikeBody}</p>
             <Link
               href={withLocale(locale, ATTIVITA_HREF)}
-              className="mt-3 inline-block text-[10.5px] font-semibold uppercase tracking-[0.06em] text-raspberry underline decoration-raspberry/40 underline-offset-4 hover:decoration-raspberry"
+              className="tap-area mt-3 inline-block text-[10.5px] font-semibold uppercase tracking-[0.06em] text-raspberry underline decoration-raspberry/40 underline-offset-4 hover:decoration-raspberry"
             >
               {text.ebikeCta} →
             </Link>

@@ -1,6 +1,7 @@
 import { WatermarkedImage } from "@/components/watermarked-image";
 import Link from "next/link";
 import { Reveal } from "@/components/scroll-reveal";
+import { POOL, poolSeason, poolSize, timeRange } from "@/data/la-mora-facts";
 import { HoverFill } from "@/components/hover-fill";
 import { HydromassageVideo } from "@/components/hydromassage-video";
 import type { Locale } from "@/lib/i18n";
@@ -77,9 +78,9 @@ const TEXT: Record<
     intro: "6×12 metri, aperta dal 1° maggio al 28 settembre dalle 9:00 alle 19:00: la piscina è il centro delle giornate a La Mora, circondata da sedie all'ombra per chi preferisce guardare invece di nuotare. Accanto, un'area giochi per i più piccoli e un campo da calcetto in erba naturale — trovi tutte le altre attività della struttura nella pagina",
     attivitaLink: "Attività",
     facts: [
-      { label: "Dimensioni", value: "6 × 12 metri" },
-      { label: "Apertura", value: "1 maggio – 28 settembre" },
-      { label: "Orario", value: "09:00 – 19:00" },
+      { label: "Dimensioni", value: poolSize("it") },
+      { label: "Apertura", value: poolSeason("it") },
+      { label: "Orario", value: timeRange(POOL.hours, "it") },
       { label: "Accesso", value: "Riservato agli ospiti" },
     ],
     fontanaLabel: "Fontana idromassaggio",
@@ -110,9 +111,9 @@ const TEXT: Record<
     intro: "6×12 metres, open from May 1st to September 28th, 9am to 7pm: the pool is the centre of daily life at La Mora, surrounded by shaded chairs for those who'd rather watch than swim. Alongside, a play area for younger guests and a natural-grass five-a-side pitch — you'll find all the property's other activities on the",
     attivitaLink: "Activities",
     facts: [
-      { label: "Size", value: "6 × 12 metres" },
-      { label: "Open", value: "May 1st – September 28th" },
-      { label: "Hours", value: "09:00 – 19:00" },
+      { label: "Size", value: poolSize("en") },
+      { label: "Open", value: poolSeason("en") },
+      { label: "Hours", value: timeRange(POOL.hours, "en") },
       { label: "Access", value: "Guests only" },
     ],
     fontanaLabel: "Hydromassage fountain",
@@ -143,9 +144,9 @@ const TEXT: Record<
     intro: "6×12 mètres, ouverte du 1er mai au 28 septembre de 9h à 19h : la piscine est le centre des journées à La Mora, entourée de chaises à l'ombre pour ceux qui préfèrent regarder plutôt que nager. À côté, une aire de jeux pour les plus petits et un terrain de foot à cinq en gazon naturel — retrouvez toutes les autres activités de la structure sur la page",
     attivitaLink: "Activités",
     facts: [
-      { label: "Dimensions", value: "6 × 12 mètres" },
-      { label: "Ouverture", value: "1er mai – 28 septembre" },
-      { label: "Horaires", value: "09h00 – 19h00" },
+      { label: "Dimensions", value: poolSize("fr") },
+      { label: "Ouverture", value: poolSeason("fr") },
+      { label: "Horaires", value: timeRange(POOL.hours, "fr") },
       { label: "Accès", value: "Réservé aux hôtes" },
     ],
     fontanaLabel: "Fontaine hydromassante",
@@ -176,9 +177,9 @@ const TEXT: Record<
     intro: "6×12 Meter, geöffnet vom 1. Mai bis 28. September, 9 bis 19 Uhr: der Pool ist der Mittelpunkt der Tage bei La Mora, umgeben von schattigen Stühlen für alle, die lieber zusehen als schwimmen. Daneben ein Spielbereich für die Kleinen und ein Fünf-gegen-fünf-Feld aus Naturrasen — alle weiteren Aktivitäten der Unterkunft finden Sie auf der Seite",
     attivitaLink: "Aktivitäten",
     facts: [
-      { label: "Größe", value: "6 × 12 Meter" },
-      { label: "Geöffnet", value: "1. Mai – 28. September" },
-      { label: "Öffnungszeiten", value: "09:00 – 19:00" },
+      { label: "Größe", value: poolSize("de") },
+      { label: "Geöffnet", value: poolSeason("de") },
+      { label: "Öffnungszeiten", value: timeRange(POOL.hours, "de") },
       { label: "Zugang", value: "Nur für Gäste" },
     ],
     fontanaLabel: "Hydromassage-Brunnen",
@@ -361,7 +362,7 @@ export function PiscinaPageView({ locale }: { locale: Locale }) {
             </h2>
             <Link
               href={withLocale(locale, "/alloggi/")}
-              className="group relative mt-7 inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-gold px-7 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-[#1f180e]"
+              className="group relative mt-7 inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-gold px-7 min-h-11 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-[#1f180e]"
             >
               <HoverFill color="#8f7330" />
               <span className="relative z-10 inline-flex items-center gap-2.5">

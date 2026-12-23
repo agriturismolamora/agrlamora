@@ -103,6 +103,26 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
   overflow-x: clip;
+  /* Cifre allineate ovunque: Cormorant Garamond (font-display) ha di serie le
+     cifre "da testo", con l'1 basso che in "1 maggio" sembrava una ı. Le
+     classi tabular-nums di Tailwind azzerano questa scelta: dove servono
+     colonne si scrive "lining-nums tabular-nums". */
+  font-variant-numeric: lining-nums;
+}
+
+/* Area toccabile di almeno 44 × 44 px senza cambiare l'impaginazione: un
+   ::after invisibile, centrato, che si allarga solo dove l'elemento è più
+   piccolo. Per link e pulsanti piccoli in posizione normale (mai su elementi
+   absolute/fixed: position: relative li sposterebbe). Dove due righe sono
+   vicine le aree si toccano, non si sovrappongono al testo dell'altra. */
+.tap-area {
+  position: relative;
+}
+.tap-area::after {
+  content: "";
+  position: absolute;
+  inset-block: min(0px, calc((100% - 44px) / 2));
+  inset-inline: min(0px, calc((100% - 44px) / 2));
 }
 
 .skip-link {

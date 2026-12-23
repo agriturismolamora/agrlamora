@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { WatermarkedImage } from "@/components/watermarked-image";
 import Link from "next/link";
+import { BREAKFAST, euro, timeRange } from "@/data/la-mora-facts";
 import { Reveal } from "@/components/scroll-reveal";
 import { HoverFill } from "@/components/hover-fill";
 import { FaqAccordion, type FaqItem } from "@/components/faq-accordion";
@@ -138,10 +139,10 @@ const TEXT: Record<
     doveHeading: "Nella sala comune, con calma, prima di uscire.",
     doveBody: "Si serve ogni mattina dalle 8:00 alle 9:30 nella sala comune della struttura — comoda anche per chi deve partire verso Assisi, l'aeroporto di Perugia o la giornata in campagna.",
     facts: [
-      { value: "08:00–09:30", label: "Orario", detail: "Ogni mattina, nella sala comune della struttura." },
-      { value: "5€", label: "Colazione dolce", detail: "A persona, al giorno." },
-      { value: "+10€", label: "Supplemento salata", detail: "A persona, per chi vuole un pasto più sostanzioso." },
-      { value: "+5€", label: "Senza glutine", detail: "Supplemento a persona — colazione dolce senza glutine: 10€ totali." },
+      { value: timeRange(BREAKFAST.hours, "it", "–"), label: "Orario", detail: "Ogni mattina, nella sala comune della struttura." },
+      { value: euro(BREAKFAST.sweetPerPerson, "it"), label: "Colazione dolce", detail: "A persona, al giorno." },
+      { value: euro(BREAKFAST.savourySupplement, "it", true), label: "Supplemento salata", detail: "A persona, per chi vuole un pasto più sostanzioso." },
+      { value: euro(BREAKFAST.glutenFreeSupplement, "it", true), label: "Senza glutine", detail: "Supplemento a persona — colazione dolce senza glutine: 10€ totali." },
     ],
     factsNote: "L'offerta varia in base alla stagionalità e ai prodotti disponibili in azienda.",
     promoLabel: "Ottavo Centenario",
@@ -166,10 +167,10 @@ const TEXT: Record<
     doveHeading: "In the common room, unhurried, before heading out.",
     doveBody: "Served every morning from 8am to 9:30am in the property's common room — convenient for those heading towards Assisi, Perugia airport, or a day in the countryside.",
     facts: [
-      { value: "08:00–09:30", label: "Hours", detail: "Every morning, in the property's common room." },
-      { value: "€5", label: "Sweet breakfast", detail: "Per person, per day." },
-      { value: "+€10", label: "Savoury supplement", detail: "Per person, for those wanting something more substantial." },
-      { value: "+€5", label: "Gluten-free", detail: "Supplement per person — gluten-free sweet breakfast: €10 total." },
+      { value: timeRange(BREAKFAST.hours, "en", "–"), label: "Hours", detail: "Every morning, in the property's common room." },
+      { value: euro(BREAKFAST.sweetPerPerson, "en"), label: "Sweet breakfast", detail: "Per person, per day." },
+      { value: euro(BREAKFAST.savourySupplement, "en", true), label: "Savoury supplement", detail: "Per person, for those wanting something more substantial." },
+      { value: euro(BREAKFAST.glutenFreeSupplement, "en", true), label: "Gluten-free", detail: "Supplement per person — gluten-free sweet breakfast: €10 total." },
     ],
     factsNote: "The offering varies based on seasonality and what's available on the farm.",
     promoLabel: "8th Centenary",
@@ -194,10 +195,10 @@ const TEXT: Record<
     doveHeading: "Dans la salle commune, tranquillement, avant de sortir.",
     doveBody: "Servi chaque matin de 8h à 9h30 dans la salle commune de la structure — pratique aussi pour ceux qui doivent partir vers Assise, l'aéroport de Pérouse ou une journée à la campagne.",
     facts: [
-      { value: "08h00–09h30", label: "Horaires", detail: "Chaque matin, dans la salle commune de la structure." },
-      { value: "5€", label: "Petit-déjeuner sucré", detail: "Par personne et par jour." },
-      { value: "+10€", label: "Supplément salé", detail: "Par personne, pour un repas plus consistant." },
-      { value: "+5€", label: "Sans gluten", detail: "Supplément par personne — petit-déjeuner sucré sans gluten : 10€ au total." },
+      { value: timeRange(BREAKFAST.hours, "fr", "–"), label: "Horaires", detail: "Chaque matin, dans la salle commune de la structure." },
+      { value: euro(BREAKFAST.sweetPerPerson, "fr"), label: "Petit-déjeuner sucré", detail: "Par personne et par jour." },
+      { value: euro(BREAKFAST.savourySupplement, "fr", true), label: "Supplément salé", detail: "Par personne, pour un repas plus consistant." },
+      { value: euro(BREAKFAST.glutenFreeSupplement, "fr", true), label: "Sans gluten", detail: "Supplément par personne — petit-déjeuner sucré sans gluten : 10€ au total." },
     ],
     factsNote: "L'offre varie selon la saisonnalité et les produits disponibles dans l'exploitation.",
     promoLabel: "8e Centenaire",
@@ -222,10 +223,10 @@ const TEXT: Record<
     doveHeading: "Im Gemeinschaftsraum, in Ruhe, bevor es losgeht.",
     doveBody: "Serviert wird jeden Morgen von 8 bis 9:30 Uhr im Gemeinschaftsraum der Unterkunft — praktisch auch für alle, die Richtung Assisi, zum Flughafen Perugia oder zu einem Tag auf dem Land aufbrechen.",
     facts: [
-      { value: "08:00–09:30", label: "Öffnungszeiten", detail: "Jeden Morgen, im Gemeinschaftsraum der Unterkunft." },
-      { value: "5€", label: "Süßes Frühstück", detail: "Pro Person und Tag." },
-      { value: "+10€", label: "Herzhafter Zuschlag", detail: "Pro Person, für alle, die etwas Herzhafteres möchten." },
-      { value: "+5€", label: "Glutenfrei", detail: "Aufpreis pro Person — glutenfreies süßes Frühstück: 10€ insgesamt." },
+      { value: timeRange(BREAKFAST.hours, "de", "–"), label: "Öffnungszeiten", detail: "Jeden Morgen, im Gemeinschaftsraum der Unterkunft." },
+      { value: euro(BREAKFAST.sweetPerPerson, "de"), label: "Süßes Frühstück", detail: "Pro Person und Tag." },
+      { value: euro(BREAKFAST.savourySupplement, "de", true), label: "Herzhafter Zuschlag", detail: "Pro Person, für alle, die etwas Herzhafteres möchten." },
+      { value: euro(BREAKFAST.glutenFreeSupplement, "de", true), label: "Glutenfrei", detail: "Aufpreis pro Person — glutenfreies süßes Frühstück: 10€ insgesamt." },
     ],
     factsNote: "Das Angebot variiert je nach Saison und den auf dem Hof verfügbaren Produkten.",
     promoLabel: "800. Todestag",
@@ -396,7 +397,7 @@ export function ColazionePageView({ locale }: { locale: Locale }) {
             </p>
             <Link
               href={withLocale(locale, "/ottavo-centenario-san-francesco/")}
-              className="group relative mt-8 inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-raspberry px-6 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-cream"
+              className="group relative mt-8 inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-raspberry px-6 min-h-11 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-cream"
             >
               <HoverFill color="#8a3844" />
               <span className="relative z-10 inline-flex items-center gap-2.5">
@@ -429,7 +430,7 @@ export function ColazionePageView({ locale }: { locale: Locale }) {
             </p>
             <Link
               href={withLocale(locale, "/territorio/")}
-              className="group relative mt-7 inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-gold px-7 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-[#1f180e]"
+              className="group relative mt-7 inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-gold px-7 min-h-11 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-[#1f180e]"
             >
               <HoverFill color="#8f7330" />
               <span className="relative z-10 inline-flex items-center gap-2.5">

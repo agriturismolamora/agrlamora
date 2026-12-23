@@ -6,13 +6,11 @@ import type { Locale } from "@/lib/i18n";
 /* FAQ della home: risposte brevi su piscina, animali, colazione, ricarica
    EV, distanze e prenotazione diretta (src/data/home-faq.ts), le stesse
    della FAQPage nel JSON-LD della home. Stesso impianto delle FAQ di Chi
-   siamo. data-snap-exempt: con le risposte aperte la sezione può superare
-   lo schermo, e lo snap a sezioni (section-snap-scroll.tsx) non deve
-   riportare in cima mentre la si legge. */
+   siamo. */
 export function HomeFaq({ locale }: { locale: Locale }) {
   const faq = HOME_FAQ[locale];
   return (
-    <section id="section-faq" aria-labelledby="faq-heading" data-snap-exempt="true" className="bg-cream-dim py-20 sm:py-28">
+    <section id="section-faq" aria-labelledby="faq-heading" className="bg-cream-dim py-20 sm:py-28">
       <div className="mx-auto max-w-[1000px] px-6 sm:px-10">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[280px_1fr] lg:gap-16">
           <Reveal>

@@ -1,5 +1,7 @@
 "use client";
 
+import { loadOctorate } from "@/lib/octorate";
+
 /* Il modale camere (rrp-widget-open-modal, vedi rooms-widget-script.tsx)
    punta sempre allo STESSO iframe, con l'URL fissato una volta sola quando
    lo script del fornitore lo costruisce via document.write al
@@ -63,6 +65,8 @@ function manageFocus(modal: HTMLElement) {
 }
 
 export function openRoomsWidget(params?: RoomsWidgetParams) {
+  // Octorate solo da qui: dopo l'avviso sui cookie (vedi lib/octorate.ts).
+  loadOctorate();
   const modal = document.getElementById("rrpWidgetModal");
   const iframe = modal?.querySelector<HTMLIFrameElement>(".rrp-widget-iframe-form-camere");
 

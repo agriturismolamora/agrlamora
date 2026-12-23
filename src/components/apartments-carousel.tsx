@@ -450,7 +450,7 @@ function StatsRow({ apt, locale }: { apt: Apartment; locale: Locale }) {
       {items.map(({ Icon, value, unit }, i) => (
         <span key={i} className="flex items-center gap-1">
           <Icon />
-          <span className="text-[11px] font-medium tabular-nums">
+          <span className="text-[11px] font-medium lining-nums tabular-nums">
             {value}
             {unit && <span className="sr-only"> {unit}</span>}
             {i < items.length - 1 && <span className="sr-only">, </span>}
@@ -786,7 +786,7 @@ function DesktopCarousel({ reducedMotion, locale }: { reducedMotion: boolean; lo
           <div className="flex flex-col items-center gap-3">
             <Link
               href={withLocale(locale, "/alloggi/")}
-              className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-gold px-6 py-3.5 text-[10px] font-semibold uppercase tracking-[0.05em] text-[#0b0f1e]"
+              className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-gold px-6 min-h-11 py-3.5 text-[10px] font-semibold uppercase tracking-[0.05em] text-[#0b0f1e]"
             >
               <HoverFill color="#8f7330" />
               <span className="relative z-10 inline-flex items-center gap-2.5">
@@ -1018,7 +1018,7 @@ function MobileCarousel({ reducedMotion, locale }: { reducedMotion: boolean; loc
       >
         <Link
           href={withLocale(locale, "/alloggi/")}
-          className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-gold px-6 py-3.5 text-[10px] font-semibold uppercase tracking-[0.05em] text-[#0b0f1e]"
+          className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-gold px-6 min-h-11 py-3.5 text-[10px] font-semibold uppercase tracking-[0.05em] text-[#0b0f1e]"
         >
           <HoverFill color="#8f7330" />
           <span className="relative z-10 inline-flex items-center gap-2.5">
@@ -1072,7 +1072,7 @@ function StaticGrid({ locale }: { locale: Locale }) {
       <div className="relative z-[2] mt-12 flex flex-col items-center gap-3">
         <Link
           href={withLocale(locale, "/alloggi/")}
-          className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-gold px-6 py-3.5 text-[10px] font-semibold uppercase tracking-[0.05em] text-[#0b0f1e]"
+          className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-gold px-6 min-h-11 py-3.5 text-[10px] font-semibold uppercase tracking-[0.05em] text-[#0b0f1e]"
         >
           <HoverFill color="#8f7330" />
           <span className="relative z-10 inline-flex items-center gap-2.5">
@@ -1111,7 +1111,6 @@ export function ApartmentsCarousel({ locale }: { locale: Locale }) {
     <section
       id="section-apartments"
       aria-labelledby="apartments-heading"
-      data-snap-exempt="true"
       // max-md:mt-7: piccolo respiro (sfondo crema della pagina) tra le
       // sezioni a tutta larghezza in apertura della home, solo su mobile.
       className="relative bg-midnight max-md:mt-7"

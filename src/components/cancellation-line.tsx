@@ -26,7 +26,7 @@ export function CancellationLine({
       <Link
         href={`${withLocale(locale, "/termini-e-condizioni/")}#${TERMS_BOOKING_ANCHOR}`}
         onClick={onNavigate}
-        className={`inline-flex min-h-[26px] items-center transition-colors ${tone === "light" ? "text-cream/85 hover:text-cream" : "text-ink-soft hover:text-ink"}`}
+        className={`inline-flex min-h-11 items-center transition-colors ${tone === "light" ? "text-cream/85 hover:text-cream" : "text-ink-soft hover:text-ink"}`}
       >
         <span className="[text-wrap:balance]">
           {text.cancellation} · <span className="underline underline-offset-[3px]">{text.terms}</span>

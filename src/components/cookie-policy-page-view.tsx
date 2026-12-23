@@ -217,7 +217,7 @@ export function CookiePolicyPageView({ locale }: { locale: Locale }) {
           <button
             type="button"
             onClick={openCookiePreferences}
-            className="rounded-[4px] border border-ink/25 px-6 py-3.5 font-sans text-[11px] font-semibold uppercase tracking-[0.05em] text-ink transition-colors hover:border-ink/50"
+            className="rounded-[4px] border border-ink/25 px-6 min-h-11 py-3.5 font-sans text-[11px] font-semibold uppercase tracking-[0.05em] text-ink transition-colors hover:border-ink/50"
           >
             {consentText.footerLink}
           </button>

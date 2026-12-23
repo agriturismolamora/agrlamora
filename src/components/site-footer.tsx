@@ -114,10 +114,10 @@ const ArrowUpIcon = () => (
 );
 
 const HEADING = "text-[10px] font-semibold uppercase tracking-[0.2em] text-cream/60";
-const SOCIAL = "flex h-9 w-9 items-center justify-center rounded-full border border-cream/20 text-cream/80 transition-colors hover:border-gold hover:text-gold";
-const NAV_LINK_BASE = "font-sans text-[11px] font-semibold text-cream/75 transition-colors hover:text-cream";
+const SOCIAL = "flex h-11 w-11 items-center justify-center rounded-full border border-cream/20 text-cream/80 transition-colors hover:border-gold hover:text-gold";
+const NAV_LINK_BASE = "inline-flex items-center max-lg:min-h-11 max-lg:min-w-11 font-sans text-[11px] font-semibold text-cream/75 transition-colors hover:text-cream";
 const NAV_LINK = `${NAV_LINK_BASE} uppercase tracking-[0.05em]`;
-const CONTACT = "flex items-start gap-3 text-cream/80 transition-colors hover:text-cream";
+const CONTACT = "flex items-start max-lg:min-h-11 max-lg:items-center gap-3 text-cream/80 transition-colors hover:text-cream";
 
 /* Footer scuro (continua l'olive-950 del pannello mappa sopra). Riordinato
    su richiesta del titolare ("caotico, tutto sembra messo sparso"): tre
@@ -175,7 +175,7 @@ export function SiteFooter({ locale, buildYear }: { locale: Locale; buildYear: n
           {/* Menu */}
           <nav aria-label={t("footer", "linkUtili", locale)}>
             <p className={HEADING}>{t("footer", "linkUtili", locale)}</p>
-            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3.5">
+            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3.5 max-lg:gap-y-0">
               {nav.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className={NAV_LINK}>
@@ -205,7 +205,7 @@ export function SiteFooter({ locale, buildYear }: { locale: Locale; buildYear: n
           {/* Contatti */}
           <div>
             <p className={HEADING}>{t("nav", "contatti", locale)}</p>
-            <address className="mt-4 space-y-3 text-[13px] not-italic leading-[1.5]">
+            <address className="mt-4 space-y-3 max-lg:space-y-0 text-[13px] not-italic leading-[1.5]">
               <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className={CONTACT}>
                 <span className="mt-0.5 shrink-0 text-cream/45"><PinIcon /></span>
                 <span>{ADDRESS}</span>
@@ -237,17 +237,17 @@ export function SiteFooter({ locale, buildYear }: { locale: Locale; buildYear: n
             AZ. AGR. LA MORA DI MAZZOLI GIUSEPPINA E PAOLO SOC. SEMP. AGRICOLA — P.IVA 03900200548 — CIN IT054001B501006646
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5">
-            <Link href={withLocale(locale, "/privacy/")} className="hover:text-cream/80">
+            <Link href={withLocale(locale, "/privacy/")} className="tap-area hover:text-cream/80">
               {t("footer", "privacy", locale)}
             </Link>
-            <Link href={withLocale(locale, "/cookie-policy/")} className="hover:text-cream/80">
+            <Link href={withLocale(locale, "/cookie-policy/")} className="tap-area hover:text-cream/80">
               {t("footer", "cookie", locale)}
             </Link>
-            <button type="button" onClick={openCookiePreferences} className="underline decoration-cream/30 underline-offset-4 hover:text-cream/80">
+            <button type="button" onClick={openCookiePreferences} className="tap-area underline decoration-cream/30 underline-offset-4 hover:text-cream/80">
               {consentText.footerLink}
             </button>
             <span>© {year} Agriturismo La Mora</span>
-            <button type="button" onClick={scrollToTop} className="inline-flex items-center gap-1.5 text-cream/70 transition-colors hover:text-cream">
+            <button type="button" onClick={scrollToTop} className="tap-area inline-flex items-center gap-1.5 text-cream/70 transition-colors hover:text-cream">
               <ArrowUpIcon />
               {t("common", "tornaSu", locale)}
             </button>

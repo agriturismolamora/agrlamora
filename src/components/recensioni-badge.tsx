@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { ExternalContentGate } from "@/components/external-content-gate";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { CONSENT_TEXT } from "@/data/consent-text";
 import { openCookiePreferences } from "@/lib/consent";
 import { bbitRecensioniBadgeId } from "@/lib/bbit-widget-urls";
-import type { Locale } from "@/lib/i18n";
+import { withLocale, type Locale } from "@/lib/i18n";
 
 const REVIEWS_SCRIPT_SRC = "https://d117yjdt0789wg.cloudfront.net/CDN-widget/grunt/wdg-reviews.min.js";
 
@@ -15,11 +15,27 @@ declare global {
   }
 }
 
-const TEXT: Record<Locale, string> = {
-  it: "Recensioni verificate",
-  en: "Verified reviews",
-  fr: "Avis vérifiés",
-  de: "Verifizierte Bewertungen",
+const TEXT: Record<Locale, { label: string; show: string; notice: string }> = {
+  it: {
+    label: "Recensioni verificate",
+    show: "Mostra i punteggi",
+    notice: "I punteggi arrivano da bed-and-breakfast.it: quando li apri, il loro servizio riceve il tuo indirizzo IP e può usare cookie, secondo la sua informativa.",
+  },
+  en: {
+    label: "Verified reviews",
+    show: "Show the scores",
+    notice: "The scores come from bed-and-breakfast.it: when you open them, their service receives your IP address and may use cookies, under its privacy policy.",
+  },
+  fr: {
+    label: "Avis vérifiés",
+    show: "Afficher les notes",
+    notice: "Les notes viennent de bed-and-breakfast.it : quand vous les ouvrez, leur service reçoit votre adresse IP et peut utiliser des cookies, selon sa politique de confidentialité.",
+  },
+  de: {
+    label: "Verifizierte Bewertungen",
+    show: "Bewertungen anzeigen",
+    notice: "Die Bewertungen kommen von bed-and-breakfast.it: Wenn Sie sie öffnen, erhält deren Dienst Ihre IP-Adresse und kann gemäß seiner Datenschutzerklärung Cookies verwenden.",
+  },
 };
 
 /* Sotto i 1024px le tre schede (Bed-and-breakfast.it, Google, TripAdvisor)
@@ -114,14 +130,12 @@ function RecensioniBadgeWidget({ locale }: { locale: Locale }) {
    NON mascherato. È un badge di fiducia multi-piattaforma — senza i loghi
    perderebbe il senso (un punteggio senza dire da dove viene).
 
-   Si carica da solo ad ogni visita della pagina e la sua chiamata
-   wdgInit() interroga api.bed-and-breakfast.it direttamente dal browser
-   del visitatore (non dal nostro server, a differenza delle recensioni
-   Google): resta quindi dietro al consenso "Funzionali" (ExternalContentGate),
-   stesso trattamento dei widget offerte/last minute.
-   Senza consenso, nel footer scuro il riquadro standard del gate sarebbe
-   fuori scala su ogni pagina: al suo posto un link compatto sulla stessa
-   riga dell'etichetta, che apre le preferenze cookie.
+   Si carica SOLO dopo un clic (dicembre 2026): la sua chiamata wdgInit()
+   interroga api.bed-and-breakfast.it e due CDN cloudfront.net direttamente
+   dal browser del visitatore. Prima del clic, al suo posto, un riquadro
+   statico con l'avviso e un pulsante, come per il calendario: nessuna
+   richiesta a terzi. Il clic vale per questa visita (stato solo in memoria,
+   nessuno storage) e non scrive né cambia le scelte del banner (consent.ts).
 
    Da lg in su etichetta a sinistra e schede a destra; sotto, etichetta
    sopra e schede in una riga scorrevole col dito (vedi ROW_LAYOUT_CSS). Il
@@ -129,27 +143,38 @@ function RecensioniBadgeWidget({ locale }: { locale: Locale }) {
    le schede scorrono da bordo a bordo; scroll-px riallinea l'aggancio
    (snap) al margine del footer invece che al bordo dello schermo. */
 export function RecensioniBadge({ locale }: { locale: Locale }) {
+  const text = TEXT[locale];
   const consentText = CONSENT_TEXT[locale];
+  const [open, setOpen] = useState(false);
+  const link = "underline decoration-cream/30 underline-offset-4 transition-colors hover:text-cream";
   return (
     <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
-      <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-cream/60">{TEXT[locale]}</span>
-      <div className="-mx-6 snap-x snap-mandatory scroll-px-6 overflow-x-auto px-6 [scrollbar-width:none] sm:-mx-10 sm:scroll-px-10 sm:px-10 lg:mx-0 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
-      <ExternalContentGate
-        locale={locale}
-        category="functional"
-        fallback={
+      <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-cream/60">{text.label}</span>
+      {open ? (
+        <div className="-mx-6 snap-x snap-mandatory scroll-px-6 overflow-x-auto px-6 [scrollbar-width:none] sm:-mx-10 sm:scroll-px-10 sm:px-10 lg:mx-0 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
+          <RecensioniBadgeWidget locale={locale} />
+        </div>
+      ) : (
+        <div className="flex max-w-xl flex-col items-start gap-3 rounded-sm border border-cream/15 p-4 sm:flex-row sm:items-center sm:gap-5 lg:max-w-2xl">
           <button
             type="button"
-            onClick={openCookiePreferences}
-            className="text-[11px] text-cream/60 underline decoration-cream/30 underline-offset-4 transition-colors hover:text-cream/85"
+            onClick={() => setOpen(true)}
+            className="min-h-11 shrink-0 rounded-sm border border-cream/40 px-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-cream transition-colors hover:border-cream hover:bg-cream/10"
           >
-            {consentText.externalGate.button}
+            {text.show}
           </button>
-        }
-      >
-        <RecensioniBadgeWidget locale={locale} />
-      </ExternalContentGate>
-      </div>
+          <p className="text-[11px] leading-relaxed text-cream/60">
+            {text.notice}{" "}
+            <Link href={withLocale(locale, "/cookie-policy/")} className={link}>
+              {consentText.banner.cookieLink}
+            </Link>{" "}
+            ·{" "}
+            <button type="button" onClick={openCookiePreferences} className={link}>
+              {consentText.footerLink}
+            </button>
+          </p>
+        </div>
+      )}
     </div>
   );
 }

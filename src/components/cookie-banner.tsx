@@ -24,7 +24,7 @@ export function CookieBanner({
 }) {
   const text = CONSENT_TEXT[locale].banner;
   const buttonClass =
-    "flex-1 rounded-[4px] border border-ink/25 bg-cream px-5 py-3.5 font-sans text-[11px] font-semibold uppercase tracking-[0.05em] text-ink transition-colors hover:border-ink/50 hover:bg-ink/5 sm:flex-none";
+    "flex-1 rounded-[4px] border border-ink/25 bg-cream px-5 min-h-11 py-3.5 font-sans text-[11px] font-semibold uppercase tracking-[0.05em] text-ink transition-colors hover:border-ink/50 hover:bg-ink/5 sm:flex-none";
 
   return (
     <div

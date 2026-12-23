@@ -29,7 +29,7 @@ const TEXT: Record<Locale, { heading: string; body: string }> = {
 export function AvailabilitySection({ locale }: { locale: Locale }) {
   const text = TEXT[locale];
   return (
-    <section id="section-availability" aria-labelledby="availability-heading" data-snap-exempt="true" className="scroll-mt-24 bg-cream py-16 sm:py-20">
+    <section id="section-availability" aria-labelledby="availability-heading" className="scroll-mt-24 bg-cream py-16 sm:py-20">
       <div className="mx-auto grid max-w-[1140px] grid-cols-1 gap-10 px-6 sm:px-10 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-16">
         <Reveal>
           <h2 id="availability-heading" className="max-w-[460px] font-display text-[clamp(28px,3.2vw,40px)] font-normal leading-[1.15] text-ink [text-wrap:balance]">

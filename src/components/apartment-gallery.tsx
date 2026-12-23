@@ -110,7 +110,7 @@ export function ApartmentGallery({ images, locale, mark = "lamora" }: { images: 
               type="button"
               onClick={prev}
               aria-label={text.prev}
-              className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-ink/35 text-cream backdrop-blur-[2px] transition-colors hover:bg-ink/55 sm:left-5"
+              className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-ink/35 text-cream backdrop-blur-[2px] transition-colors hover:bg-ink/55 sm:left-5"
             >
               <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true">
                 <path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
@@ -120,13 +120,13 @@ export function ApartmentGallery({ images, locale, mark = "lamora" }: { images: 
               type="button"
               onClick={next}
               aria-label={text.next}
-              className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-ink/35 text-cream backdrop-blur-[2px] transition-colors hover:bg-ink/55 sm:right-5"
+              className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-ink/35 text-cream backdrop-blur-[2px] transition-colors hover:bg-ink/55 sm:right-5"
             >
               <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true">
                 <path d="M9 5l7 7-7 7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
-            <span className="absolute bottom-3 right-3 rounded-full bg-ink/45 px-2.5 py-1 text-[11px] font-medium tabular-nums text-cream backdrop-blur-[2px] sm:bottom-4 sm:right-4">
+            <span className="absolute bottom-3 right-3 rounded-full bg-ink/45 px-2.5 py-1 text-[11px] font-medium lining-nums tabular-nums text-cream backdrop-blur-[2px] sm:bottom-4 sm:right-4">
               {pad(current)} / {pad(images.length - 1)}
             </span>
           </>

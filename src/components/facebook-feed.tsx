@@ -97,7 +97,7 @@ export async function FacebookFeed({ locale }: { locale: Locale }) {
               href={FACEBOOK_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative inline-flex shrink-0 items-center gap-2.5 overflow-hidden rounded-lg bg-[#166FE5] px-5 py-3 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-white"
+              className="group relative inline-flex shrink-0 items-center gap-2.5 overflow-hidden rounded-lg bg-[#166FE5] min-h-11 px-5 py-3 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-white"
             >
               <HoverFill color="#0f5dd8" />
               <span className="relative z-10 inline-flex items-center gap-2">

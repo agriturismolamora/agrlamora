@@ -49,7 +49,7 @@ export function MapsButton({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${LABEL[locale]}: ${place.name[locale]}`}
-      className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.06em] transition-colors duration-200 ${colors} ${className}`}
+      className={`tap-area inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.06em] transition-colors duration-200 ${colors} ${className}`}
     >
       <PinIcon />
       {label}

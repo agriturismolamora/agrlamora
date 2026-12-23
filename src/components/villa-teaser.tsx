@@ -68,7 +68,7 @@ export function VillaTeaser({ locale }: { locale: Locale }) {
           <p className="mt-5 max-w-[440px] text-[15px] leading-[1.85] text-ink-soft">{text.body}</p>
           <a
             href={withLocale(locale, "/villa-relax-assisi/")}
-            className="group mt-8 inline-flex items-center gap-2.5 rounded-[3px] bg-raspberry px-6 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-cream transition-colors duration-200 hover:bg-[#8a3844]"
+            className="group mt-8 inline-flex items-center gap-2.5 rounded-[3px] bg-raspberry px-6 min-h-11 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-cream transition-colors duration-200 hover:bg-[#8a3844]"
           >
             {text.cta}
             <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover:translate-x-1">

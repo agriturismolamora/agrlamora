@@ -463,7 +463,7 @@ export function ConciergeChat({ locale }: { locale: Locale }) {
               richiesta esplicita del titolare — una volta aperta la chat,
               l'ospite deve avere la sensazione di scrivere direttamente a
               lui, stessa persona dell'avatar sul pulsante flottante. */}
-          <div className="flex items-center justify-between gap-3 bg-olive-950 px-4 py-3.5 text-cream">
+          <div className="flex items-center justify-between gap-3 bg-olive-950 px-4 min-h-11 py-3.5 text-cream">
             <div className="flex min-w-0 items-center gap-3">
               <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border border-cream/20">
                 <Image src={HOST_PHOTO} alt={HOST_ALT[locale]} fill unoptimized className="object-cover" />

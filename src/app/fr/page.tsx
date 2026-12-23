@@ -22,7 +22,6 @@ import { NewsletterSection } from "@/components/newsletter-section";
 import { CertificationsMarquee } from "@/components/certifications-marquee";
 import { PromoPopup } from "@/components/promo-popup";
 import { SectionProgressDots } from "@/components/section-progress-dots";
-import { SectionSnapScroll } from "@/components/section-snap-scroll";
 import { getHomeMetadata } from "@/data/home-metadata";
 import type { Metadata } from "next";
 import { Suspense } from "react";
@@ -42,8 +41,8 @@ export const revalidate = 3600;
    tutte le pagine). Il JSON-LD è qui (StructuredData): appartamenti e FAQ
    della home, oltre a sito e struttura presenti su ogni pagina.
    Restano qui solo gli elementi esclusivi della home: il sipario d'apertura
-   (HomeIntro), il popup promozionale, e i due controlli di navigazione
-   scroll-driven (dots laterali, snap a sezioni) che dipendono dagli id
+   (HomeIntro), il popup promozionale e i pallini laterali (scorciatoie: si
+   muovono solo al clic, mai da soli) che dipendono dagli id
    delle sezioni di QUESTA pagina.
 
    BenefitMarquee (striscia di testo che scorreva con sconti/servizi) è
@@ -81,7 +80,6 @@ export default function Home() {
       <Suspense><CertificationsMarquee locale="fr" /></Suspense>
       <PromoPopup locale="fr" />
       <SectionProgressDots locale="fr" />
-      <SectionSnapScroll />
     </>
   );
 }

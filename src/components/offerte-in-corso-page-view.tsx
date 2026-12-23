@@ -211,7 +211,7 @@ export function OfferteInCorsoPageView({ locale }: { locale: Locale }) {
         <div className="mx-auto max-w-[640px] px-6 sm:px-10">
           <Link
             href={withLocale(locale, "/offerte/")}
-            className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-terracotta px-6 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-cream"
+            className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-terracotta px-6 min-h-11 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-cream"
           >
             <HoverFill color="#8f4324" />
             <span className="relative z-10 inline-flex items-center gap-2.5">

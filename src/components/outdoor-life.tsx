@@ -111,7 +111,7 @@ export function OutdoorLife({ locale }: { locale: Locale }) {
         <Reveal delay={220}>
           <Link
             href={withLocale(locale, "/piscina/")}
-            className="group mt-12 inline-flex items-center gap-2.5 rounded-[3px] border border-ink/20 px-6 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-ink transition-colors duration-200 hover:border-raspberry hover:text-raspberry"
+            className="group mt-12 inline-flex items-center gap-2.5 rounded-[3px] border border-ink/20 px-6 min-h-11 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-ink transition-colors duration-200 hover:border-raspberry hover:text-raspberry"
           >
             {text.cta}
             <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover:translate-x-1">

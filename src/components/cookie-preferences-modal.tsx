@@ -42,7 +42,7 @@ function Toggle({ checked, onChange, disabled, label }: { checked: boolean; onCh
       aria-label={label}
       disabled={disabled}
       onClick={() => onChange(!checked)}
-      className={`relative h-6 w-11 shrink-0 rounded-full border transition-colors duration-200 ${
+      className={`tap-area relative h-6 w-11 shrink-0 rounded-full border transition-colors duration-200 ${
         checked ? "border-raspberry bg-raspberry" : "border-ink/25 bg-ink/10"
       } ${disabled ? "cursor-not-allowed opacity-70" : "cursor-pointer"}`}
     >
@@ -116,7 +116,7 @@ export function CookiePreferencesModal({
             type="button"
             onClick={onClose}
             aria-label={text.modal.close}
-            className="flex h-9 w-9 items-center justify-center rounded-full text-ink-soft transition-colors hover:bg-ink/5 hover:text-ink"
+            className="flex h-11 w-11 items-center justify-center rounded-full text-ink-soft transition-colors hover:bg-ink/5 hover:text-ink"
           >
             <CloseIcon />
           </button>
@@ -162,7 +162,7 @@ export function CookiePreferencesModal({
                       <button
                         type="button"
                         onClick={() => setExpanded(isExpanded ? null : cat)}
-                        className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-raspberry"
+                        className="inline-flex min-h-11 items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-raspberry"
                       >
                         {text.modal.detailsToggle}
                         <ChevronIcon open={isExpanded} />
@@ -219,21 +219,21 @@ export function CookiePreferencesModal({
           <button
             type="button"
             onClick={onRejectAll}
-            className="flex-1 rounded-[4px] border border-ink/20 px-5 py-3 font-sans text-[11px] font-semibold uppercase tracking-[0.05em] text-ink transition-colors hover:border-ink/40"
+            className="min-h-11 flex-1 rounded-[4px] border border-ink/20 px-5 py-3 font-sans text-[11px] font-semibold uppercase tracking-[0.05em] text-ink transition-colors hover:border-ink/40"
           >
             {text.modal.rejectAll}
           </button>
           <button
             type="button"
             onClick={onAcceptAll}
-            className="flex-1 rounded-[4px] border border-ink/20 px-5 py-3 font-sans text-[11px] font-semibold uppercase tracking-[0.05em] text-ink transition-colors hover:border-ink/40"
+            className="min-h-11 flex-1 rounded-[4px] border border-ink/20 px-5 py-3 font-sans text-[11px] font-semibold uppercase tracking-[0.05em] text-ink transition-colors hover:border-ink/40"
           >
             {text.modal.acceptAll}
           </button>
           <button
             type="button"
             onClick={() => onSave(draft)}
-            className="flex-1 rounded-[4px] bg-raspberry px-5 py-3 font-sans text-[11px] font-semibold uppercase tracking-[0.05em] text-cream transition-colors hover:bg-[#8a3844]"
+            className="min-h-11 flex-1 rounded-[4px] bg-raspberry px-5 py-3 font-sans text-[11px] font-semibold uppercase tracking-[0.05em] text-cream transition-colors hover:bg-[#8a3844]"
           >
             {text.modal.savePreferences}
           </button>

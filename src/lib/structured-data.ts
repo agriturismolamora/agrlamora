@@ -1,6 +1,7 @@
 import type { Locale } from "@/lib/i18n";
 import { withLocale } from "@/lib/i18n";
 import { dict, t } from "@/lib/dictionary";
+import { EV_CHARGER_KW } from "@/data/la-mora-facts";
 import { SITE_URL, absoluteUrl } from "@/lib/seo";
 import { APARTMENTS, type Apartment } from "@/data/apartments";
 import { FENCED_GARDEN, getApartmentDetails } from "@/data/apartment-details";
@@ -55,7 +56,7 @@ const LAMORA_TEXT: Record<Locale, { description: string; petsAllowed: string; am
       "Parcheggio gratuito",
       "Wi-Fi",
       "Aria condizionata",
-      "Colonnina di ricarica per auto elettriche da 22 kW",
+      `Colonnina di ricarica per auto elettriche da ${EV_CHARGER_KW} kW`,
       "Barbecue in comune",
       "Lavatrice in comune",
     ],
@@ -68,7 +69,7 @@ const LAMORA_TEXT: Record<Locale, { description: string; petsAllowed: string; am
       "Free parking",
       "Wi-Fi",
       "Air conditioning",
-      "22 kW electric car charging point",
+      `${EV_CHARGER_KW} kW electric car charging point`,
       "Shared barbecue",
       "Shared washing machine",
     ],
@@ -81,7 +82,7 @@ const LAMORA_TEXT: Record<Locale, { description: string; petsAllowed: string; am
       "Parking gratuit",
       "Wi-Fi",
       "Climatisation",
-      "Borne de recharge pour voitures électriques de 22 kW",
+      `Borne de recharge pour voitures électriques de ${EV_CHARGER_KW} kW`,
       "Barbecue commun",
       "Lave-linge commun",
     ],

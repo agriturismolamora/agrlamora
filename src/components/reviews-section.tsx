@@ -115,7 +115,7 @@ export async function ReviewsSection({ locale }: { locale: Locale }) {
                 href={data.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.04em] text-ink transition-colors hover:text-raspberry"
+                className="group inline-flex min-h-11 items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.04em] text-ink transition-colors hover:text-raspberry"
               >
                 {text.leggiGoogle}
                 <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover:translate-x-1">
@@ -126,7 +126,7 @@ export async function ReviewsSection({ locale }: { locale: Locale }) {
                 href={TRIPADVISOR_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.04em] text-ink transition-colors hover:text-raspberry"
+                className="group inline-flex min-h-11 items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.04em] text-ink transition-colors hover:text-raspberry"
               >
                 {text.leggiTripadvisor}
                 <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover:translate-x-1">

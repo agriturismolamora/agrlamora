@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "pdf:carfagna": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-carfagna-pdf.mjs"
+    "pdf:carfagna": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-carfagna-pdf.mjs",
+    "controllo-webkit": "node scripts/controllo-webkit.mjs"
   },
   "dependencies": {
     "next": "16.3.2",
@@ -22,6 +23,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.3.2",
     "pdf-lib": "^1.17.1",
+    "playwright": "^1.56.1",
     "qrcode": "^1.5.4",
     "tailwindcss": "^4",
     "typescript": "^5"

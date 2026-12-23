@@ -69,7 +69,7 @@ function StarButton({ filled, onClick, onHover, label }: { filled: boolean; onCl
       onClick={onClick}
       onMouseEnter={onHover}
       aria-label={label}
-      className="p-1 transition-transform duration-150 hover:scale-110"
+      className="p-1.5 transition-transform duration-150 hover:scale-110"
     >
       <svg viewBox="0 0 24 24" width="32" height="32" fill={filled ? "#c9a24b" : "none"} aria-hidden="true">
         <path
@@ -132,7 +132,7 @@ export function ReviewGate({ writeReviewUrl, locale }: { writeReviewUrl: string;
               href={writeReviewUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative mt-5 inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-raspberry px-7 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-cream"
+              className="group relative mt-5 inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-raspberry px-7 min-h-11 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-cream"
             >
               <HoverFill color="#8a3844" />
               <span className="relative z-10 inline-flex items-center gap-2.5">
@@ -162,7 +162,7 @@ export function ReviewGate({ writeReviewUrl, locale }: { writeReviewUrl: string;
                 href={feedbackWhatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-terracotta px-7 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-cream"
+                className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-terracotta px-7 min-h-11 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-cream"
               >
                 <HoverFill color="#8f4324" />
                 <span className="relative z-10 inline-flex items-center gap-2.5">

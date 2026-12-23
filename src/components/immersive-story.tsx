@@ -174,7 +174,6 @@ export function ImmersiveStory({ locale }: { locale: Locale }) {
       <section
         ref={wrapperRef}
         id="section-story"
-        data-snap-exempt="true"
         /* Tratto di scroll "trattenuto" (sezione più alta della viewport +
            contenuto sticky) SOLO da md in su: su telefono la sezione scorre
            via normalmente, testo già tutto acceso (vedi classe sulle parole) —

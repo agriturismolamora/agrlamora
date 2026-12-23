@@ -83,9 +83,9 @@ export function StayLinksBand({ locale }: { locale: Locale }) {
    stessi due link, senza pillola. */
 export function StayLinksRow({ locale }: { locale: Locale }) {
   const text = TEXT[locale];
-  const link = "inline-flex items-center gap-1.5 text-[13px] font-semibold text-raspberry underline decoration-raspberry/30 underline-offset-4 hover:decoration-raspberry";
+  const link = "inline-flex min-h-11 items-center gap-1.5 text-[13px] font-semibold text-raspberry underline decoration-raspberry/30 underline-offset-4 hover:decoration-raspberry";
   return (
-    <p className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-ink/10 pt-6">
+    <p className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-0 border-t border-ink/10 pt-4">
       <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-olive-950">{text.label}</span>
       <Link href={withLocale(locale, COLAZIONE_PATH)} className={link}>
         {text.colazione} <span aria-hidden="true">→</span>

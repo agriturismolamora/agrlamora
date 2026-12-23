@@ -374,7 +374,7 @@ export function OffertePageView({ locale }: { locale: Locale }) {
             </p>
             <Link
               href={withLocale(locale, "/offerte/offerte-in-corso/")}
-              className="mt-5 inline-flex items-center gap-2 text-[12px] font-semibold text-raspberry underline decoration-raspberry/30 underline-offset-4 hover:decoration-raspberry"
+              className="mt-5 inline-flex min-h-11 items-center gap-2 text-[12px] font-semibold text-raspberry underline decoration-raspberry/30 underline-offset-4 hover:decoration-raspberry"
             >
               {IN_CORSO_LINK[locale]} <span aria-hidden="true">→</span>
             </Link>
@@ -412,7 +412,7 @@ export function OffertePageView({ locale }: { locale: Locale }) {
               </span>
             </div>
             <p className="mt-6 max-w-[420px] text-[14px] leading-[1.8] text-ink-soft">{text.o1Body}</p>
-            <BookingModalButton className="group relative mt-8 inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-raspberry px-6 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-cream">
+            <BookingModalButton className="group relative mt-8 inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-raspberry px-6 min-h-11 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-cream">
               <HoverFill color="#8a3844" />
               <span className="relative z-10 inline-flex items-center gap-2.5">
                 {text.o1Cta}
@@ -446,7 +446,7 @@ export function OffertePageView({ locale }: { locale: Locale }) {
               href={`https://wa.me/393934363917?text=${encodeURIComponent(text.o2WaMsg)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative mt-8 inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-raspberry px-6 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-cream"
+              className="group relative mt-8 inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-raspberry px-6 min-h-11 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-cream"
             >
               <HoverFill color="#8a3844" />
               <span className="relative z-10 inline-flex items-center gap-2.5">
@@ -502,7 +502,7 @@ export function OffertePageView({ locale }: { locale: Locale }) {
             <p className="mt-3 max-w-[420px] rounded-[3px] border-l-2 border-gold bg-cream/60 px-4 py-3 text-[13px] font-semibold leading-[1.6] text-ink">
               {text.o3Warning}
             </p>
-            <BookingModalButton className="group relative mt-8 inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-raspberry px-6 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-cream">
+            <BookingModalButton className="group relative mt-8 inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-raspberry px-6 min-h-11 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-cream">
               <HoverFill color="#8a3844" />
               <span className="relative z-10 inline-flex items-center gap-2.5">
                 {text.o3Cta}
@@ -562,7 +562,7 @@ export function OffertePageView({ locale }: { locale: Locale }) {
               href={`https://wa.me/393934363917?text=${encodeURIComponent(text.diversoWaMsg)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative mt-7 inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-gold px-7 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-[#1f180e]"
+              className="group relative mt-7 inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-gold px-7 min-h-11 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-[#1f180e]"
             >
               <HoverFill color="#8f7330" />
               <span className="relative z-10 inline-flex items-center gap-2.5">
@@ -590,7 +590,7 @@ export function OffertePageView({ locale }: { locale: Locale }) {
             <div className="mt-10 flex justify-center sm:justify-start">
               <Link
                 href={withLocale(locale, "/alloggi/")}
-                className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-terracotta px-6 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-cream"
+                className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-terracotta px-6 min-h-11 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-cream"
               >
                 <HoverFill color="#8f4324" />
                 <span className="relative z-10 inline-flex items-center gap-2.5">

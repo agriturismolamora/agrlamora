@@ -90,7 +90,7 @@ export function BlogSectionView({ locale, posts: POSTS }: { locale: Locale; post
           </div>
           <Link
             href={withLocale(locale, "/blog/")}
-            className="group relative inline-flex shrink-0 items-center gap-2.5 overflow-hidden rounded-lg bg-olive-950 px-6 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-cream"
+            className="group relative inline-flex shrink-0 items-center gap-2.5 overflow-hidden rounded-lg bg-olive-950 px-6 min-h-11 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-cream"
           >
             <HoverFill color="#141810" />
             <span className="relative z-10 inline-flex items-center gap-2.5">

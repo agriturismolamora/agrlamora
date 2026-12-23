@@ -179,7 +179,7 @@ export function SmartboxPageView({ locale }: { locale: Locale }) {
                 href={SMARTBOX_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-gold px-6 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-[#1f180e]"
+                className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-gold px-6 min-h-11 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-[#1f180e]"
               >
                 <HoverFill color="#8f7330" />
                 <span className="relative z-10 inline-flex items-center gap-2.5">

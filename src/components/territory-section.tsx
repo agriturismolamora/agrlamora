@@ -125,7 +125,7 @@ export function TerritorySection({ locale }: { locale: Locale }) {
         <Reveal delay={300} className="mt-10 flex justify-center">
           <Link
             href={withLocale(locale, "/territorio/")}
-            className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-raspberry px-6 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-cream"
+            className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-raspberry px-6 min-h-11 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-cream"
           >
             <HoverFill color="#8a3844" />
             <span className="relative z-10 inline-flex items-center gap-2.5">

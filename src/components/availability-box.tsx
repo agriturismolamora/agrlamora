@@ -142,7 +142,7 @@ export function AvailabilityBox({ apt, locale }: { apt: Apartment; locale: Local
         </dl>
         <StayRules locale={locale} className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-ink/10 pt-4" />
 
-        <BookingModalButton className="mt-6 w-full rounded-[3px] bg-raspberry py-3.5 font-sans text-[12px] font-semibold uppercase tracking-[0.05em] text-cream transition-colors hover:bg-[#8a3844]">
+        <BookingModalButton className="mt-6 w-full rounded-[3px] bg-raspberry min-h-11 py-3.5 font-sans text-[12px] font-semibold uppercase tracking-[0.05em] text-cream transition-colors hover:bg-[#8a3844]">
           {text.prenotaOra}
         </BookingModalButton>
 
@@ -150,12 +150,12 @@ export function AvailabilityBox({ apt, locale }: { apt: Apartment; locale: Local
           href={WHATSAPP_URL(apt.name)}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-3 flex w-full items-center justify-center gap-2 rounded-[3px] border border-ink/15 py-3.5 font-sans text-[12px] font-semibold uppercase tracking-[0.05em] text-ink transition-colors hover:border-ink/35"
+          className="mt-3 flex w-full items-center justify-center gap-2 rounded-[3px] border border-ink/15 min-h-11 py-3.5 font-sans text-[12px] font-semibold uppercase tracking-[0.05em] text-ink transition-colors hover:border-ink/35"
         >
           {text.scriviciWhatsapp}
         </a>
 
-        <a href="tel:+393934363917" className="mt-3 block text-center text-[12px] text-ink-soft underline decoration-ink-soft/30 underline-offset-4 hover:text-raspberry">
+        <a href="tel:+393934363917" className="tap-area mt-3 block text-center text-[12px] text-ink-soft underline decoration-ink-soft/30 underline-offset-4 hover:text-raspberry">
           393 4363917
         </a>
 
@@ -164,7 +164,7 @@ export function AvailabilityBox({ apt, locale }: { apt: Apartment; locale: Local
 
       <Link
         href={withLocale(locale, "/alloggi/")}
-        className="mt-4 block text-center text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-soft underline decoration-ink-soft/30 underline-offset-4 hover:text-raspberry"
+        className="tap-area mt-4 block text-center text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-soft underline decoration-ink-soft/30 underline-offset-4 hover:text-raspberry"
       >
         {text.tornaAgliAppartamenti}
       </Link>

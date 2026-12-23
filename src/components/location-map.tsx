@@ -95,14 +95,14 @@ export function LocationMap({ locale }: { locale: Locale }) {
             <address className="mt-8 space-y-3 text-[14px] not-italic leading-[1.6] text-cream/90">
               <p>{config.address}</p>
               <p>
-                <a href={PHONE_TEL} className="underline decoration-cream/30 underline-offset-4 hover:text-cream">
+                <a href={PHONE_TEL} className="tap-area inline-block underline decoration-cream/30 underline-offset-4 hover:text-cream">
                   {PHONE_DISPLAY}
                 </a>
               </p>
               <p>
                 <a
                   href={`mailto:${EMAIL}`}
-                  className="underline decoration-cream/30 underline-offset-4 hover:text-cream"
+                  className="tap-area inline-block underline decoration-cream/30 underline-offset-4 hover:text-cream"
                 >
                   {EMAIL}
                 </a>
@@ -114,7 +114,7 @@ export function LocationMap({ locale }: { locale: Locale }) {
                 href={config.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-lg bg-raspberry px-6 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-cream"
+                className="group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-lg bg-raspberry px-6 min-h-11 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-cream"
               >
                 <HoverFill color="#8a3844" />
                 <span className="relative z-10 inline-flex items-center gap-2.5">
@@ -128,7 +128,7 @@ export function LocationMap({ locale }: { locale: Locale }) {
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 rounded-[3px] border border-cream/25 px-6 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-cream transition-colors duration-200 hover:border-cream"
+                className="inline-flex items-center justify-center gap-2.5 rounded-[3px] border border-cream/25 px-6 min-h-11 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-cream transition-colors duration-200 hover:border-cream"
               >
                 {t("common", "scriviciWhatsapp", locale)}
               </a>

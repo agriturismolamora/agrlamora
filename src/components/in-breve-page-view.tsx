@@ -20,6 +20,8 @@ import { withLocale, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 
 const PATH = "/in-breve/";
+/* Voto e recensione di Google: una richiesta al giorno, non a ogni visita. */
+export const IN_BREVE_REVALIDATE = 86400;
 const WHATSAPP_URL = "https://wa.me/393934363917";
 const PLACES_SHOWN: PlaceKey[] = ["piazzaDelComune", "basilica", "roccaMaggiore", "spello", "perugia", "aeroporto"];
 
@@ -121,7 +123,7 @@ function Actions({ locale, whatsapp, center = false }: { locale: Locale; whatsap
 export async function InBrevePageView({ locale }: { locale: Locale }) {
   const text = getText(locale);
   const details = getApartmentDetails(locale);
-  const google = await getGoogleReviews();
+  const google = await getGoogleReviews({ revalidate: IN_BREVE_REVALIDATE });
   const review = pickReview(google.reviews);
   const rules = getStayRules(locale);
   const rule = (id: string) => {
@@ -164,7 +166,12 @@ export async function InBrevePageView({ locale }: { locale: Locale }) {
               <span>{text.googleRating(google.rating.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }), google.totalReviews)}</span>
             </div>
           ) : (
-            <p className="mt-5 text-[14px]">{text.tripadvisor}</p>
+            <Link
+              href={withLocale(locale, "/#section-reviews")}
+              className="mt-3 inline-flex min-h-11 items-center text-[14px] text-cream underline decoration-cream/40 underline-offset-4 hover:decoration-cream"
+            >
+              {text.readReviews}
+            </Link>
           )}
           <div className="mt-7">
             <Actions locale={locale} whatsapp={text.whatsapp} />
@@ -208,7 +215,7 @@ export async function InBrevePageView({ locale }: { locale: Locale }) {
                     {text.guests(apt.maxGuests)} · {apt.sqm} m²
                     {apt.petFriendly && <span className="block font-normal text-olive-700">{text.petFriendly}</span>}
                   </span>
-                  <span className="mt-1.5 block text-[14px] leading-[1.55] text-ink-soft">{details[apt.slug].distinctiveFeature}</span>
+                  <span className="mt-1.5 block text-[14px] leading-[1.55] text-ink-soft">{text.apartmentNotes[apt.slug] ?? details[apt.slug].distinctiveFeature}</span>
                   <span className="mt-2 inline-block text-[14px] text-raspberry underline decoration-raspberry/30 underline-offset-4 group-hover:decoration-raspberry">
                     {text.apartmentLink(apt.name)}
                   </span>
@@ -254,7 +261,7 @@ export async function InBrevePageView({ locale }: { locale: Locale }) {
             return (
               <li key={key} className="flex items-baseline justify-between gap-4 border-b border-ink/10 py-4">
                 <span className="font-display text-[20px] leading-tight text-ink">{place.name[locale]}</span>
-                <span className="shrink-0 text-[14px] tabular-nums text-ink-soft">
+                <span className="shrink-0 text-[14px] lining-nums tabular-nums text-ink-soft">
                   <strong className="font-semibold text-ink">
                     {place.minutes} {text.distances.byCar}
                   </strong>{" "}
@@ -281,7 +288,6 @@ export async function InBrevePageView({ locale }: { locale: Locale }) {
             </p>
           )}
           <p>{getDeposit(locale).sentence}</p>
-          <p>{text.cancellation.discount}</p>
         </div>
         <Link href={`${withLocale(locale, "/termini-e-condizioni/")}#${TERMS_BOOKING_ANCHOR}`} className={`mt-2 ${TEXT_LINK}`}>
           {text.cancellation.link}
@@ -311,7 +317,8 @@ export async function InBrevePageView({ locale }: { locale: Locale }) {
           <h2 id="in-breve-chiusura" className="font-display text-[clamp(30px,4vw,44px)] font-normal leading-[1.15] text-cream">
             {text.closing.heading}
           </h2>
-          <p className="mx-auto mb-7 mt-4 max-w-[460px] text-[15.5px] leading-[1.7] text-cream/80">{text.closing.body}</p>
+          <p className="mx-auto mt-4 max-w-[460px] text-[15.5px] leading-[1.7] text-cream/80">{text.closing.body}</p>
+          <p className="mx-auto mb-7 mt-3 max-w-[460px] text-[15.5px] leading-[1.7] text-cream">{text.closing.discount}</p>
           <Actions locale={locale} whatsapp={text.whatsapp} center />
         </div>
       </section>

@@ -421,7 +421,7 @@ export async function ChiSiamoPageView({ locale }: { locale: Locale }) {
             <p className="mt-5 max-w-[440px] text-[15px] leading-[1.85] text-ink-soft">{text.assisiBody}</p>
             <Link
               href={withLocale(locale, "/territorio/")}
-              className="group relative mt-8 inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-terracotta px-6 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-cream"
+              className="group relative mt-8 inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-terracotta px-6 min-h-11 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-cream"
             >
               <HoverFill color="#8f4324" />
               <span className="relative z-10 inline-flex items-center gap-2.5">

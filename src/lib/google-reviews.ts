@@ -46,8 +46,10 @@ type PlacesApiReview = {
    titolare), la funzione ritorna configured:false e la UI mostra uno
    stato onesto con link reali alle recensioni — MAI recensioni inventate.
    Limite noto: la Places API restituisce al massimo 5 recensioni per
-   luogo, è un vincolo di Google, non risolvibile lato nostro. */
-export async function getGoogleReviews(): Promise<GoogleReviewsResult> {
+   luogo, è un vincolo di Google, non risolvibile lato nostro.
+   `revalidate`: secondi di cache della risposta (un'ora di base; /in-breve/
+   usa 24 ore). */
+export async function getGoogleReviews({ revalidate = 3600 }: { revalidate?: number } = {}): Promise<GoogleReviewsResult> {
   const apiKey = process.env.GOOGLE_PLACES_API_KEY;
   const placeId = process.env.GOOGLE_PLACE_ID;
 
@@ -57,7 +59,7 @@ export async function getGoogleReviews(): Promise<GoogleReviewsResult> {
 
   try {
     const url = `https://maps.googleapis.com/maps/api/place/details/json?place_id=${placeId}&fields=rating,user_ratings_total,reviews&reviews_sort=newest&language=it&key=${apiKey}`;
-    const res = await fetch(url, { next: { revalidate: 3600 } });
+    const res = await fetch(url, { next: { revalidate } });
     if (!res.ok) throw new Error(`Google Places API error: ${res.status}`);
     const data = await res.json();
     if (data.status !== "OK") throw new Error(`Google Places API status: ${data.status}`);

@@ -63,7 +63,7 @@ function ActivePromoCard({ promo, locale }: { promo: Promo; locale: Locale }) {
             </BookingModalButton>
             <Link
               href={withLocale(locale, `/blog/${promo.articleSlug}/`)}
-              className="text-[12px] font-semibold text-raspberry underline decoration-raspberry/30 underline-offset-4 hover:decoration-raspberry"
+              className="tap-area text-[12px] font-semibold text-raspberry underline decoration-raspberry/30 underline-offset-4 hover:decoration-raspberry"
             >
               {text.articleCta}
             </Link>
@@ -111,7 +111,7 @@ function ActivePackageCard({ pkg, locale }: { pkg: PackagePromo; locale: Locale 
             />
             <Link
               href={withLocale(locale, promoArticlePath(pkg))}
-              className="text-[12px] font-semibold text-raspberry underline decoration-raspberry/30 underline-offset-4 hover:decoration-raspberry"
+              className="tap-area text-[12px] font-semibold text-raspberry underline decoration-raspberry/30 underline-offset-4 hover:decoration-raspberry"
             >
               {text.articleCta}
             </Link>

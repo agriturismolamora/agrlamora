@@ -237,7 +237,7 @@ export async function ApartmentPageView({ locale, params }: { locale: Locale; pa
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Link
               href={withLocale(locale, "/alloggi/")}
-              className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-cream/75 transition-colors hover:text-cream"
+              className="inline-flex min-h-11 items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-cream/75 transition-colors hover:text-cream"
             >
               <span aria-hidden="true">←</span> {t.torna}
             </Link>
@@ -245,7 +245,7 @@ export async function ApartmentPageView({ locale, params }: { locale: Locale; pa
               href={getBrochureWhatsappUrl(locale)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-cream/40 bg-ink/20 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.05em] text-cream backdrop-blur-sm transition-colors hover:border-cream hover:bg-ink/35"
+              className="tap-area inline-flex items-center gap-2 rounded-full border border-cream/40 bg-ink/20 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.05em] text-cream backdrop-blur-sm transition-colors hover:border-cream hover:bg-ink/35"
             >
               <WhatsAppIcon />
               {t.richiediGuida}
@@ -428,7 +428,7 @@ export async function ApartmentPageView({ locale, params }: { locale: Locale; pa
               {t.prenotaDirettamente}
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <BookingModalButton sheen="strong" className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-gold px-7 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-[#1f180e]">
+              <BookingModalButton sheen="strong" className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-gold px-7 min-h-11 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-[#1f180e]">
                 <HoverFill color="#8f7330" />
                 <span className="relative z-10 inline-flex items-center gap-2.5">
                   {t.verificaDisponibilita}
@@ -439,7 +439,7 @@ export async function ApartmentPageView({ locale, params }: { locale: Locale; pa
               </BookingModalButton>
               <Link
                 href={withLocale(locale, "/alloggi/")}
-                className="text-[11px] font-semibold uppercase tracking-[0.06em] text-cream/70 underline decoration-cream/30 underline-offset-4 transition-colors hover:text-cream"
+                className="tap-area text-[11px] font-semibold uppercase tracking-[0.06em] text-cream/70 underline decoration-cream/30 underline-offset-4 transition-colors hover:text-cream"
               >
                 {t.tornaATutti}
               </Link>

@@ -421,7 +421,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             >
               <WhatsAppIcon />
               <span>{t("nav", "scriviWhatsapp", locale)}</span>
-              <span className="tabular-nums">{WHATSAPP_DISPLAY}</span>
+              <span className="lining-nums tabular-nums">{WHATSAPP_DISPLAY}</span>
             </a>
           </div>
         </div>
@@ -638,7 +638,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                           aria-expanded={expanded}
                           aria-controls={subId}
                           aria-label={`${t("nav", "sottomenu", locale)}: ${item.label}`}
-                          className="absolute left-full top-1/2 ml-1 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full text-cream/70 transition-colors hover:text-gold"
+                          className="absolute left-full top-1/2 ml-1 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-cream/70 transition-colors hover:text-gold"
                         >
                           <ChevronIcon open={expanded} className="h-3.5 w-3.5" />
                         </button>
@@ -701,7 +701,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                   href={withLocale(lang.code, langPath)}
                   onClick={() => setMenuOpen(false)}
                   aria-current={lang.code === locale ? "true" : undefined}
-                  className={`rounded-[3px] border px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.04em] transition-colors hover:border-gold hover:text-gold ${
+                  className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-[3px] border px-3 text-[11px] font-semibold uppercase tracking-[0.04em] transition-colors hover:border-gold hover:text-gold ${
                     lang.code === locale ? "border-gold text-gold" : "border-cream/20"
                   }`}
                 >
@@ -728,7 +728,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                   </a>
                 </p>
                 <p>
-                  <a href={`mailto:${EMAIL}`} className="transition-colors hover:text-cream">
+                  <a href={`mailto:${EMAIL}`} className="tap-area inline-block transition-colors hover:text-cream">
                     {EMAIL}
                   </a>
                 </p>
@@ -742,7 +742,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Facebook Agriturismo La Mora"
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-cream/25 text-cream/85 transition-colors hover:border-gold hover:text-gold"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-cream/25 text-cream/85 transition-colors hover:border-gold hover:text-gold"
                   >
                     <FacebookIcon />
                   </a>
@@ -751,7 +751,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                     target="_blank"
                     rel="noopener"
                     aria-label="Instagram Agriturismo La Mora"
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-cream/25 text-cream/85 transition-colors hover:border-gold hover:text-gold"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-cream/25 text-cream/85 transition-colors hover:border-gold hover:text-gold"
                   >
                     <InstagramIcon />
                   </a>

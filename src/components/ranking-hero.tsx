@@ -80,7 +80,7 @@ export function RankingHero({ locale }: { locale: Locale }) {
         <Reveal delay={200}>
           <p className="mt-2 font-display text-[19px] font-normal leading-[1.3] text-ink [text-wrap:balance]">
             {text.among}{" "}
-            <CountUp to={38} className="tabular-nums" /> {text.outOf}
+            <CountUp to={38} className="lining-nums tabular-nums" /> {text.outOf}
           </p>
         </Reveal>
 
@@ -102,7 +102,7 @@ export function RankingHero({ locale }: { locale: Locale }) {
             href={TRIPADVISOR_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative mt-8 inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-gold px-6 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-[#1f180e]"
+            className="group relative mt-8 inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-gold px-6 min-h-11 py-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.05em] text-[#1f180e]"
           >
             <HoverFill color="#8f7330" />
             <span className="relative z-10 inline-flex items-center gap-2.5">
